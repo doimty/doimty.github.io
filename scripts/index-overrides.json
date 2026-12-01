@@ -8,5 +8,8 @@
   "debs/com.tsangbaby.notchhome_0.5.0_iphoneos-arm64e.deb": {"Depiction": "https://doimty.github.io/depictions/com.tsangbaby.notchhome/", "Description": "返回桌面上刘海（假岛）动画。支持iOS15+，仅限穷逼专用，富人用了后果自负"},
   "debs/com.xhwy.cellcorner_1.2.10_iphoneos-arm64e.deb": {"Name": "微信圆角", "Description": "微信页面圆角，免费。", "Tag": "supports::roothide"},
   "debs/com.doimty.fixrepairsystempower_0.0.8-2_iphoneos-arm64e.deb": {"Depiction": "https://doimty.github.io/depictions/fixrepairsystempower/", "Description": "改进 iOS 16–17 兼容性，调整部分系统行为；仅限 RootHide，CPU 防降频问题尚未修复。"},
-  "debs/re.frida.server_16.1.4_iphoneos-arm64e.deb": {"Size": null}
+  "debs/re.frida.server_16.1.4_iphoneos-arm64e.deb": {"Size": null},
+  "debs/com.doimty.urlschemeguard_0.5.5_iphoneos-arm64e.deb": {"Name": "URL Scheme Guard", "Description": "让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。", "Icon": "https://doimty.github.io/icons/com.doimty.urlschemeguard.png", "Depiction": "https://doimty.github.io/depictions/com.doimty.urlschemeguard/"},
+  "debs/com.doimty.urlschemeguard_0.5.6_iphoneos-arm64e.deb": {"Name": "URL Scheme Guard", "Description": "让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。", "Icon": "https://doimty.github.io/icons/com.doimty.urlschemeguard.png", "Depiction": "https://doimty.github.io/depictions/com.doimty.urlschemeguard/"},
+  "debs/com.doimty.urlschemeguard_0.6.1_iphoneos-arm64e.deb": {"Name": "URL Scheme Guard", "Description": "让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。", "Icon": "https://doimty.github.io/icons/com.doimty.urlschemeguard.png", "Depiction": "https://doimty.github.io/depictions/com.doimty.urlschemeguard/"}
 }

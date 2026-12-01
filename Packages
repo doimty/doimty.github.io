@@ -815,8 +815,8 @@ SHA1: 4f643641c669f3ee781f673acfddf2b00fafb2c1
 SHA256: 163356804400a7144f7794823f357648bb8a103d3ecebe93ce35193ff223af68
 
 Package: com.doimty.urlschemeguard
-Name: URL Scheme Guard Core
-Description: Rule-driven URL scheme interception core. Blocks or redirects URL schemes globally or per calling app, enforced in both the calling app and the Launch Services daemon (lsd). Includes a Settings pane with installed-app and URL-scheme discovery.
+Name: URL Scheme Guard
+Description: 让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。
 Maintainer: doimty
 Author: doimty
 Section: Tweaks
@@ -825,6 +825,8 @@ Tag: purpose::uikit, compatible::ios14
 Architecture: iphoneos-arm64e
 Version: 0.5.5
 Installed-Size: 1016
+Icon: https://doimty.github.io/icons/com.doimty.urlschemeguard.png
+Depiction: https://doimty.github.io/depictions/com.doimty.urlschemeguard/
 Filename: debs/com.doimty.urlschemeguard_0.5.5_iphoneos-arm64e.deb
 Size: 146512
 MD5sum: 0ada586aa93c8834b2680a0f104f1284
@@ -832,8 +834,8 @@ SHA1: 6e9697c2cedcf9ae0dcbdc38b8afcd209b005dc5
 SHA256: afc3cc6a0f19ac2bd3985cddc7d8cff17fc97558d82dd1982286c2a142ac6c6a
 
 Package: com.doimty.urlschemeguard
-Name: URL Scheme Guard Core
-Description: Rule-driven URL scheme interception core. Blocks or redirects URL schemes globally or per calling app, enforced in both the calling app and the Launch Services daemon (lsd). Includes a Settings pane with installed-app and URL-scheme discovery.
+Name: URL Scheme Guard
+Description: 让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。
 Maintainer: doimty
 Author: doimty
 Section: Tweaks
@@ -842,6 +844,8 @@ Tag: purpose::uikit, compatible::ios14
 Architecture: iphoneos-arm64e
 Version: 0.5.6
 Installed-Size: 1016
+Icon: https://doimty.github.io/icons/com.doimty.urlschemeguard.png
+Depiction: https://doimty.github.io/depictions/com.doimty.urlschemeguard/
 Filename: debs/com.doimty.urlschemeguard_0.5.6_iphoneos-arm64e.deb
 Size: 146816
 MD5sum: 03bf854a6ff3f90aa2d90db8f34d92fa
@@ -849,8 +853,8 @@ SHA1: c303be13e5755cd17599bf2dfbca8b14537e0691
 SHA256: 797511479b113b6ad1e345a713d3aa02ffbb2fc54b0aa963ad351fd5a436fa77
 
 Package: com.doimty.urlschemeguard
-Name: URL Scheme Guard Core
-Description: Rule-driven URL scheme interception core. Blocks or redirects URL schemes globally or per calling app, enforced in both the calling app and the Launch Services daemon (lsd). Includes a Settings pane with installed-app and URL-scheme discovery.
+Name: URL Scheme Guard
+Description: 让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。
 Maintainer: doimty
 Author: doimty
 Section: Tweaks
@@ -859,6 +863,8 @@ Tag: purpose::uikit, compatible::ios14
 Architecture: iphoneos-arm64e
 Version: 0.6.1
 Installed-Size: 1216
+Icon: https://doimty.github.io/icons/com.doimty.urlschemeguard.png
+Depiction: https://doimty.github.io/depictions/com.doimty.urlschemeguard/
 Filename: debs/com.doimty.urlschemeguard_0.6.1_iphoneos-arm64e.deb
 Size: 196018
 MD5sum: bfdd14a9a45edc49f96407f8eb916ba7
