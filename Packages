@@ -899,7 +899,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.12-3
@@ -919,7 +919,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.12-3
@@ -939,7 +939,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.13-4
@@ -959,7 +959,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.13-4
@@ -979,7 +979,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.14-9
@@ -999,7 +999,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.14-9
@@ -1019,7 +1019,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.15-1
@@ -1039,7 +1039,7 @@ Maintainer: doimty
 Author: udevs
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.15-1
