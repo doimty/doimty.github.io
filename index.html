@@ -302,7 +302,7 @@ footer p{margin:4px 0}
       p.icon = local(best.icon);
       p.depiction = local(best.depiction);
       p.deb = safeFile(best.filename);
-      p.own = /doimty/i.test((best.author || '') + ' ' + (best.maintainer || ''));
+      p.own = /doimty|灰灰/i.test((best.author || '') + ' ' + (best.maintainer || ''));
       p.archList = Object.keys(p.archs).sort().map(function (a) { return ARCH[a] || a.replace(/^iphoneos-/, ''); });
       p.hay = [p.name, id, p.desc, best.author || '', best.maintainer || ''].join(' ').toLowerCase();
       return p;
