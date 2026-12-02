@@ -44,5 +44,5 @@
 </div>
 <p class="muted">依赖 PreferenceLoader、Substrate 兼容注入环境及 AltList；roothide 包另依赖 RootHide。</p></section>
 <section><h2>使用时请注意</h2><p>运行优先级不等于 CPU 用量上限，也不等于保后台。CPU 限制太低或优先级调得太激进，可能反而卡顿；不要让多个工具反复修改同一目标。</p><p>内存上限和回收优先级会实际写入目标进程。设置值可能被系统改写或拒绝，结果页显示的是实际读回；进程重新启动后，规则会重新应用。高回收优先级不能避免进程超出内存上限后被系统终止。</p><p>卸载前会尽量恢复调整前的值（使用之前观测到的数值，不保证完全等于系统最初策略），恢复失败只提示，不会挡住卸载；进程退出或重启后，本次调整也会失效。恢复记录会保留，必要时可以查看。</p></section>
-<footer>原作者：udevs · 维护与功能扩展：doimty<br>许可证：GPLv3。</footer>
+<footer>作者：doimty<br>许可证：GPLv3。</footer>
 </main></body></html>

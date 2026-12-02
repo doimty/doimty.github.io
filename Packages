@@ -896,7 +896,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
@@ -916,7 +916,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
@@ -936,7 +936,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
@@ -956,7 +956,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
@@ -976,7 +976,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
@@ -996,7 +996,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
@@ -1016,7 +1016,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
@@ -1036,7 +1036,7 @@ Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优�
 Conflicts: com.udevs.vedette
 Replaces: com.udevs.vedette
 Maintainer: doimty
-Author: udevs
+Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
 Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
