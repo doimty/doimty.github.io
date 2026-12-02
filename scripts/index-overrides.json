@@ -57,27 +57,35 @@
     "Depiction": "https://doimty.github.io/depictions/com.doimty.urlschemeguard/"
   },
   "debs/com.doimty.vedette_1.1.12-3_iphoneos-arm64.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   },
   "debs/com.doimty.vedette_1.1.12-3_iphoneos-arm64e.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   },
   "debs/com.doimty.vedette_1.1.13-4_iphoneos-arm64.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   },
   "debs/com.doimty.vedette_1.1.13-4_iphoneos-arm64e.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   },
   "debs/com.doimty.vedette_1.1.14-9_iphoneos-arm64.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   },
   "debs/com.doimty.vedette_1.1.14-9_iphoneos-arm64e.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   },
   "debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   },
   "debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64e.deb": {
-    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png"
+    "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+    "Author": "doimty"
   }
 }
