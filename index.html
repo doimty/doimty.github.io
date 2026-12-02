@@ -1,30 +1,409 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doimty's Repo</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; background: radial-gradient(circle at top, #5b8cff22, transparent 40%), #0f1117; color: #f5f7fb; }
-    main { width: min(420px, calc(100vw - 36px)); padding: 34px 26px; border: 1px solid #ffffff18; border-radius: 28px; background: #171a23cc; box-shadow: 0 22px 80px #0008; backdrop-filter: blur(20px); text-align: center; }
-    img { width: 74px; height: 74px; border-radius: 18px; box-shadow: 0 10px 30px #0006; }
-    h1 { margin: 18px 0 8px; font-size: 30px; letter-spacing: -0.03em; }
-    p { margin: 0 0 24px; color: #aeb7c7; line-height: 1.6; }
-    a.button { display: block; margin: 12px 0; padding: 15px 18px; border-radius: 16px; color: white; text-decoration: none; font-weight: 700; background: linear-gradient(135deg, #4776ff, #8a5cff); }
-    a.button.secondary { background: #252b3a; }
-    code { display: block; margin-top: 18px; padding: 12px; border-radius: 12px; background: #0b0d12; color: #cbd5e1; overflow-wrap: anywhere; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Doimty's Repo · 越狱软件源</title>
+<meta name="description" content="越狱软件源，收录 doimty 的插件与常用工具。源地址：https://doimty.github.io/">
+<link rel="apple-touch-icon" href="./CydiaIcon.png">
+<link rel="icon" href="./CydiaIcon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f2f3f5;--card:#fff;--fg:#18212b;--muted:#5d6874;--accent:#286852;--accent-fg:#fff;--accent-soft:#e3f0ea;--line:#dde2e7;--sep:#e7eaee;--field:#eef0f3;--chip:#eef1f4;--chip-fg:#46515d;--focus:#2b6fd6;--shadow:0 1px 2px rgba(16,24,32,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1418;--card:#1a2128;--fg:#e8edf3;--muted:#a2aebb;--accent:#87d0b0;--accent-fg:#0b1f17;--accent-soft:#1e3a30;--line:#2f3a43;--sep:#29333b;--field:#232c34;--chip:#26313a;--chip-fg:#c3cdd7;--focus:#8ab4ff;--shadow:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 40px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.squircle{border-radius:22.5%}
+/* Header */
+.hero{display:flex;gap:16px;align-items:center;padding:8px 4px 22px}
+.hero>img{width:76px;height:76px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.hero h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+.hero .stats{margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums}
+/* Sections */
+section{margin:0 0 26px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 8px}
+h2{font-size:20px;line-height:1.3;margin:0}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.note{margin:8px 4px 0;font-size:13px;color:var(--muted)}
+/* Add source */
+.add{padding:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;text-align:center;white-space:nowrap}
+.btn.primary{background:var(--accent);color:var(--accent-fg);font-size:17px;min-height:50px}
+.btn.secondary{background:var(--accent-soft);color:var(--fg)}
+.sub{margin:14px 2px 6px;font-size:13px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.urlrow{display:flex;align-items:center;gap:10px;margin-top:14px;padding:6px 6px 6px 14px;background:var(--field);border-radius:12px}
+.urlrow code{flex:1;min-width:0;font:15px/1.4 ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.urlrow button{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:9px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:600;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.status:empty{display:none}.status{margin:8px 2px 0;font-size:13px;color:var(--muted)}
+/* Tiles (icons) */
+.tile{display:block;flex:none;position:relative;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.tile.gen{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+/* First-party cards */
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pkg{display:flex;gap:14px;align-items:flex-start;padding:14px;color:inherit;text-decoration:none;min-width:0}
+.pkg .tile{width:56px;height:56px;font-size:24px}
+.pkg .body{flex:1;min-width:0}
+.pkg .top{display:flex;align-items:baseline;gap:8px}
+.pkg .name{font-weight:650;font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pkg .ver{flex:none;margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pkg .desc{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--chip-fg);font-size:12px;line-height:18px;white-space:nowrap}
+.chip.kind{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+a.pkg:hover .name,a.row:hover .rname{text-decoration:underline;text-underline-offset:3px}
+/* All packages */
+.search{display:block;position:relative;margin:0 0 10px}
+.search input{width:100%;height:42px;padding:0 14px 0 38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font-family:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:12px;top:12px;width:18px;height:18px;color:var(--muted)}
+.list{overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;color:inherit;text-decoration:none;min-width:0}
+.row{position:relative}.row+.row::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:1px solid var(--sep)}
+.row .tile{width:36px;height:36px;font-size:16px}
+.row .rb{flex:1;min-width:0}
+.rname{font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmeta{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .chip{flex:none;max-width:38%;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:18px 14px;color:var(--muted);font-size:15px;margin:0}
+footer{margin:34px 4px 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p{margin:4px 0}
+@media(min-width:600px){main{padding-top:48px}.hero>img{width:88px;height:88px}.hero h1{font-size:32px}.add{padding:20px}}
+@media(prefers-reduced-motion:no-preference){.btn,.urlrow button{transition:opacity .15s}.btn:active,.urlrow button:active{opacity:.7}}
+</style>
 </head>
 <body>
-  <main>
-    <img src="./CydiaIcon.png" alt="Repo Icon">
-    <h1>Doimty's Repo</h1>
-    <p>越狱软件源，支持 Sileo / Saily / Zebra 等 APT 客户端。</p>
-    <a class="button" href="sileo://source/https://doimty.github.io/">添加到 Sileo</a>
-    <a class="button secondary" href="apt-repo://source/https://doimty.github.io/">添加到 Saily</a>
-    <a class="button secondary" href="zbra://sources/add/https://doimty.github.io/">添加到 Zebra</a>
-    <code>https://doimty.github.io/</code>
-  </main>
+<main>
+  <header class="hero">
+    <img class="squircle" src="./CydiaIcon.png" width="76" height="76" alt="Doimty's Repo 图标">
+    <div>
+      <h1>Doimty's Repo</h1>
+      <p>越狱软件源，收录 doimty 的插件与常用工具。</p>
+      <p class="stats" id="stats" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-add">
+    <div class="sh"><h2 id="h-add">添加源</h2></div>
+    <div class="card add">
+      <a class="btn primary" href="sileo://source/https://doimty.github.io/">添加到 Sileo</a>
+      <p class="sub" id="other">其他包管理器</p>
+      <div class="grid3" role="group" aria-labelledby="other">
+        <a class="btn secondary" href="zbra://sources/add/https://doimty.github.io/" aria-label="添加到 Zebra">Zebra</a>
+        <a class="btn secondary" href="apt-repo://source/https://doimty.github.io/" aria-label="添加到 Saily">Saily</a>
+        <a class="btn secondary" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://doimty.github.io/" aria-label="添加到 Cydia">Cydia</a>
+      </div>
+      <div class="urlrow">
+        <code id="repo-url">https://doimty.github.io/</code>
+        <button type="button" id="copy" aria-describedby="repo-url">复制</button>
+      </div>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="note">点按按钮会打开对应的包管理器；也可以复制源地址后手动添加。</p>
+  </section>
+
+  <noscript><p class="note">需要启用 JavaScript 才能显示软件包列表。源地址：https://doimty.github.io/</p></noscript>
+
+  <section aria-labelledby="h-own" id="own-sec">
+    <div class="sh"><h2 id="h-own">doimty 的插件</h2><span class="count" id="own-count"></span></div>
+    <div class="feat" id="own"><p class="card empty">正在读取软件包列表…</p></div>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <div class="sh"><h2 id="h-all">全部软件包</h2><span class="count" id="all-count" aria-live="polite"></span></div>
+    <label class="search">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5" stroke-linecap="round"/></svg>
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索软件包</span>
+      <input type="search" id="q" placeholder="搜索名称、包名、简介或作者" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    </label>
+    <div class="card list" id="all"><p class="empty">正在读取软件包列表…</p></div>
+  </section>
+
+  <footer>
+    <p>本源仅提供安装包，源码在各项目仓库维护。</p>
+    <p>GitHub：<a href="https://github.com/doimty">github.com/doimty</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var SITE = 'https://doimty.github.io/';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Copy button
+  var copyBtn = $('copy'), copyStatus = $('copy-status'), timer;
+  function flash(msg) {
+    copyStatus.textContent = msg;
+    clearTimeout(timer);
+    timer = setTimeout(function () { copyStatus.textContent = ''; }, 2400);
+  }
+  function selectUrl() {
+    var r = document.createRange(); r.selectNodeContents($('repo-url'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    return s;
+  }
+  copyBtn.addEventListener('click', function () {
+    var done = function () { flash('已复制。'); };
+    var fallback = function () {
+      var s = selectUrl(), ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) { s.removeAllRanges(); done(); } else { flash('已选中地址，请手动复制。'); }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(SITE).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  // Packages parsing
+  function parse(text) {
+    var out = [];
+    text.replace(/\r\n?/g, '\n').split(/\n[ \t]*\n/).forEach(function (block) {
+      var d = {}, key = null;
+      block.split('\n').forEach(function (line) {
+        if (!line) return;
+        if (/^[ \t]/.test(line)) {
+          if (key) { var t = line.trim(); d[key] += '\n' + (t === '.' ? '' : t); }
+          return;
+        }
+        var i = line.indexOf(':');
+        if (i < 1) return;
+        key = line.slice(0, i).trim().toLowerCase();
+        d[key] = line.slice(i + 1).trim();
+      });
+      if (d['package']) out.push(d);
+    });
+    return out;
+  }
+
+  // dpkg-style version comparison
+  function order(c) {
+    if (c === '~') return -1;
+    if (!c) return 0;
+    if (/[A-Za-z]/.test(c)) return c.charCodeAt(0);
+    return c.charCodeAt(0) + 256;
+  }
+  function verrev(a, b) {
+    var i = 0, j = 0;
+    while (i < a.length || j < b.length) {
+      var diff = 0;
+      while ((i < a.length && !/\d/.test(a[i])) || (j < b.length && !/\d/.test(b[j]))) {
+        var ac = i < a.length && !/\d/.test(a[i]) ? order(a[i]) : 0;
+        var bc = j < b.length && !/\d/.test(b[j]) ? order(b[j]) : 0;
+        if (ac !== bc) return ac - bc;
+        i++; j++;
+      }
+      while (a[i] === '0') i++;
+      while (b[j] === '0') j++;
+      while (i < a.length && /\d/.test(a[i]) && j < b.length && /\d/.test(b[j])) {
+        if (!diff) diff = a.charCodeAt(i) - b.charCodeAt(j);
+        i++; j++;
+      }
+      if (i < a.length && /\d/.test(a[i])) return 1;
+      if (j < b.length && /\d/.test(b[j])) return -1;
+      if (diff) return diff;
+    }
+    return 0;
+  }
+  function split(v) {
+    v = String(v || '').trim();
+    var e = 0, m = /^(\d+):/.exec(v);
+    if (m) { e = +m[1]; v = v.slice(m[0].length); }
+    var k = v.lastIndexOf('-');
+    return k < 0 ? [e, v, ''] : [e, v.slice(0, k), v.slice(k + 1)];
+  }
+  function vcmp(a, b) {
+    var x = split(a), y = split(b);
+    if (x[0] !== y[0]) return x[0] - y[0];
+    return verrev(x[1], y[1]) || verrev(x[2], y[2]);
+  }
+
+  // Helpers
+  function local(url) {
+    if (!url) return '';
+    url = url.trim();
+    if (url.indexOf(SITE) === 0) return './' + url.slice(SITE.length);
+    return /^https:\/\//i.test(url) ? url : '';
+  }
+  function safeFile(f) { return f && /^debs\/[^/]+\.deb$/.test(f) ? './' + f : ''; }
+  function person(s) { return String(s || '').replace(/\s*<[^>]*>/g, '').trim(); }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function letter(p) {
+    var n = (p.name || p.id).trim();
+    var ch = Array.from ? Array.from(n)[0] : n[0];
+    return (ch || '?').toUpperCase();
+  }
+  function genTile(p) {
+    var h = hash(p.id), a = h % 360, b = (a + 35 + (h >> 9) % 50) % 360;
+    var el = document.createElement('span');
+    el.className = 'tile gen squircle';
+    el.setAttribute('aria-hidden', 'true');
+    el.style.background = 'linear-gradient(140deg,hsl(' + a + ' 62% 52%),hsl(' + b + ' 68% 38%))';
+    el.textContent = letter(p);
+    return el;
+  }
+  function tile(p) {
+    var box = genTile(p);
+    if (!p.icon) return box;
+    var img = document.createElement('img');
+    img.alt = '';
+    img.style.opacity = '0';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    img.src = p.icon;
+    img.addEventListener('load', function () { img.style.opacity = '1'; box.style.background = 'var(--card)'; box.style.color = 'transparent'; box.style.textShadow = 'none'; });
+    img.addEventListener('error', function () { img.remove(); });
+    box.appendChild(img);
+    return box;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function linkFor(p) {
+    var a = document.createElement('a');
+    if (p.depiction) {
+      a.href = p.depiction;
+      a.setAttribute('aria-label', p.name + ' ' + p.version + '，查看说明页');
+    } else if (p.deb) {
+      a.href = p.deb;
+      a.setAttribute('aria-label', p.name + ' ' + p.version + '，下载安装包');
+    }
+    return a;
+  }
+  var ARCH = { 'iphoneos-arm64': 'rootless arm64', 'iphoneos-arm64e': 'RootHide arm64e' };
+
+  function build(stanzas) {
+    var map = {};
+    stanzas.forEach(function (s) {
+      var id = s['package'];
+      var p = map[id] || (map[id] = { id: id, all: [], archs: {} });
+      p.all.push(s);
+      if (s.architecture) p.archs[s.architecture] = true;
+    });
+    return Object.keys(map).map(function (id) {
+      var p = map[id];
+      var best = p.all.reduce(function (m, s) { return !m || vcmp(s.version, m.version) > 0 ? s : m; }, null);
+      var desc = (best.description || '').split('\n');
+      p.name = best.name || id;
+      p.version = best.version || '';
+      p.desc = desc.join(' ').replace(/\s+/g, ' ').trim();
+      p.author = person(best.author || best.maintainer);
+      p.section = (best.section || '').trim();
+      p.icon = local(best.icon);
+      p.depiction = local(best.depiction);
+      p.deb = safeFile(best.filename);
+      p.own = /doimty|灰灰/i.test((best.author || '') + ' ' + (best.maintainer || ''));
+      p.archList = Object.keys(p.archs).sort().map(function (a) { return ARCH[a] || a.replace(/^iphoneos-/, ''); });
+      p.hay = [p.name, id, p.desc, best.author || '', best.maintainer || ''].join(' ').toLowerCase();
+      return p;
+    });
+  }
+
+  function renderOwn(pkgs) {
+    var box = $('own');
+    box.textContent = '';
+    var own = pkgs.filter(function (p) { return p.own; }).sort(function (a, b) {
+      var sa = (a.depiction ? 2 : 0) + (a.icon ? 1 : 0), sb = (b.depiction ? 2 : 0) + (b.icon ? 1 : 0);
+      return sb - sa || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+    });
+    $('own-count').textContent = own.length + ' 个';
+    if (!own.length) { $('own-sec').hidden = true; return; }
+    own.forEach(function (p) {
+      var a = linkFor(p);
+      a.className = 'card pkg';
+      a.appendChild(tile(p));
+      var body = el('div', 'body');
+      var top = el('div', 'top');
+      top.appendChild(el('span', 'name', p.name));
+      top.appendChild(el('span', 'ver', p.version));
+      body.appendChild(top);
+      if (p.desc) body.appendChild(el('p', 'desc', p.desc));
+      var chips = el('div', 'chips');
+      p.archList.forEach(function (t) { chips.appendChild(el('span', 'chip', t)); });
+      chips.appendChild(el('span', 'chip kind', p.depiction ? '说明页' : '安装包'));
+      body.appendChild(chips);
+      a.appendChild(body);
+      box.appendChild(a);
+    });
+  }
+
+  var rows = [];
+  function renderAll(pkgs) {
+    var box = $('all');
+    box.textContent = '';
+    pkgs.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); })
+      .forEach(function (p) {
+        var a = linkFor(p);
+        a.className = 'row';
+        a.appendChild(tile(p));
+        var rb = el('div', 'rb');
+        rb.appendChild(el('div', 'rname', p.name));
+        rb.appendChild(el('div', 'rmeta', [p.version, p.author].filter(Boolean).join(' · ')));
+        a.appendChild(rb);
+        if (p.section) a.appendChild(el('span', 'chip', p.section));
+        box.appendChild(a);
+        rows.push({ p: p, node: a });
+      });
+    var empty = el('p', 'empty', '没有找到匹配的软件包。');
+    empty.hidden = true; empty.id = 'none';
+    box.appendChild(empty);
+    filter();
+  }
+  function filter() {
+    var q = $('q').value.trim().toLowerCase(), n = 0;
+    var terms = q ? q.split(/\s+/) : [];
+    rows.forEach(function (r) {
+      var ok = terms.every(function (t) { return r.p.hay.indexOf(t) >= 0; });
+      r.node.hidden = !ok;
+      if (ok) n++;
+    });
+    if (!rows.length) return;
+    $('none').hidden = n > 0;
+    $('all-count').textContent = q ? n + ' / ' + rows.length + ' 个' : '共 ' + rows.length + ' 个';
+  }
+  $('q').addEventListener('input', filter);
+
+  function fmtDate(d) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d);
+      var g = {}; parts.forEach(function (x) { g[x.type] = x.value; });
+      return g.year + ' 年 ' + parseInt(g.month, 10) + ' 月 ' + parseInt(g.day, 10) + ' 日';
+    } catch (e) {
+      return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+    }
+  }
+  function fail() {
+    var msg = '无法读取软件包列表。';
+    $('own').textContent = ''; $('own').appendChild(el('p', 'card empty', msg));
+    $('all').textContent = ''; $('all').appendChild(el('p', 'empty', msg));
+  }
+
+  var get = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
+  var releaseP = get('./Release').then(function (t) {
+    var m = /^Date:\s*(.+)$/m.exec(t); if (!m) return null;
+    var d = new Date(m[1].trim()); return isNaN(d) ? null : d;
+  }, function () { return null; });
+
+  get('./Packages').then(function (text) {
+    var pkgs = build(parse(text));
+    if (!pkgs.length) throw new Error('empty');
+    renderOwn(pkgs);
+    renderAll(pkgs);
+    releaseP.then(function (d) {
+      $('stats').textContent = pkgs.length + ' 个软件包' + (d ? ' · 最近更新 ' + fmtDate(d) : '');
+    });
+  }).catch(fail);
+})();
+</script>
 </body>
 </html>
