@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>URL Scheme Guard 0.6.1 · Doimty Repo</title>
+<meta name="description" content="让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则，RootHide 专用。">
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--fg:#18212b;--muted:#606b78;--accent:#286852;--line:#dde2e7}
+@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#1b2229;--fg:#e8edf3;--muted:#a2aebb;--accent:#87d0b0;--line:#35414a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:700px;margin:0 auto;padding:28px 20px 50px}header{display:flex;gap:18px;align-items:center;margin:10px 0 26px}header img{width:76px;height:76px;border-radius:18px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:10px 0}a{color:var(--accent);text-underline-offset:3px}small,.muted{color:var(--muted)}section{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:16px 0}ul,ol{padding-left:21px;margin-bottom:0}.downloads{display:grid;gap:10px}.button{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-weight:600}code{font-size:.88em;overflow-wrap:anywhere}footer{font-size:14px;color:var(--muted);padding-top:12px}
+</style>
+</head>
+<body><main>
+<a href="../../">Doimty's Repo</a>
+<header><img src="../../icons/com.doimty.urlschemeguard.png" alt="URL Scheme Guard 图标"><div><h1>URL Scheme Guard</h1><small>0.6.1 · RootHide · arm64e</small></div></header>
+<p>让 App 之间的<strong>链接跳转</strong>更可控。按 <strong>URL Scheme</strong> 直接拦截，或者转到别的地址；规则可以对<strong>所有 App</strong> 生效，也可以只限制<strong>某个 App</strong>，在系统设置里就能管理。</p>
+<p class="muted" lang="en">Block or redirect URL schemes globally or per calling app, enforced in both the calling app and lsd.</p>
+<section><h2>功能</h2><ul>
+<li><strong>直接拦截：</strong>按 Scheme 拦截跳转，例如不让 App 打开 <code>weixin://</code> 链接。</li>
+<li><strong>转到别处：</strong>把某个 Scheme 改为打开另一个地址。只填 Scheme（如 <code>https</code>）会保留链接的其余部分，填完整网址则整个替换。</li>
+<li><strong>单独设置：</strong>规则可以只对某个 App 生效，按发起跳转的 App 判断；不限定时对所有 App 生效。</li>
+<li><strong>两处生效：</strong>在发起跳转的 App 内和系统的 Launch Services 守护进程（lsd）中都会检查，经其他进程转发的跳转也能拦住。</li>
+<li><strong>自动发现：</strong>设置里可以浏览已安装的 App 和它们注册的 Scheme，直接选取，不用自己去查。</li>
+<li><strong>文本编辑：</strong>一行一条规则，方便批量导入；有无法识别的行时不会保存，规则文件保持不变。</li>
+<li><strong>即时生效：</strong>修改规则后会通知各进程立即重新加载，无需注销。</li>
+</ul></section>
+<section><h2>使用方法</h2><ol>
+<li>安装后注销一次，让已经在运行的 App 加载插件。</li>
+<li>打开「设置 → URL Scheme Guard」，打开「启用拦截」。</li>
+<li>点「添加规则」，填写 Scheme，选择「直接拦截」或「转到别处」；如果只想限制部分 App，在「适用范围」里勾选。</li>
+<li>也可以进入「单独设置」，选择一个 App，用「选择 Scheme」或「输入 Scheme」添加只对它生效的规则。</li>
+<li>批量导入用「文本编辑」：<code>weixin</code> 表示拦截，<code>weixin = https</code> 表示转到其他地址，以 <code>#</code> 开头的行会被忽略。保存会整体替换对所有 App 生效的规则，删掉一行就删掉那条规则。</li>
+</ol></section>
+<section><h2>0.6.1 更新了什么</h2><ul>
+<li>设置界面全面重做：首页显示保护状态和规则数量，分为「全部规则」「单独设置」「文本编辑」「添加规则」四项。</li>
+<li>规则改为两行显示，配有注册该 Scheme 的 App 图标；红色表示直接拦截，蓝色表示转到别处。分组标题显示数量。</li>
+<li>左滑规则即可删除；多个 App 共用的规则可以左滑把当前 App「移出」，其他 App 不受影响。</li>
+<li>规则编辑页重做：输入时即时检查，带跳转预览，可以从已安装 App 中选取 Scheme。</li>
+<li>文本编辑页加入行号、着色和符号快捷栏，无法识别的行会标红并写明行号。</li>
+<li>在某个 App 的「选择 Scheme」页中，可以一键「全部禁止」。</li>
+<li>图标统一为超椭圆样式，适配深色模式和动态字体；不再提示注销，规则修改即时生效。</li>
+</ul>
+<p class="muted"><strong>0.5.6：</strong>修复 iOS 15.1.1 上在规则编辑页切换转发开关时设置闪退的问题；设置首页新增图标、标题和关于信息。</p>
+<p class="muted"><strong>0.5.5：</strong>设置界面支持简体中文；把只针对部分 App 的规则改为对所有 App 生效前会先确认；修正 RootHide 下安装脚本的路径。</p>
+</section>
+<section><h2>下载与兼容性</h2><p>优先在包管理器中刷新本源后安装或升级。</p>
+<div class="downloads">
+<a class="button" href="../../debs/com.doimty.urlschemeguard_0.6.1_iphoneos-arm64e.deb">下载 0.6.1 · RootHide</a>
+</div>
+<p class="muted">此包为 RootHide 专用 arm64e 包，声明最低 iOS 14.0，目前只在 iOS 15.1.1 上实测。依赖 RootHide、ElleKit 或 Mobile Substrate、PreferenceLoader。不是通用 rootless 安装包。</p></section>
+<section><h2>使用时请注意</h2><p>「转到别处」只在发起跳转的 App 已加载插件时才会真正打开新地址；经其他进程转发的跳转，lsd 无法改写链接，只会拦截。</p><p>规则判断的是实际发起跳转的 App。有些跳转由系统组件（例如 SpringBoard）代为发起，这时要对系统组件设置规则才会生效。规则文件读取失败时插件不做任何拦截，链接按原样打开。</p></section>
+<footer>作者与维护：doimty</footer>
+</main></body></html>
