@@ -1010,6 +1010,46 @@ MD5sum: e49ae77e485467b966fbf34464632838
 SHA1: 46a67a35963c8506c895eed3bd813e107997b852
 SHA256: 47ded6a4a302c7b239ab19cb58840491a15d63d7dd9b2ee48e85d9c25d93ab7a
 
+Package: com.doimty.vedette
+Name: Vedette
+Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优先级，支持内存上限及回收优先级规则
+Conflicts: com.udevs.vedette
+Replaces: com.udevs.vedette
+Maintainer: doimty
+Author: udevs
+Section: Tweaks
+Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
+Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
+Architecture: iphoneos-arm64
+Version: 1.1.15-1
+Installed-Size: 1688
+Filename: debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64.deb
+Size: 325068
+MD5sum: 4c4fd6d7f6ba836c2835e44804f4d0f6
+SHA1: 163b7a39a74e1f8806a48eb84fe86d4d30cd163e
+SHA256: cb99bdc07ee6fef7eeeeddebd93bd7a784c05a84362784ce06d00b96a8ef32eb
+
+Package: com.doimty.vedette
+Name: Vedette
+Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优先级，支持内存上限及回收优先级规则
+Conflicts: com.udevs.vedette
+Replaces: com.udevs.vedette
+Maintainer: doimty
+Author: udevs
+Section: Tweaks
+Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
+Icon: https://doimty.github.io/icons/com.doimty.vedette.png
+Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
+Architecture: iphoneos-arm64e
+Version: 1.1.15-1
+Installed-Size: 1688
+Filename: debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64e.deb
+Size: 321592
+MD5sum: 5a522d708cb73140bdd4a5a13d826e3f
+SHA1: 4bfc92b409c53d84555e0036dd393cd2955d92c0
+SHA256: 7795a05df22dd496c80119a9bbe079f885f02f4d1b9b0130e3c23fb1721508e9
+
 Package: com.eliassfeir.smartnetwork
 Section: Tweaks
 Installed-Size: 1272

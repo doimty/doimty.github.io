@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Vedette 1.1.14-9 · Doimty Repo</title>
+<title>Vedette 1.1.15-1 · Doimty Repo</title>
 <meta name="description" content="分别设置 App、守护进程和 App 扩展的 CPU 用量、运行优先级、内存上限与回收优先级，支持 rootless 与 RootHide。">
 <style>
-:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--fg:#18212b;--muted:#606b78;--accent:#286852;--line:#dde2e7}
-@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#1b2229;--fg:#e8edf3;--muted:#a2aebb;--accent:#87d0b0;--line:#35414a}}
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--fg:#18212b;--muted:#606b78;--accent:#0a6ce0;--line:#dde2e7}
+@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#1b2229;--fg:#e8edf3;--muted:#a2aebb;--accent:#5aa9ff;--line:#35414a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:700px;margin:0 auto;padding:28px 20px 50px}header{display:flex;gap:18px;align-items:center;margin:10px 0 26px}header img{width:76px;height:76px;border-radius:18px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:10px 0}a{color:var(--accent);text-underline-offset:3px}small,.muted{color:var(--muted)}section{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:16px 0}ul{padding-left:21px;margin-bottom:0}.downloads{display:grid;gap:10px}.button{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-weight:600}code{font-size:.88em;overflow-wrap:anywhere}footer{font-size:14px;color:var(--muted);padding-top:12px}
 </style>
 </head>
 <body><main>
 <a href="../../">Doimty's Repo</a>
-<header><img src="../../icons/com.doimty.vedette.png" alt="Vedette 图标"><div><h1>Vedette</h1><small>1.1.14-9 · iOS 15 及以上</small></div></header>
+<header><img src="../../icons/com.doimty.vedette.png" alt="Vedette 图标"><div><h1>Vedette</h1><small>1.1.15-1 · iOS 15 及以上</small></div></header>
 <p>分别设置每个 <strong>App、守护进程和 App 扩展</strong>的 <strong>CPU 用量</strong>、<strong>运行优先级</strong>、<strong>内存上限</strong>和<strong>回收优先级</strong>，在系统设置里就能调整。</p>
 <p class="muted" lang="en">Separate CPU, nice priority, memory limit and reclaim priority settings for apps, daemons and app extensions.</p>
 <section><h2>四种规则，可以分开用</h2><ul>
@@ -24,17 +24,23 @@
 <li><strong>关闭后恢复：</strong>会先记住调整前的值，关闭或删除设置时尝试还原；如果被别的工具改过，不会强行改回去。</li>
 <li><strong>查看结果：</strong>上次应用结果有 nice、内存、回收优先级三行，点进去能看到状态、设置目标和最近读回。显示的是历史记录，不是实时监控。</li>
 </ul></section>
-<section><h2>1.1.14-9 更新了什么</h2><ul>
-<li>内存上限和回收优先级设置现在会实际生效（此前只能保存设置）：可以按 App、守护进程和扩展分别设置，不再限制具体机型或系统版本组合；插件会保留原始值，关闭或卸载时尽量恢复。</li>
-<li>“上次应用结果”重做：三行短结果，点进去能看到状态、设置目标和最近读回。所有已识别的实例都确认后才算生效；只有部分实例成功时会写明“部分确认（x/y）”和未应用的数量，不再把多实例一律当成部分成功。</li>
-<li>结果详情按“结果 / 检查 / 诊断”分区显示，长内容和放大字体下也能正常排版；保存的结果页只保留状态、目标值和最近读回三项。</li>
-<li>修复个别情况下结果设置被误判为“设置不完整”的问题，结果页可以直接返回编辑；修正“是 / 否”诊断文字的翻译。</li>
-<li>应用、守护进程和扩展清单只加载一次，内容没变化就不重复重建，重新打开列表更快。</li>
+<section><h2>1.1.15-1 更新了什么</h2><ul>
+<li>新的插件图标。</li>
+<li>规则备份：可以把全部规则导出为备份文件，也能从备份导入恢复。</li>
+<li>独立配置文件：规则改存到自己的 <code>com.doimty.vedette</code>，第一次打开时自动从旧配置迁移一次，不会覆盖已有的新规则。</li>
+<li>设置界面重新设计：顶部显示版本；条目改成系统设置风格的图标方块；规则页按需展开，不常用的选项移到“高级”页；数值带单位并检查输入；新增帮助页。</li>
+<li>扩展列表显示所属 App 的图标，列表支持下拉刷新。</li>
+<li>守护进程列表会保存缓存，第二次打开几乎立刻显示。</li>
+<li>移除原作者相关链接。</li>
+</ul></section>
+<section><h2>1.1.14-9</h2><ul>
+<li>内存上限和回收优先级设置会实际生效，可以按 App、守护进程和扩展分别设置；关闭或卸载时尽量恢复原值。</li>
+<li>“上次应用结果”重做为三行短结果，点进去可看状态、目标值和最近读回。</li>
 </ul></section>
 <section><h2>下载与兼容性</h2><p>优先在包管理器中刷新本源后安装，由客户端按环境选择对应架构。</p>
 <div class="downloads">
-<a class="button" href="../../debs/com.doimty.vedette_1.1.14-9_iphoneos-arm64.deb">Rootless · iphoneos-arm64</a>
-<a class="button" href="../../debs/com.doimty.vedette_1.1.14-9_iphoneos-arm64e.deb">RootHide · iphoneos-arm64e</a>
+<a class="button" href="../../debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64.deb">Rootless · iphoneos-arm64</a>
+<a class="button" href="../../debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64e.deb">RootHide · iphoneos-arm64e</a>
 </div>
 <p class="muted">依赖 PreferenceLoader、Substrate 兼容注入环境及 AltList；roothide 包另依赖 RootHide。</p></section>
 <section><h2>使用时请注意</h2><p>运行优先级不等于 CPU 用量上限，也不等于保后台。CPU 限制太低或优先级调得太激进，可能反而卡顿；不要让多个工具反复修改同一目标。</p><p>内存上限和回收优先级会实际写入目标进程。设置值可能被系统改写或拒绝，结果页显示的是实际读回；进程重新启动后，规则会重新应用。高回收优先级不能避免进程超出内存上限后被系统终止。</p><p>卸载前会尽量恢复调整前的值（使用之前观测到的数值，不保证完全等于系统最初策略），恢复失败只提示，不会挡住卸载；进程退出或重启后，本次调整也会失效。恢复记录会保留，必要时可以查看。</p></section>
