@@ -87,5 +87,15 @@
   "debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64e.deb": {
     "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
     "Author": "doimty"
+  },
+  "debs/com.doimty.nrmanager_2.0.6_iphoneos-arm64.deb": {
+    "Name": "NR Manager",
+    "Description": "按 SIM 卡自由限制 5G NR / 4G LTE 频段，支持双卡；随时一键恢复原始频段，卸载自动恢复。",
+    "Icon": "https://doimty.github.io/icons/com.doimty.nrmanager.png"
+  },
+  "debs/com.doimty.nrmanager_2.0.6_iphoneos-arm64e.deb": {
+    "Name": "NR Manager",
+    "Description": "按 SIM 卡自由限制 5G NR / 4G LTE 频段，支持双卡；随时一键恢复原始频段，卸载自动恢复。",
+    "Icon": "https://doimty.github.io/icons/com.doimty.nrmanager.png"
   }
 }
