@@ -783,6 +783,43 @@ SHA256: b96bfa462178b034897400cec04cdbd334a27453f8582f6738de0dc6e7c741ff
 Package: com.doimty.promotion
 Name: ProMotion 120Hz
 Author: doimty
+Description: High-refresh policy tweak for supported iPhone Pro models, with app and system refresh requests, a persistent SpringBoard keepalive, and automatic game-aware pacing.
+Depends: firmware (>= 15.0), mobilesubstrate
+Conflicts: cn.zqbb.fix120hz, cn.zqbb.fix120hz15, com.zqbb.fix120hz, com.zqbb.dynamic120hz
+Maintainer: doimty
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 1.0.15-1
+Installed-Size: 240
+Depiction: https://doimty.github.io/depictions/com.doimty.promotion/
+Filename: debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64.deb
+Size: 32368
+MD5sum: 9c3344ffbd898ffa4fc3e55c1a9228b2
+SHA1: a51341b5d5fe0025947e29df16af83aba76a25d2
+SHA256: f2ffc199dcabebbaca5b82537e5ff1edf133e6a033813c334d016ef2de25d950
+
+Package: com.doimty.promotion
+Name: ProMotion 120Hz
+Author: doimty
+Description: High-refresh policy tweak for supported iPhone Pro models, with app and system refresh requests, a persistent SpringBoard keepalive, and automatic game-aware pacing.
+Depends: firmware (>= 15.0), mobilesubstrate
+Conflicts: cn.zqbb.fix120hz, cn.zqbb.fix120hz15, com.zqbb.fix120hz, com.zqbb.dynamic120hz
+Maintainer: doimty
+Section: Tweaks
+Architecture: iphoneos-arm64e
+Version: 1.0.15-1
+Installed-Size: 112
+Tag: supports::roothide
+Depiction: https://doimty.github.io/depictions/com.doimty.promotion/
+Filename: debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64e.deb
+Size: 22680
+MD5sum: 425f2c1c4a1c08e28afc27c655087094
+SHA1: f2b43df75ebeddfb836b81ca905e6e40efb2b6dc
+SHA256: aeae08028cc92ff437cfd40079bd006e88a47e24b617831215ca2da086f8dfed
+
+Package: com.doimty.promotion
+Name: ProMotion 120Hz
+Author: doimty
 Description: 强制全局 120Hz ProMotion 刷新率，解除系统 80Hz 限制。仅支持 iPhone 13 Pro 及以上。
 Depends: mobilesubstrate
 Maintainer: doimty

@@ -6,6 +6,12 @@
   "debs/com.doimty.promotion_1.0.14-1_iphoneos-arm64e.deb": {
     "Depiction": "https://doimty.github.io/depictions/com.doimty.promotion/"
   },
+  "debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64.deb": {
+    "Depiction": "https://doimty.github.io/depictions/com.doimty.promotion/"
+  },
+  "debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64e.deb": {
+    "Depiction": "https://doimty.github.io/depictions/com.doimty.promotion/"
+  },
   "debs/com.ps.letmeblock_1.3.0-2_iphoneos-arm64e.deb": {
     "Depiction": "https://doimty.github.io/depictions/com.ps.letmeblock/",
     "SileoDepiction": null
