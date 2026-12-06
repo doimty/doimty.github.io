@@ -545,6 +545,44 @@ MD5sum: 2b5cc48b60e48f2a81d7b9070a1b05d3
 SHA1: 5e5cb75d9cf0e3508f874f5f15b255529574362c
 SHA256: 9869ed1f8072dc7ec8bfbbcba31e64b6fb0329138d1a84a39b774fe5db966cea
 
+Package: com.doimty.insulation
+Name: insulation
+Description: 解除温控，一切从简即可。支持命令行切换模式：ins off（原生温控）/ ins low（低功耗）/ ins max（全性能）/ ins status（查看当前模式）
+Maintainer: doimty
+Author: be-huge & doimty
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), preferenceloader
+Conflicts: com.be-huge.insulation
+Replaces: com.be-huge.insulation
+Provides: com.be-huge.insulation
+Architecture: iphoneos-arm64
+Version: 0.1.43.3
+Installed-Size: 864
+Filename: debs/com.doimty.insulation_0.1.43.3_iphoneos-arm64.deb
+Size: 89142
+MD5sum: 5e023e2ea19c0f4d9e98341a781cc6a9
+SHA1: d78c908b4d7f43f64d3c7bd21a37cba07e30585e
+SHA256: 6fb39055defb001f58f24b780bfd30976e87c90a3aea3ebd9e1d57344b76bc88
+
+Package: com.doimty.insulation
+Name: insulation
+Description: 解除温控，一切从简即可。支持命令行切换模式：ins off（原生温控）/ ins low（低功耗）/ ins max（全性能）/ ins status（查看当前模式）
+Maintainer: doimty
+Author: be-huge & doimty
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), preferenceloader
+Conflicts: com.be-huge.insulation
+Replaces: com.be-huge.insulation
+Provides: com.be-huge.insulation
+Architecture: iphoneos-arm64e
+Version: 0.1.43.3
+Installed-Size: 864
+Filename: debs/com.doimty.insulation_0.1.43.3_iphoneos-arm64e.deb
+Size: 87180
+MD5sum: 290e936b63072a47f916f8a6fbdac2b1
+SHA1: 294378e91975d5b9e3d72aad1894a87cb1b19fad
+SHA256: 0f91cecc05b7d80e9e7ac6bf50f0cbba05d81640d4b3400c3ff58bda02922a29
+
 Package: com.doimty.mountfont
 Name: Filza Font Mount Script
 Section: System
