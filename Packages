@@ -1607,3 +1607,22 @@ MD5sum: 0384d04d2ad3074f966759e50eb47fe7
 SHA1: db7280dbe1c26cca6daa3fd358bbb2bef82973d8
 SHA256: fe9f71535a7e99d28c2e62dc4cb8fa966ffbb84246fcece7ec9ebac5fd815027
 
+Package: ru.domo.cocoatop64
+Name: CocoaTop
+Description: Process Viewer for iOS GUI (jailbreak build, roothide).
+Depends: firmware (>= 12.0) | org.swift.libswift
+Conflicts: ru.domo.cocoatop
+Replaces: ru.domo.cocoatop
+Breaks: ru.domo.cocoatop
+Author: Domo, SXX
+Maintainer: doimty
+Section: Applications
+Architecture: iphoneos-arm64e
+Version: 3.0.9
+Installed-Size: 4344
+Filename: debs/ru.domo.cocoatop64_3.0.9_iphoneos-arm64e.deb
+Size: 2224376
+MD5sum: 5087dc9268f921b5e84c4f601da06d7e
+SHA1: fb79990ccf8da07295d18700abf836df3e2a8273
+SHA256: 06018bc59fff8933db1cea4e60470c0eb72932a7618cba841683164ed0035b72
+
