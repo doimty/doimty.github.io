@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>libhooker 1.6.9-26 · Doimty Repo</title>
+<title>libhooker 1.6.9-27 · Doimty Repo</title>
 <meta name="description" content="RootHide 版 libhooker：Hook 引擎、插件加载器与安全模式，支持 iOS 15–17。">
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--fg:#18212b;--muted:#606b78;--accent:#286852;--line:#dde2e7}
@@ -13,7 +13,7 @@
 </head>
 <body><main>
 <a href="../../">Doimty's Repo</a>
-<header><img src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标"><div><h1>libhooker</h1><small>1.6.9-26 · RootHide · arm64e</small></div></header>
+<header><img src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标"><div><h1>libhooker</h1><small>1.6.9-27 · RootHide · arm64e</small></div></header>
 <p>CoolStar 的 <strong>libhooker</strong> 移植到 <strong>RootHide</strong> 的版本，负责 Hook 引擎、<strong>插件加载</strong>和<strong>安全模式</strong>，可以替代 ElleKit 给插件提供 Substrate 接口。</p>
 <p class="muted" lang="en">libhooker engine, tweak loader and safe mode for iOS 15+ RootHide.</p>
 <section><h2>功能</h2><ul>
@@ -22,7 +22,8 @@
 <li><strong>安全模式：</strong>插件导致 SpringBoard 崩溃时自动进入安全模式，方便卸载出问题的插件。</li>
 <li><strong>可选管理器：</strong>配合 libhooker Configurator 可以按 App 或进程启停插件。</li>
 </ul></section>
-<section><h2>1.6.9-26 更新了什么</h2><ul>
+<section><h2>1.6.9-27 更新了什么</h2><ul>
+<li>包名改为 libhooker，代码与 1.6.9-26 相同。</li>
 <li>同步上游 w2599/libhooker-roothide 1.6.9-25：入口覆盖分析、共享缓存索引、系统子框架 Hook 修复。</li>
 <li>支持 iOS 15：缺少 iOS 16 才有的 dyld 接口时改用公开接口查找镜像，共享缓存里的库不再查找失败。</li>
 <li>修复 fork 后 dyld 状态导致的启动问题。</li>
@@ -31,7 +32,7 @@
 </ul></section>
 <section><h2>下载与兼容性</h2><p>优先在包管理器中刷新本源后安装或升级。</p>
 <div class="downloads">
-<a class="button" href="../../debs/org.coolstar.libhooker_1.6.9-26_iphoneos-arm64e.deb">下载 1.6.9-26 · RootHide</a>
+<a class="button" href="../../debs/org.coolstar.libhooker_1.6.9-27_iphoneos-arm64e.deb">下载 1.6.9-27 · RootHide</a>
 </div>
 <p class="muted">RootHide 专用 arm64e 包，支持 iOS 15.0 到 17.x。不是通用 rootless 安装包。</p></section>
 <section><h2>使用时请注意</h2><p>安装会<strong>替换 ElleKit</strong>，并与 Mobile Substrate、Substitute 冲突。它会自称提供 ellekit 和 mobilesubstrate，依赖这两者的插件可以照常安装。</p><p>安装或升级后请在越狱工具里重启用户空间，让已运行的进程载入新版。iOS 15 支持仍在实测阶段，遇到问题可以进安全模式卸载插件。</p></section>
