@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>libhooker Configurator 1.5 · Doimty Repo</title>
+<title>libhooker Configurator 1.5.1 · Doimty Repo</title>
 <meta name="description" content="libhooker 的插件管理器：按 App、SpringBoard 和后台进程启停插件，RootHide 专用。">
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--fg:#18212b;--muted:#606b78;--accent:#286852;--line:#dde2e7}
@@ -13,7 +13,7 @@
 </head>
 <body><main>
 <a href="../../">Doimty's Repo</a>
-<header><img src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标"><div><h1>libhooker Configurator</h1><small>1.5 · RootHide · arm64e</small></div></header>
+<header><img src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标"><div><h1>libhooker Configurator</h1><small>1.5.1 · RootHide · arm64e</small></div></header>
 <p>libhooker 的<strong>插件管理器</strong>。可以全局开关插件，也可以按 <strong>App</strong>、<strong>SpringBoard</strong> 和<strong>后台进程</strong>分别设置，还能对单个进程允许或禁止某些插件。</p>
 <p class="muted" lang="en">Optional process and tweak configuration for libhooker on RootHide Procursus.</p>
 <section><h2>功能</h2><ul>
@@ -29,7 +29,8 @@
 <li>改完后重新打开对应 App；SpringBoard 的设置需要注销生效。</li>
 <li>需要重启用户空间时，请在 Dopamine 里操作。</li>
 </ol></section>
-<section><h2>1.5 更新了什么</h2><ul>
+<section><h2>1.5.1 更新了什么</h2><ul><li>包名改为 libhooker Configurator，代码与 1.5 相同。</li></ul>
+<p class="muted"><strong>1.5：</strong></p><ul>
 <li>版本列表和插件目录改在后台读取，打开更流畅；读取失败时保留上次的结果。</li>
 <li>修复下拉刷新一直转圈的问题。</li>
 <li>修复路径规范化把 <code>/private</code> 前缀去掉、导致部分设置不生效的问题。</li>
@@ -37,7 +38,7 @@
 </ul></section>
 <section><h2>下载与兼容性</h2><p>优先在包管理器中刷新本源后安装或升级。</p>
 <div class="downloads">
-<a class="button" href="../../debs/org.coolstar.libhooker-configurator_1.5_iphoneos-arm64e.deb">下载 1.5 · RootHide</a>
+<a class="button" href="../../debs/org.coolstar.libhooker-configurator_1.5.1_iphoneos-arm64e.deb">下载 1.5.1 · RootHide</a>
 </div>
 <p class="muted">RootHide 专用 arm64e 包，支持 iOS 15.0 到 17.x，依赖 libhooker 1.6.9-23 或更新版本。</p></section>
 <section><h2>使用时请注意</h2><p>RootHide 版不带原版的提权助手，App 本身不会注销或重启，只保存设置。正在运行的进程不会即时读取新设置。</p></section>

@@ -1499,7 +1499,7 @@ SHA256: 4f46edd61ede7099b98279f6c0622e1f51686df57a70a70c96c5fccba9e4f699
 
 Package: org.coolstar.libhooker-configurator
 Name: libhooker Configurator
-Version: 1.5
+Version: 1.5.1
 Architecture: iphoneos-arm64e
 Priority: optional
 Section: Tweaks
@@ -1511,11 +1511,11 @@ Description: Optional process and tweak configuration for libhooker on RootHide 
  Licensed for the Procursus bootstrap only.
 Icon: https://doimty.github.io/icons/org.coolstar.libhooker.png
 Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/
-Filename: debs/org.coolstar.libhooker-configurator_1.5_iphoneos-arm64e.deb
-Size: 299304
-MD5sum: d1120786c9f3a61d5ed3bb6848b96b82
-SHA1: 7b800aa0c9bd90b982e31cb6464c2e11b31d2b4e
-SHA256: 89af12cedbea620477eced8e648464f3688fe02e83ba633cde90629756c120a7
+Filename: debs/org.coolstar.libhooker-configurator_1.5.1_iphoneos-arm64e.deb
+Size: 299176
+MD5sum: 57dd01caec0bf86aaf84252184cbb07e
+SHA1: 27ba9ec0ad412884b934f6e85a641d06a35b58bd
+SHA256: 864115930d630ed0afb127a81b51b0fd662406e684a93c3034dad9ab281f1fbf
 
 Package: org.coolstar.libhooker
 Name: libhooker
@@ -1530,14 +1530,14 @@ Replaces: ellekit, mobilesubstrate, com.ex.libsubstitute
 Provides: ellekit (= 1.2-3), mobilesubstrate (= 99)
 Icon: https://doimty.github.io/icons/org.coolstar.libhooker.png
 Architecture: iphoneos-arm64e
-Version: 1.6.9-26
+Version: 1.6.9-27
 Installed-Size: 580
 Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker/
-Filename: debs/org.coolstar.libhooker_1.6.9-26_iphoneos-arm64e.deb
-Size: 53038
-MD5sum: 1619c3aca6243dde492ca11150918a91
-SHA1: 607c6aadef775a1bfc3c847490a483c5cfd9a3eb
-SHA256: 57389ba70963c10160a82a6f736d0f1237575fecfb27aed46b7badce5e7ea0b4
+Filename: debs/org.coolstar.libhooker_1.6.9-27_iphoneos-arm64e.deb
+Size: 53010
+MD5sum: 28b69e50207e59c4bebee570801c4acd
+SHA1: a31e87503ab001ca7a34219404c5bc3e50b49dfe
+SHA256: ec8caa1b38ad8924c34e24ebea830f6b13fd4b2c25250584104734944a966e59
 
 Package: re.frida.server
 Name: Frida

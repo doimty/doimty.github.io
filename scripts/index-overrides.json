@@ -104,12 +104,12 @@
     "Description": "按 SIM 卡自由限制 5G NR / 4G LTE 频段，支持双卡；随时一键恢复原始频段，卸载自动恢复。",
     "Icon": "https://doimty.github.io/icons/com.doimty.nrmanager.png"
   },
-  "debs/org.coolstar.libhooker_1.6.9-26_iphoneos-arm64e.deb": {
+  "debs/org.coolstar.libhooker_1.6.9-27_iphoneos-arm64e.deb": {
     "Icon": "https://doimty.github.io/icons/org.coolstar.libhooker.png",
     "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker/",
     "SileoDepiction": null
   },
-  "debs/org.coolstar.libhooker-configurator_1.5_iphoneos-arm64e.deb": {
+  "debs/org.coolstar.libhooker-configurator_1.5.1_iphoneos-arm64e.deb": {
     "Icon": "https://doimty.github.io/icons/org.coolstar.libhooker.png",
     "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/"
   }
