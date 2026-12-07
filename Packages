@@ -1480,10 +1480,10 @@ Description: Optional process and tweak configuration for libhooker on RootHide 
 Icon: https://doimty.github.io/icons/org.coolstar.libhooker.png
 Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/
 Filename: debs/org.coolstar.libhooker-configurator_1.5_iphoneos-arm64e.deb
-Size: 299320
-MD5sum: f6be8164182cb5d6fc08163fefac050e
-SHA1: ff83876019d7c7af4aea73adbc09c2735326048f
-SHA256: 92d9450b3171e208a14ac0c159e3113c3d03b03417517b77243075d68b6c3cfc
+Size: 299304
+MD5sum: d1120786c9f3a61d5ed3bb6848b96b82
+SHA1: 7b800aa0c9bd90b982e31cb6464c2e11b31d2b4e
+SHA256: 89af12cedbea620477eced8e648464f3688fe02e83ba633cde90629756c120a7
 
 Package: org.coolstar.libhooker
 Name: libhooker
@@ -1502,10 +1502,10 @@ Version: 1.6.9-26
 Installed-Size: 580
 Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker/
 Filename: debs/org.coolstar.libhooker_1.6.9-26_iphoneos-arm64e.deb
-Size: 53036
-MD5sum: 9bae1579bfb26f5874a38d3bee1b8027
-SHA1: 2c8bb847a0c5e26bbadbc494fb9ab2d999d478e4
-SHA256: b0c1d2937170e9898e4e8c125604d103741d180bad17be4a8f544f6459300864
+Size: 53038
+MD5sum: 1619c3aca6243dde492ca11150918a91
+SHA1: 607c6aadef775a1bfc3c847490a483c5cfd9a3eb
+SHA256: 57389ba70963c10160a82a6f736d0f1237575fecfb27aed46b7badce5e7ea0b4
 
 Package: re.frida.server
 Name: Frida
