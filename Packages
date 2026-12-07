@@ -1465,6 +1465,46 @@ MD5sum: 0ff37f0286c5dbab0d201a371968509b
 SHA1: 8ecef2d25f49faf2400dad025eb6257f074581ce
 SHA256: 4f46edd61ede7099b98279f6c0622e1f51686df57a70a70c96c5fccba9e4f699
 
+Package: org.coolstar.libhooker-configurator
+Name: libhooker Configurator (RootHide)
+Version: 1.5
+Architecture: iphoneos-arm64e
+Priority: optional
+Section: Tweaks
+Maintainer: RootHide addon maintainers
+Author: CoolStar
+Depends: firmware (>= 15.0), firmware (<< 18.0), roothide, org.coolstar.libhooker (>= 1.6.9-23)
+Description: Optional process and tweak configuration for libhooker on RootHide Procursus.
+ This product includes software developed by CoolStar.
+ Licensed for the Procursus bootstrap only.
+Filename: debs/org.coolstar.libhooker-configurator_1.5_iphoneos-arm64e.deb
+Size: 299320
+MD5sum: f6be8164182cb5d6fc08163fefac050e
+SHA1: ff83876019d7c7af4aea73adbc09c2735326048f
+SHA256: 92d9450b3171e208a14ac0c159e3113c3d03b03417517b77243075d68b6c3cfc
+
+Package: org.coolstar.libhooker
+Name: libhooker (roothide port)
+Description: libhooker engine, tweak loader and safe mode for iOS 15+ roothide
+Maintainer: libhooker roothide port contributors
+Author: CoolStar and contributors
+Section: Tweak Injection
+Priority: optional
+Depends: firmware (>= 15.0), firmware (<< 18.0), roothide
+Conflicts: ellekit, mobilesubstrate, com.ex.substitute, science.xnu.substitute, com.saurik.substrate.safemode
+Replaces: ellekit, mobilesubstrate, com.ex.libsubstitute
+Provides: ellekit (= 1.2-3), mobilesubstrate (= 99)
+Icon: https://apt.002599.xyz/web/icon/org.coolstar.libhooker.png
+SileoDepiction: https://apt.002599.xyz/web/org.coolstar.libhooker
+Architecture: iphoneos-arm64e
+Version: 1.6.9-26
+Installed-Size: 580
+Filename: debs/org.coolstar.libhooker_1.6.9-26_iphoneos-arm64e.deb
+Size: 53036
+MD5sum: 9bae1579bfb26f5874a38d3bee1b8027
+SHA1: 2c8bb847a0c5e26bbadbc494fb9ab2d999d478e4
+SHA256: b0c1d2937170e9898e4e8c125604d103741d180bad17be4a8f544f6459300864
+
 Package: re.frida.server
 Name: Frida
 Version: 16.1.4
