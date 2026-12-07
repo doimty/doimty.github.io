@@ -1477,6 +1477,8 @@ Depends: firmware (>= 15.0), firmware (<< 18.0), roothide, org.coolstar.libhooke
 Description: Optional process and tweak configuration for libhooker on RootHide Procursus.
  This product includes software developed by CoolStar.
  Licensed for the Procursus bootstrap only.
+Icon: https://doimty.github.io/icons/org.coolstar.libhooker.png
+Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/
 Filename: debs/org.coolstar.libhooker-configurator_1.5_iphoneos-arm64e.deb
 Size: 299320
 MD5sum: f6be8164182cb5d6fc08163fefac050e
@@ -1494,11 +1496,11 @@ Depends: firmware (>= 15.0), firmware (<< 18.0), roothide
 Conflicts: ellekit, mobilesubstrate, com.ex.substitute, science.xnu.substitute, com.saurik.substrate.safemode
 Replaces: ellekit, mobilesubstrate, com.ex.libsubstitute
 Provides: ellekit (= 1.2-3), mobilesubstrate (= 99)
-Icon: https://apt.002599.xyz/web/icon/org.coolstar.libhooker.png
-SileoDepiction: https://apt.002599.xyz/web/org.coolstar.libhooker
+Icon: https://doimty.github.io/icons/org.coolstar.libhooker.png
 Architecture: iphoneos-arm64e
 Version: 1.6.9-26
 Installed-Size: 580
+Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker/
 Filename: debs/org.coolstar.libhooker_1.6.9-26_iphoneos-arm64e.deb
 Size: 53036
 MD5sum: 9bae1579bfb26f5874a38d3bee1b8027
