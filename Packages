@@ -178,6 +178,38 @@ Package: com.doimty.fiona
 Name: Fiona
 Author: doimty
 Maintainer: doimty
+Description: Keeps Wi-Fi connected while locked and shows weak networks (below -80 dBm) in the Wi-Fi list. Also keeps Personal Hotspot on after the last client leaves (iOS 15.1.1 on iPhone 13 Pro Max only; off elsewhere). No settings. Active right after install.
+Depends: firmware (>= 15.0)
+Section: Tweaks
+Architecture: iphoneos-arm64
+Version: 0.4-1
+Installed-Size: 325
+Filename: debs/com.doimty.fiona_0.4-1_iphoneos-arm64.deb
+Size: 5758
+MD5sum: 657a12927c0b64b92cdbcae5de616d31
+SHA1: 9fdd3f3b90cc678a7381f4225d169b3f08f873cc
+SHA256: 306dac759399d072c9b2c52474d4c9215db61506f381ca4107d51809249b2f55
+
+Package: com.doimty.fiona
+Name: Fiona
+Author: doimty
+Maintainer: doimty
+Description: Keeps Wi-Fi connected while locked and shows weak networks (below -80 dBm) in the Wi-Fi list. Also keeps Personal Hotspot on after the last client leaves (iOS 15.1.1 on iPhone 13 Pro Max only; off elsewhere). No settings. Active right after install.
+Depends: firmware (>= 15.0)
+Section: Tweaks
+Architecture: iphoneos-arm64e
+Version: 0.4-1
+Installed-Size: 325
+Filename: debs/com.doimty.fiona_0.4-1_iphoneos-arm64e.deb
+Size: 5692
+MD5sum: 7129bf560e6e49d951f732fcdc6f386f
+SHA1: f126e16976ed9fd388b734e69c74631ed028c26c
+SHA256: b74a7105ed37f70e9998aebf209c35aeaecde8f2bfbf6c5f8c2fc1650a66a57f
+
+Package: com.doimty.fiona
+Name: Fiona
+Author: doimty
+Maintainer: doimty
 Description: Keeps Wi-Fi connected while locked, keeps Personal Hotspot on when the last client leaves, and removes the default -80 dBm signal filter so weak networks show up in the Wi-Fi list. No settings, works on install.
 Depends: firmware (>= 15.0)
 Section: Tweaks
