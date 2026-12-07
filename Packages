@@ -1466,7 +1466,7 @@ SHA1: 8ecef2d25f49faf2400dad025eb6257f074581ce
 SHA256: 4f46edd61ede7099b98279f6c0622e1f51686df57a70a70c96c5fccba9e4f699
 
 Package: org.coolstar.libhooker-configurator
-Name: libhooker Configurator (RootHide)
+Name: libhooker Configurator
 Version: 1.5
 Architecture: iphoneos-arm64e
 Priority: optional
@@ -1486,7 +1486,7 @@ SHA1: ff83876019d7c7af4aea73adbc09c2735326048f
 SHA256: 92d9450b3171e208a14ac0c159e3113c3d03b03417517b77243075d68b6c3cfc
 
 Package: org.coolstar.libhooker
-Name: libhooker (roothide port)
+Name: libhooker
 Description: libhooker engine, tweak loader and safe mode for iOS 15+ roothide
 Maintainer: libhooker roothide port contributors
 Author: CoolStar and contributors
