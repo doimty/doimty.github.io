@@ -107,10 +107,12 @@
   "debs/org.coolstar.libhooker_1.6.9-26_iphoneos-arm64e.deb": {
     "Icon": "https://doimty.github.io/icons/org.coolstar.libhooker.png",
     "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker/",
-    "SileoDepiction": null
+    "SileoDepiction": null,
+    "Name": "libhooker"
   },
   "debs/org.coolstar.libhooker-configurator_1.5_iphoneos-arm64e.deb": {
     "Icon": "https://doimty.github.io/icons/org.coolstar.libhooker.png",
-    "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/"
+    "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/",
+    "Name": "libhooker Configurator"
   }
 }
