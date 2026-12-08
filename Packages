@@ -1655,6 +1655,26 @@ MD5sum: 57dd01caec0bf86aaf84252184cbb07e
 SHA1: 27ba9ec0ad412884b934f6e85a641d06a35b58bd
 SHA256: 864115930d630ed0afb127a81b51b0fd662406e684a93c3034dad9ab281f1fbf
 
+Package: org.coolstar.libhooker-configurator
+Name: libhooker Configurator
+Version: 1.5.2
+Architecture: iphoneos-arm64e
+Priority: optional
+Section: Tweaks
+Maintainer: Doimty
+Author: CoolStar (libhooker Configurator), Doimty (roothide port)
+Depends: firmware (>= 15.0), firmware (<< 18.0), roothide, org.coolstar.libhooker (>= 1.6.9-23)
+Description: Optional process and tweak configuration for libhooker on RootHide Procursus.
+ This product includes software developed by CoolStar.
+ Licensed for the Procursus bootstrap only.
+Icon: https://doimty.github.io/icons/org.coolstar.libhooker.png
+Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/
+Filename: debs/org.coolstar.libhooker-configurator_1.5.2_iphoneos-arm64e.deb
+Size: 299568
+MD5sum: d7b433dad6d04fa15676530da6afe650
+SHA1: ab6ef1b57f0d2fbf648946e0c7f02909d5a8075f
+SHA256: ae6a04f236c15514dea2a49edab2a043156b267c241912b219310985da48d05f
+
 Package: org.coolstar.libhooker
 Name: libhooker
 Description: libhooker engine, tweak loader and safe mode for iOS 15+ roothide
@@ -1676,6 +1696,28 @@ Size: 53010
 MD5sum: 28b69e50207e59c4bebee570801c4acd
 SHA1: a31e87503ab001ca7a34219404c5bc3e50b49dfe
 SHA256: ec8caa1b38ad8924c34e24ebea830f6b13fd4b2c25250584104734944a966e59
+
+Package: org.coolstar.libhooker
+Name: libhooker
+Description: libhooker engine, tweak loader and safe mode for iOS 15+ roothide
+Maintainer: Doimty
+Author: CoolStar (libhooker), Doimty (roothide port)
+Section: Tweak Injection
+Priority: optional
+Depends: firmware (>= 15.0), firmware (<< 18.0), roothide
+Conflicts: ellekit, mobilesubstrate, com.ex.substitute, science.xnu.substitute, com.saurik.substrate.safemode
+Replaces: ellekit, mobilesubstrate, com.ex.libsubstitute
+Provides: ellekit (= 1.2-3), mobilesubstrate (= 99)
+Icon: https://doimty.github.io/icons/org.coolstar.libhooker.png
+Depiction: https://doimty.github.io/depictions/org.coolstar.libhooker/
+Architecture: iphoneos-arm64e
+Version: 1.6.9-35
+Installed-Size: 648
+Filename: debs/org.coolstar.libhooker_1.6.9-35_iphoneos-arm64e.deb
+Size: 54702
+MD5sum: 9e52215f8b0c9381c64f26182408e45d
+SHA1: e4259e78cc85bed880adf5fa83f0f4309af7200d
+SHA256: a1dc9cb6eafac6c080567359a7066b24e2281b153b5a4813f8da93457f47401e
 
 Package: re.frida.server
 Name: Frida
