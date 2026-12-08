@@ -529,6 +529,40 @@ MD5sum: 24990269dbfb06694bf8e25d85810ab7
 SHA1: aa30e1914318b3d43561a024cc85e2016df91f6e
 SHA256: ea24d06159d43cbe7ccbb60254d4bf95e5cb4fbf7ed6653ad53e8c8a26c47294
 
+Package: com.doimty.nrmanager
+Name: NR Manager
+Depends: mobilesubstrate, com.opa334.ccsupport
+Description: 按 SIM 卡自由限制 5G NR / 4G LTE 频段，支持双卡；随时一键恢复原始频段，卸载自动恢复。
+Maintainer: doimty
+Author: doimty
+Section: Control Center (Modules)
+Architecture: iphoneos-arm64
+Version: 2.0.9
+Installed-Size: 1548
+Icon: https://doimty.github.io/icons/com.doimty.nrmanager.png
+Filename: debs/com.doimty.nrmanager_2.0.9_iphoneos-arm64.deb
+Size: 229066
+MD5sum: 27b78d2dd9eb858ccd664a1cb3136710
+SHA1: 496767cd4b0cbe2a0975a87ee3d93c8b9f4866e3
+SHA256: e2d8016c070771e6daf290be2cb44675f46d2620662eb86a2e8f0e04d1fb6b31
+
+Package: com.doimty.nrmanager
+Name: NR Manager
+Depends: mobilesubstrate, com.opa334.ccsupport
+Description: 按 SIM 卡自由限制 5G NR / 4G LTE 频段，支持双卡；随时一键恢复原始频段，卸载自动恢复。
+Maintainer: doimty
+Author: doimty
+Section: Control Center (Modules)
+Architecture: iphoneos-arm64e
+Version: 2.0.9
+Installed-Size: 1548
+Icon: https://doimty.github.io/icons/com.doimty.nrmanager.png
+Filename: debs/com.doimty.nrmanager_2.0.9_iphoneos-arm64e.deb
+Size: 236718
+MD5sum: e42e612d051174566d71b54d09c8daac
+SHA1: 361a9102e58bc9df4f3b3e9a7fb24053b3bc01e6
+SHA256: 05a7401eca9340c599b6bc2d0a9ea4565eccfc22d291efa47f25846aca0c692f
+
 Package: com.doimty.promotion
 Name: ProMotion 120Hz
 Author: doimty
