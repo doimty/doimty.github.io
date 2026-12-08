@@ -4,405 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
 <title>Doimty's Repo · 越狱软件源</title>
 <meta name="description" content="越狱软件源，收录 doimty 的插件与常用工具。源地址：https://doimty.github.io/">
 <link rel="apple-touch-icon" href="./CydiaIcon.png">
 <link rel="icon" href="./CydiaIcon.png">
 <style>
-:root{color-scheme:light dark;--bg:#f2f3f5;--card:#fff;--fg:#18212b;--muted:#5d6874;--accent:#286852;--accent-fg:#fff;--accent-soft:#e3f0ea;--line:#dde2e7;--sep:#e7eaee;--field:#eef0f3;--chip:#eef1f4;--chip-fg:#46515d;--focus:#2b6fd6;--shadow:0 1px 2px rgba(16,24,32,.05)}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1418;--card:#1a2128;--fg:#e8edf3;--muted:#a2aebb;--accent:#87d0b0;--accent-fg:#0b1f17;--accent-soft:#1e3a30;--line:#2f3a43;--sep:#29333b;--field:#232c34;--chip:#26313a;--chip-fg:#c3cdd7;--focus:#8ab4ff;--shadow:none}}
+:root{color-scheme:light dark;
+--serif:ui-serif,"New York","Iowan Old Style",Georgia,"Songti SC","STSong",serif;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,monospace;
+/* 天空 */
+--sky0:#6c7ca5;--sky1:#8f8bb0;--sky2:#c099a6;--sky3:#e6a48e;
+--cA:rgba(86,116,186,.72);--cB:rgba(178,152,208,.55);--cC:rgba(247,148,160,.72);--cD:rgba(255,136,108,.82);--cE:rgba(255,198,172,.6);
+--grain:.16;
+/* 天空上的文字 */
+--on:#fff;--on-2:rgba(255,255,255,.84);--rule:rgba(255,255,255,.4);--shade:rgba(46,36,90,.3);
+/* 玻璃面板 */
+--ink:#1b1830;--ink-2:#5f5a74;
+--g1:rgba(255,255,255,.66);--g2:rgba(255,255,255,.42);--g-rim:rgba(255,255,255,.74);--g-hl:rgba(255,255,255,.96);
+--g-drop:rgba(70,42,100,.34);--g-solid:rgba(250,247,250,.95);--spec:rgba(255,255,255,.4);
+/* 天空上的轻玻璃 */
+--v-bg:rgba(255,255,255,.2);--v-rim:rgba(255,255,255,.45);--v-hl:rgba(255,255,255,.4);--v-solid:rgba(80,80,130,.55);
+/* 胶囊 */
+--pill:rgba(255,255,255,.62);--pill-hl:rgba(255,255,255,.96);--pill-ring:rgba(27,24,48,.06);
+--field:rgba(60,50,100,.08);
+--cta:#1b1830;--cta-fg:#fff;--arr:rgba(255,255,255,.16)}
+@media(prefers-color-scheme:dark){:root{
+--sky0:#0d1230;--sky1:#211c45;--sky2:#43264a;--sky3:#6e3742;
+--cA:rgba(46,72,176,.55);--cB:rgba(112,72,166,.42);--cC:rgba(184,70,124,.4);--cD:rgba(232,102,80,.45);--cE:rgba(255,150,110,.2);
+--grain:.1;
+--on-2:rgba(255,255,255,.78);--rule:rgba(255,255,255,.24);--shade:rgba(0,0,0,.4);
+--ink:#f4f1fa;--ink-2:#b6afcb;
+--g1:rgba(42,36,74,.54);--g2:rgba(22,18,42,.4);--g-rim:rgba(255,255,255,.14);--g-hl:rgba(255,255,255,.22);
+--g-drop:rgba(0,0,0,.6);--g-solid:rgba(26,22,44,.96);--spec:rgba(255,255,255,.08);
+--v-bg:rgba(255,255,255,.08);--v-rim:rgba(255,255,255,.18);--v-hl:rgba(255,255,255,.18);--v-solid:rgba(30,26,60,.8);
+--pill:rgba(255,255,255,.1);--pill-hl:rgba(255,255,255,.2);--pill-ring:rgba(255,255,255,.06);
+--field:rgba(255,255,255,.06);
+--cta:#fff;--cta-fg:#1b1830;--arr:rgba(27,24,48,.08)}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:720px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 40px}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+html{-webkit-text-size-adjust:100%;background:var(--sky1)}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--on);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--on);outline-offset:3px}
+.glass a:focus-visible,.glass button:focus-visible{outline-color:var(--ink)}
 .squircle{border-radius:22.5%}
-/* Header */
-.hero{display:flex;gap:16px;align-items:center;padding:8px 4px 22px}
-.hero>img{width:76px;height:76px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.14)}
-.hero h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
-.hero p{margin:0;color:var(--muted);font-size:15px}
-.hero .stats{margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums}
-/* Sections */
-section{margin:0 0 26px}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 8px}
-h2{font-size:20px;line-height:1.3;margin:0}
-.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.note{margin:8px 4px 0;font-size:13px;color:var(--muted)}
-/* Add source */
-.add{padding:16px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;text-align:center;white-space:nowrap}
-.btn.primary{background:var(--accent);color:var(--accent-fg);font-size:17px;min-height:50px}
-.btn.secondary{background:var(--accent-soft);color:var(--fg)}
-.sub{margin:14px 2px 6px;font-size:13px;color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.urlrow{display:flex;align-items:center;gap:10px;margin-top:14px;padding:6px 6px 6px 14px;background:var(--field);border-radius:12px}
-.urlrow code{flex:1;min-width:0;font:15px/1.4 ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
-.urlrow button{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:9px;background:var(--card);color:var(--accent);font-family:inherit;font-weight:600;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
-.status:empty{display:none}.status{margin:8px 2px 0;font-size:13px;color:var(--muted)}
-/* Tiles (icons) */
-.tile{display:block;flex:none;position:relative;overflow:hidden}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.tile.gen{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-/* First-party cards */
-.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.pkg{display:flex;gap:14px;align-items:flex-start;padding:14px;color:inherit;text-decoration:none;min-width:0}
-.pkg .tile{width:56px;height:56px;font-size:24px}
-.pkg .body{flex:1;min-width:0}
-.pkg .top{display:flex;align-items:baseline;gap:8px}
-.pkg .name{font-weight:650;font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.pkg .ver{flex:none;margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.pkg .desc{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--chip-fg);font-size:12px;line-height:18px;white-space:nowrap}
-.chip.kind{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-a.pkg:hover .name,a.row:hover .rname{text-decoration:underline;text-underline-offset:3px}
-/* All packages */
-.search{display:block;position:relative;margin:0 0 10px}
-.search input{width:100%;height:42px;padding:0 14px 0 38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font-family:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
-.search input::placeholder{color:var(--muted)}
-.search svg{position:absolute;left:12px;top:12px;width:18px;height:18px;color:var(--muted)}
-.list{overflow:hidden}
-.row{display:flex;align-items:center;gap:12px;padding:10px 14px;color:inherit;text-decoration:none;min-width:0}
-.row{position:relative}.row+.row::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:1px solid var(--sep)}
-.row .tile{width:36px;height:36px;font-size:16px}
-.row .rb{flex:1;min-width:0}
-.rname{font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rmeta{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
-.row .chip{flex:none;max-width:38%;overflow:hidden;text-overflow:ellipsis}
-.empty{padding:18px 14px;color:var(--muted);font-size:15px;margin:0}
-footer{margin:34px 4px 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-footer p{margin:4px 0}
-@media(min-width:600px){main{padding-top:48px}.hero>img{width:88px;height:88px}.hero h1{font-size:32px}.add{padding:20px}}
-@media(prefers-reduced-motion:no-preference){.btn,.urlrow button{transition:opacity .15s}.btn:active,.urlrow button:active{opacity:.7}}
+/* ── 天空背景 ── */
+.sky{position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:-1;overflow:hidden;pointer-events:none;
+background:linear-gradient(172deg,var(--sky0) 0%,var(--sky1) 36%,var(--sky2) 68%,var(--sky3) 100%)}
+.sky i{position:absolute;display:block;border-radius:50%}
+.c1{width:120vmax;height:80vmax;left:-52vmax;top:-30vmax;background:radial-gradient(closest-side,var(--cA),transparent)}
+.c2{width:90vmax;height:60vmax;right:-42vmax;top:4vh;background:radial-gradient(closest-side,var(--cB),transparent)}
+.c3{width:80vmax;height:56vmax;right:-32vmax;top:42%;background:radial-gradient(closest-side,var(--cC),transparent)}
+.c4{width:100vmax;height:72vmax;left:-46vmax;bottom:-26vmax;background:radial-gradient(closest-side,var(--cD),transparent)}
+.c5{width:70vmax;height:46vmax;left:22%;bottom:4vh;background:radial-gradient(closest-side,var(--cE),transparent)}
+.sky .grain{left:0;top:0;width:100%;height:100%;border-radius:0;opacity:var(--grain);mix-blend-mode:overlay;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ── 玻璃 ── */
+.glass{position:relative;overflow:hidden;color:var(--ink);border-radius:34px;
+background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--g-rim);
+box-shadow:inset 0 1px 0 var(--g-hl),inset 0 -1px 0 rgba(255,255,255,.12),0 40px 80px -36px var(--g-drop),0 10px 24px -14px var(--g-drop);
+-webkit-backdrop-filter:blur(32px) saturate(170%);backdrop-filter:blur(32px) saturate(170%)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;border-radius:inherit;pointer-events:none;
+background:radial-gradient(120% 100% at 12% 0,var(--spec),rgba(255,255,255,0) 62%)}
+.glass>*{position:relative}
+.veil{color:var(--on);background:var(--v-bg);border:1px solid var(--v-rim);
+box-shadow:inset 0 1px 0 var(--v-hl),0 10px 26px -14px var(--shade);
+-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+.glass{background:var(--g-solid)}.veil{background:var(--v-solid)}}
+@media(prefers-reduced-transparency:reduce){
+.glass{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+.veil{background:var(--v-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* ── 版式 ── */
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.sky-text{text-shadow:0 1px 24px var(--shade)}
+/* 刊头 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:max(16px,calc(env(safe-area-inset-top) + 10px))}
+.brand{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 7px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand img{width:32px;height:32px;box-shadow:0 2px 8px -2px rgba(0,0,0,.3)}
+/* 首屏 */
+.hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 90px);min-height:calc(100svh - 90px);padding:44px 0 32px}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 auto;font-size:13px;font-weight:500;letter-spacing:.24em;color:var(--on-2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.display{margin:56px 0 30px;font-family:var(--serif);font-weight:400;font-size:clamp(56px,19vw,184px);line-height:.88;letter-spacing:-.035em}
+.display span,.display em{display:block}
+.display em{font-style:italic;padding-left:.9em}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid var(--rule)}
+.lede{margin:0;font:400 17px/1.45 var(--serif);color:var(--on-2)}
+.cue{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.cue svg{width:16px;height:16px}
+/* 区块 */
+.add-sec{padding:clamp(64px,13vh,128px) 0 0;scroll-margin-top:12px}
+.cols{display:grid;gap:56px}
+.kicker{display:flex;align-items:baseline;gap:14px;margin:0 4px 18px}
+.kicker .no{font:italic 400 16px/1 var(--serif);color:var(--on-2)}
+.kicker h2{margin:0;font:400 clamp(34px,9.5vw,50px)/1.05 var(--serif);letter-spacing:-.01em}
+.kicker::after{content:"";flex:1;height:1px;align-self:center;background:var(--rule)}
+.panel{padding:18px}
+/* 源卡片 */
+.src{display:flex;align-items:center;gap:14px;margin:2px 2px 20px}
+.src img{flex:none;width:60px;height:60px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45),0 0 0 .5px rgba(0,0,0,.08)}
+.src p{margin:0}
+.src-name{font:400 22px/1.2 var(--serif);letter-spacing:-.01em}
+.src-url{margin-top:3px!important;font:13px/1.3 var(--mono);color:var(--ink-2)}
+/* 胶囊按钮 */
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:999px;
+font:600 15px/1 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;
+background:var(--pill);box-shadow:inset 0 1px 0 var(--pill-hl),inset 0 0 0 1px var(--pill-ring),0 6px 14px -8px var(--g-drop)}
+.cta{min-height:58px;justify-content:space-between;padding:0 9px 0 24px;font-size:17px;background:var(--cta);color:var(--cta-fg);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -14px var(--g-drop)}
+.cta .arr{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--arr)}
+.cta .arr svg{width:16px;height:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+/* 源地址 */
+.label{margin:2px 4px 14px;font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--ink-2)}
+.big-url{margin:0 4px 18px;font:italic 400 clamp(26px,7.4vw,36px)/1.15 var(--serif);letter-spacing:-.015em;overflow-wrap:anywhere}
+.urlrow{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 18px;border-radius:999px;background:var(--field)}
+.urlrow code{flex:1;min-width:0;font:13px/1.4 var(--mono);letter-spacing:-.02em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all;-webkit-user-select:all}
+.urlrow .pill{flex:none;min-height:42px;padding:0 16px}
+@media(max-width:359px){.urlrow{flex-wrap:wrap;border-radius:24px;padding:12px}.urlrow code{flex-basis:100%;white-space:normal;overflow-wrap:anywhere;padding:0 4px 4px}.urlrow .pill{flex:1}}
+.status:empty{display:none}
+.status{margin:12px 6px 0;font-size:13px;color:var(--ink-2)}
+/* 页脚 */
+footer{overflow:hidden;margin-top:clamp(80px,16vh,160px);text-align:center;padding-bottom:env(safe-area-inset-bottom)}
+.round{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;text-decoration:none}
+.round svg{width:19px;height:19px}
+.mark{margin:0;padding-bottom:.12em;font:italic 400 clamp(88px,26vw,300px)/1 var(--serif);letter-spacing:-.04em;
+color:transparent;-webkit-text-fill-color:transparent;
+background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0) 88%);-webkit-background-clip:text;background-clip:text;
+-webkit-user-select:none;user-select:none;pointer-events:none}
+@media(min-width:760px){
+.panel{padding:28px}
+.cols{grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.cols>.col:last-child{margin-top:88px}
+.lede{font-size:20px}
+.hero{padding-bottom:44px}}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.c1{animation:d1 34s ease-in-out infinite alternate}
+.c2{animation:d2 40s ease-in-out infinite alternate}
+.c3{animation:d3 30s ease-in-out infinite alternate}
+.c4{animation:d4 38s ease-in-out infinite alternate}
+.c5{animation:d2 44s ease-in-out infinite alternate-reverse}
+@keyframes d1{to{-webkit-transform:translate3d(10vw,8vh,0) scale(1.08);transform:translate3d(10vw,8vh,0) scale(1.08)}}
+@keyframes d2{to{-webkit-transform:translate3d(-8vw,6vh,0) scale(1.1);transform:translate3d(-8vw,6vh,0) scale(1.1)}}
+@keyframes d3{to{-webkit-transform:translate3d(-6vw,-8vh,0) scale(.94);transform:translate3d(-6vw,-8vh,0) scale(.94)}}
+@keyframes d4{to{-webkit-transform:translate3d(8vw,-6vh,0) scale(1.06);transform:translate3d(8vw,-6vh,0) scale(1.06)}}
+.hero>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero>:nth-child(2){animation-delay:.08s}
+.hero>:nth-child(3){animation-delay:.18s}
+@keyframes rise{from{opacity:0;-webkit-transform:translate3d(0,20px,0);transform:translate3d(0,20px,0)}to{opacity:1;-webkit-transform:none;transform:none}}
+.pill,.cue,.round{transition:transform .22s cubic-bezier(.3,.7,.4,1),opacity .2s}
+.pill:active,.cue:active,.round:active{-webkit-transform:scale(.96);transform:scale(.96)}}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="grain"></i></div>
+<div class="wrap">
+<header class="top">
+<div class="veil brand"><img class="squircle" src="./CydiaIcon.png" width="32" height="32" alt="Doimty's Repo 图标"><span>Doimty's Repo</span></div>
+<a class="veil round" href="https://github.com/doimty" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</header>
 <main>
-  <header class="hero">
-    <img class="squircle" src="./CydiaIcon.png" width="76" height="76" alt="Doimty's Repo 图标">
-    <div>
-      <h1>Doimty's Repo</h1>
-      <p>越狱软件源，收录 doimty 的插件与常用工具。</p>
-      <p class="stats" id="stats" aria-live="polite"></p>
-    </div>
-  </header>
-
-  <section aria-labelledby="h-add">
-    <div class="sh"><h2 id="h-add">添加源</h2></div>
-    <div class="card add">
-      <a class="btn primary" href="sileo://source/https://doimty.github.io/">添加到 Sileo</a>
-      <p class="sub" id="other">其他包管理器</p>
-      <div class="grid3" role="group" aria-labelledby="other">
-        <a class="btn secondary" href="zbra://sources/add/https://doimty.github.io/" aria-label="添加到 Zebra">Zebra</a>
-        <a class="btn secondary" href="apt-repo://source/https://doimty.github.io/" aria-label="添加到 Saily">Saily</a>
-        <a class="btn secondary" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://doimty.github.io/" aria-label="添加到 Cydia">Cydia</a>
-      </div>
-      <div class="urlrow">
-        <code id="repo-url">https://doimty.github.io/</code>
-        <button type="button" id="copy" aria-describedby="repo-url">复制</button>
-      </div>
-      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
-    </div>
-    <p class="note">点按按钮会打开对应的包管理器；也可以复制源地址后手动添加。</p>
-  </section>
-
-  <noscript><p class="note">需要启用 JavaScript 才能显示软件包列表。源地址：https://doimty.github.io/</p></noscript>
-
-  <section aria-labelledby="h-own" id="own-sec">
-    <div class="sh"><h2 id="h-own">doimty 的插件</h2><span class="count" id="own-count"></span></div>
-    <div class="feat" id="own"><p class="card empty">正在读取软件包列表…</p></div>
-  </section>
-
-  <section aria-labelledby="h-all">
-    <div class="sh"><h2 id="h-all">全部软件包</h2><span class="count" id="all-count" aria-live="polite"></span></div>
-    <label class="search">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5" stroke-linecap="round"/></svg>
-      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索软件包</span>
-      <input type="search" id="q" placeholder="搜索名称、包名、简介或作者" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-    </label>
-    <div class="card list" id="all"><p class="empty">正在读取软件包列表…</p></div>
-  </section>
-
-  <footer>
-    <p>本源仅提供安装包，源码在各项目仓库维护。</p>
-    <p>GitHub：<a href="https://github.com/doimty">github.com/doimty</a></p>
-  </footer>
+<section class="hero sky-text">
+<p class="eyebrow">越狱软件源</p>
+<h1 class="display"><span>Doimty&rsquo;s</span> <em>Repo</em></h1>
+<div class="hero-foot">
+<p class="lede">插件与常用工具</p>
+<a class="veil cue" href="#add">添加源<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+</div>
+</section>
+<section class="add-sec" id="add" aria-labelledby="h-add">
+<div class="cols">
+<div class="col">
+<div class="kicker sky-text"><span class="no">01</span><h2 id="h-add">添加源</h2></div>
+<div class="glass panel">
+<div class="src">
+<img class="squircle" src="./CydiaIcon.png" width="60" height="60" alt="">
+<div><p class="src-name">Doimty's Repo</p><p class="src-url">doimty.github.io</p></div>
+</div>
+<a class="pill cta" href="sileo://source/https://doimty.github.io/"><span>添加到 Sileo</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>
+<div class="grid3" role="group" aria-label="其他包管理器">
+<a class="pill" href="zbra://sources/add/https://doimty.github.io/" aria-label="添加到 Zebra">Zebra</a>
+<a class="pill" href="apt-repo://source/https://doimty.github.io/" aria-label="添加到 Saily">Saily</a>
+<a class="pill" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://doimty.github.io/" aria-label="添加到 Cydia">Cydia</a>
+</div>
+</div>
+</div>
+<div class="col">
+<div class="kicker sky-text"><span class="no">02</span><h2>源地址</h2></div>
+<div class="glass panel">
+<p class="label">手动添加</p>
+<p class="big-url" aria-hidden="true">doimty.github.io</p>
+<div class="urlrow">
+<code id="repo-url">https://doimty.github.io/</code>
+<button type="button" class="pill" id="copy" aria-describedby="repo-url">复制</button>
+</div>
+<p class="status" id="copy-status" role="status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</section>
 </main>
+<footer>
+<p class="mark" aria-hidden="true">doimty</p>
+</footer>
+</div>
 <script>
 (function () {
-  'use strict';
-  var SITE = 'https://doimty.github.io/';
-  var $ = function (id) { return document.getElementById(id); };
-
-  // Copy button
-  var copyBtn = $('copy'), copyStatus = $('copy-status'), timer;
-  function flash(msg) {
-    copyStatus.textContent = msg;
-    clearTimeout(timer);
-    timer = setTimeout(function () { copyStatus.textContent = ''; }, 2400);
-  }
-  function selectUrl() {
-    var r = document.createRange(); r.selectNodeContents($('repo-url'));
-    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-    return s;
-  }
-  copyBtn.addEventListener('click', function () {
-    var done = function () { flash('已复制。'); };
-    var fallback = function () {
-      var s = selectUrl(), ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      if (ok) { s.removeAllRanges(); done(); } else { flash('已选中地址，请手动复制。'); }
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(SITE).then(done, fallback);
-    } else { fallback(); }
-  });
-
-  // Packages parsing
-  function parse(text) {
-    var out = [];
-    text.replace(/\r\n?/g, '\n').split(/\n[ \t]*\n/).forEach(function (block) {
-      var d = {}, key = null;
-      block.split('\n').forEach(function (line) {
-        if (!line) return;
-        if (/^[ \t]/.test(line)) {
-          if (key) { var t = line.trim(); d[key] += '\n' + (t === '.' ? '' : t); }
-          return;
-        }
-        var i = line.indexOf(':');
-        if (i < 1) return;
-        key = line.slice(0, i).trim().toLowerCase();
-        d[key] = line.slice(i + 1).trim();
-      });
-      if (d['package']) out.push(d);
-    });
-    return out;
-  }
-
-  // dpkg-style version comparison
-  function order(c) {
-    if (c === '~') return -1;
-    if (!c) return 0;
-    if (/[A-Za-z]/.test(c)) return c.charCodeAt(0);
-    return c.charCodeAt(0) + 256;
-  }
-  function verrev(a, b) {
-    var i = 0, j = 0;
-    while (i < a.length || j < b.length) {
-      var diff = 0;
-      while ((i < a.length && !/\d/.test(a[i])) || (j < b.length && !/\d/.test(b[j]))) {
-        var ac = i < a.length && !/\d/.test(a[i]) ? order(a[i]) : 0;
-        var bc = j < b.length && !/\d/.test(b[j]) ? order(b[j]) : 0;
-        if (ac !== bc) return ac - bc;
-        i++; j++;
-      }
-      while (a[i] === '0') i++;
-      while (b[j] === '0') j++;
-      while (i < a.length && /\d/.test(a[i]) && j < b.length && /\d/.test(b[j])) {
-        if (!diff) diff = a.charCodeAt(i) - b.charCodeAt(j);
-        i++; j++;
-      }
-      if (i < a.length && /\d/.test(a[i])) return 1;
-      if (j < b.length && /\d/.test(b[j])) return -1;
-      if (diff) return diff;
-    }
-    return 0;
-  }
-  function split(v) {
-    v = String(v || '').trim();
-    var e = 0, m = /^(\d+):/.exec(v);
-    if (m) { e = +m[1]; v = v.slice(m[0].length); }
-    var k = v.lastIndexOf('-');
-    return k < 0 ? [e, v, ''] : [e, v.slice(0, k), v.slice(k + 1)];
-  }
-  function vcmp(a, b) {
-    var x = split(a), y = split(b);
-    if (x[0] !== y[0]) return x[0] - y[0];
-    return verrev(x[1], y[1]) || verrev(x[2], y[2]);
-  }
-
-  // Helpers
-  function local(url) {
-    if (!url) return '';
-    url = url.trim();
-    if (url.indexOf(SITE) === 0) return './' + url.slice(SITE.length);
-    return /^https:\/\//i.test(url) ? url : '';
-  }
-  function safeFile(f) { return f && /^debs\/[^/]+\.deb$/.test(f) ? './' + f : ''; }
-  function person(s) { return String(s || '').replace(/\s*<[^>]*>/g, '').trim(); }
-  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function letter(p) {
-    var n = (p.name || p.id).trim();
-    var ch = Array.from ? Array.from(n)[0] : n[0];
-    return (ch || '?').toUpperCase();
-  }
-  function genTile(p) {
-    var h = hash(p.id), a = h % 360, b = (a + 35 + (h >> 9) % 50) % 360;
-    var el = document.createElement('span');
-    el.className = 'tile gen squircle';
-    el.setAttribute('aria-hidden', 'true');
-    el.style.background = 'linear-gradient(140deg,hsl(' + a + ' 62% 52%),hsl(' + b + ' 68% 38%))';
-    el.textContent = letter(p);
-    return el;
-  }
-  function tile(p) {
-    var box = genTile(p);
-    if (!p.icon) return box;
-    var img = document.createElement('img');
-    img.alt = '';
-    img.style.opacity = '0';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.referrerPolicy = 'no-referrer';
-    img.src = p.icon;
-    img.addEventListener('load', function () { img.style.opacity = '1'; box.style.background = 'var(--card)'; box.style.color = 'transparent'; box.style.textShadow = 'none'; });
-    img.addEventListener('error', function () { img.remove(); });
-    box.appendChild(img);
-    return box;
-  }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  function linkFor(p) {
-    var a = document.createElement('a');
-    if (p.depiction) {
-      a.href = p.depiction;
-      a.setAttribute('aria-label', p.name + ' ' + p.version + '，查看说明页');
-    } else if (p.deb) {
-      a.href = p.deb;
-      a.setAttribute('aria-label', p.name + ' ' + p.version + '，下载安装包');
-    }
-    return a;
-  }
-  var ARCH = { 'iphoneos-arm64': 'rootless arm64', 'iphoneos-arm64e': 'RootHide arm64e' };
-
-  function build(stanzas) {
-    var map = {};
-    stanzas.forEach(function (s) {
-      var id = s['package'];
-      var p = map[id] || (map[id] = { id: id, all: [], archs: {} });
-      p.all.push(s);
-      if (s.architecture) p.archs[s.architecture] = true;
-    });
-    return Object.keys(map).map(function (id) {
-      var p = map[id];
-      var best = p.all.reduce(function (m, s) { return !m || vcmp(s.version, m.version) > 0 ? s : m; }, null);
-      var desc = (best.description || '').split('\n');
-      p.name = best.name || id;
-      p.version = best.version || '';
-      p.desc = desc.join(' ').replace(/\s+/g, ' ').trim();
-      p.author = person(best.author || best.maintainer);
-      p.section = (best.section || '').trim();
-      p.icon = local(best.icon);
-      p.depiction = local(best.depiction);
-      p.deb = safeFile(best.filename);
-      p.own = /doimty|灰灰/i.test((best.author || '') + ' ' + (best.maintainer || ''));
-      p.archList = Object.keys(p.archs).sort().map(function (a) { return ARCH[a] || a.replace(/^iphoneos-/, ''); });
-      p.hay = [p.name, id, p.desc, best.author || '', best.maintainer || ''].join(' ').toLowerCase();
-      return p;
-    });
-  }
-
-  function renderOwn(pkgs) {
-    var box = $('own');
-    box.textContent = '';
-    var own = pkgs.filter(function (p) { return p.own; }).sort(function (a, b) {
-      var sa = (a.depiction ? 2 : 0) + (a.icon ? 1 : 0), sb = (b.depiction ? 2 : 0) + (b.icon ? 1 : 0);
-      return sb - sa || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
-    });
-    $('own-count').textContent = own.length + ' 个';
-    if (!own.length) { $('own-sec').hidden = true; return; }
-    own.forEach(function (p) {
-      var a = linkFor(p);
-      a.className = 'card pkg';
-      a.appendChild(tile(p));
-      var body = el('div', 'body');
-      var top = el('div', 'top');
-      top.appendChild(el('span', 'name', p.name));
-      top.appendChild(el('span', 'ver', p.version));
-      body.appendChild(top);
-      if (p.desc) body.appendChild(el('p', 'desc', p.desc));
-      var chips = el('div', 'chips');
-      p.archList.forEach(function (t) { chips.appendChild(el('span', 'chip', t)); });
-      chips.appendChild(el('span', 'chip kind', p.depiction ? '说明页' : '安装包'));
-      body.appendChild(chips);
-      a.appendChild(body);
-      box.appendChild(a);
-    });
-  }
-
-  var rows = [];
-  function renderAll(pkgs) {
-    var box = $('all');
-    box.textContent = '';
-    pkgs.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); })
-      .forEach(function (p) {
-        var a = linkFor(p);
-        a.className = 'row';
-        a.appendChild(tile(p));
-        var rb = el('div', 'rb');
-        rb.appendChild(el('div', 'rname', p.name));
-        rb.appendChild(el('div', 'rmeta', [p.version, p.author].filter(Boolean).join(' · ')));
-        a.appendChild(rb);
-        if (p.section) a.appendChild(el('span', 'chip', p.section));
-        box.appendChild(a);
-        rows.push({ p: p, node: a });
-      });
-    var empty = el('p', 'empty', '没有找到匹配的软件包。');
-    empty.hidden = true; empty.id = 'none';
-    box.appendChild(empty);
-    filter();
-  }
-  function filter() {
-    var q = $('q').value.trim().toLowerCase(), n = 0;
-    var terms = q ? q.split(/\s+/) : [];
-    rows.forEach(function (r) {
-      var ok = terms.every(function (t) { return r.p.hay.indexOf(t) >= 0; });
-      r.node.hidden = !ok;
-      if (ok) n++;
-    });
-    if (!rows.length) return;
-    $('none').hidden = n > 0;
-    $('all-count').textContent = q ? n + ' / ' + rows.length + ' 个' : '共 ' + rows.length + ' 个';
-  }
-  $('q').addEventListener('input', filter);
-
-  function fmtDate(d) {
-    try {
-      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d);
-      var g = {}; parts.forEach(function (x) { g[x.type] = x.value; });
-      return g.year + ' 年 ' + parseInt(g.month, 10) + ' 月 ' + parseInt(g.day, 10) + ' 日';
-    } catch (e) {
-      return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
-    }
-  }
-  function fail() {
-    var msg = '无法读取软件包列表。';
-    $('own').textContent = ''; $('own').appendChild(el('p', 'card empty', msg));
-    $('all').textContent = ''; $('all').appendChild(el('p', 'empty', msg));
-  }
-
-  var get = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
-  var releaseP = get('./Release').then(function (t) {
-    var m = /^Date:\s*(.+)$/m.exec(t); if (!m) return null;
-    var d = new Date(m[1].trim()); return isNaN(d) ? null : d;
-  }, function () { return null; });
-
-  get('./Packages').then(function (text) {
-    var pkgs = build(parse(text));
-    if (!pkgs.length) throw new Error('empty');
-    renderOwn(pkgs);
-    renderAll(pkgs);
-    releaseP.then(function (d) {
-      $('stats').textContent = pkgs.length + ' 个软件包' + (d ? ' · 最近更新 ' + fmtDate(d) : '');
-    });
-  }).catch(fail);
+'use strict';
+var SITE = 'https://doimty.github.io/';
+var $ = function (id) { return document.getElementById(id); };
+// Copy button
+var copyBtn = $('copy'), copyStatus = $('copy-status'), timer;
+function flash(msg) {
+copyStatus.textContent = msg;
+clearTimeout(timer);
+timer = setTimeout(function () { copyStatus.textContent = ''; }, 2400);
+}
+function selectUrl() {
+var r = document.createRange(); r.selectNodeContents($('repo-url'));
+var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+return s;
+}
+copyBtn.addEventListener('click', function () {
+var done = function () { flash('已复制。'); };
+var fallback = function () {
+var s = selectUrl(), ok = false;
+try { ok = document.execCommand('copy'); } catch (e) {}
+if (ok) { s.removeAllRanges(); done(); } else { flash('已选中地址，请手动复制。'); }
+};
+if (navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(SITE).then(done, fallback);
+} else { fallback(); }
+});
 })();
 </script>
 </body>
