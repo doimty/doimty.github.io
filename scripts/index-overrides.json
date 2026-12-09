@@ -141,5 +141,9 @@
   "debs/org.coolstar.libhooker-configurator_1.5.2_iphoneos-arm64e.deb": {
     "Icon": "https://doimty.github.io/icons/org.coolstar.libhooker.png",
     "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/"
+  },
+  "debs/org.coolstar.libhooker-configurator_1.5.9_iphoneos-arm64e.deb": {
+    "Icon": "https://doimty.github.io/icons/org.coolstar.libhooker.png",
+    "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/"
   }
 }
