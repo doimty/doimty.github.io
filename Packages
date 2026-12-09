@@ -332,13 +332,13 @@ Conflicts: com.be-huge.insulation
 Replaces: com.be-huge.insulation
 Provides: com.be-huge.insulation
 Architecture: iphoneos-arm64
-Version: 0.1.43.3
-Installed-Size: 864
-Filename: debs/com.doimty.insulation_0.1.43.3_iphoneos-arm64.deb
-Size: 89142
-MD5sum: 5e023e2ea19c0f4d9e98341a781cc6a9
-SHA1: d78c908b4d7f43f64d3c7bd21a37cba07e30585e
-SHA256: 6fb39055defb001f58f24b780bfd30976e87c90a3aea3ebd9e1d57344b76bc88
+Version: 0.1.43.6
+Installed-Size: 936
+Filename: debs/com.doimty.insulation_0.1.43.6_iphoneos-arm64.deb
+Size: 107212
+MD5sum: 6c8d6537cf8a403d295f33913ae2bcb9
+SHA1: 1b593521eb173bfcd988ff1115270732462e7a0a
+SHA256: 7e1c96bb88da17082bd10542456db4f06169cefefa1058b7f631715a6e1484bd
 
 Package: com.doimty.insulation
 Name: insulation
@@ -351,51 +351,13 @@ Conflicts: com.be-huge.insulation
 Replaces: com.be-huge.insulation
 Provides: com.be-huge.insulation
 Architecture: iphoneos-arm64e
-Version: 0.1.43.3
-Installed-Size: 864
-Filename: debs/com.doimty.insulation_0.1.43.3_iphoneos-arm64e.deb
-Size: 87180
-MD5sum: 290e936b63072a47f916f8a6fbdac2b1
-SHA1: 294378e91975d5b9e3d72aad1894a87cb1b19fad
-SHA256: 0f91cecc05b7d80e9e7ac6bf50f0cbba05d81640d4b3400c3ff58bda02922a29
-
-Package: com.doimty.insulation
-Name: insulation
-Description: 解除温控，一切从简即可。支持命令行切换模式：ins off（原生温控）/ ins low（低功耗）/ ins max（全性能）/ ins status（查看当前模式）
-Maintainer: doimty
-Author: be-huge & doimty
-Section: Tweaks
-Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), preferenceloader
-Conflicts: com.be-huge.insulation
-Replaces: com.be-huge.insulation
-Provides: com.be-huge.insulation
-Architecture: iphoneos-arm64
-Version: 0.1.43.5
-Installed-Size: 920
-Filename: debs/com.doimty.insulation_0.1.43.5_iphoneos-arm64.deb
-Size: 107020
-MD5sum: dbf6991ab6dc1637e8c27f6dc2dd99e8
-SHA1: b3bca6f2f1bc4e725b9f97e60bee41bb87ed36c1
-SHA256: dd3fbf44cfdf1702c1cdef7b90a06ae02af25dfb92e43e2a8535f5ab31f9dd9a
-
-Package: com.doimty.insulation
-Name: insulation
-Description: 解除温控，一切从简即可。支持命令行切换模式：ins off（原生温控）/ ins low（低功耗）/ ins max（全性能）/ ins status（查看当前模式）
-Maintainer: doimty
-Author: be-huge & doimty
-Section: Tweaks
-Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5000), preferenceloader
-Conflicts: com.be-huge.insulation
-Replaces: com.be-huge.insulation
-Provides: com.be-huge.insulation
-Architecture: iphoneos-arm64e
-Version: 0.1.43.5
+Version: 0.1.43.6
 Installed-Size: 916
-Filename: debs/com.doimty.insulation_0.1.43.5_iphoneos-arm64e.deb
-Size: 104198
-MD5sum: ca70dab0aeb23cd3847444a627b14a2e
-SHA1: 9c90e169091510c91dff9c6bdd370cb5a363c45a
-SHA256: a430d32cbddcad8e0c3a55f4dd4af425207cc78c8c913c3b9fdbce592cff95e7
+Filename: debs/com.doimty.insulation_0.1.43.6_iphoneos-arm64e.deb
+Size: 104898
+MD5sum: 7ee992db5a14c5c8dcaa0c28e4578ce1
+SHA1: ad02828231f924ee5120a516347e4e277023d80e
+SHA256: 8f58ae91259974f1ee0ca1e7d6bfcc1972e362269fce822818c8c38f5abe029e
 
 Package: com.doimty.mountfont
 Name: Filza Font Mount Script

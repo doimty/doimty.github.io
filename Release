@@ -6,21 +6,21 @@ Codename: ios
 Architectures: iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: Doimty's Repo jailbreak packages
-Date: Wed, 09 Dec 2026 22:03:24 +0800
+Date: Wed, 09 Dec 2026 22:13:01 +0800
 NotAutomatic: No
 
 MD5Sum:
- 992a6b41b7bc4e9e7e35234922592271 72511 Packages
- 81605eefc11ddf4bcd66b7de28c47a0e 19115 Packages.gz
- 846cd4b3cddb1c3ce69a6487d3e42e9a 16540 Packages.xz
- 193e88ecea62a9ddb5e3e8c5034b33d6 16495 Packages.lzma
+ f45e78d72af51237a94fd488a4f91a65 70949 Packages
+ 458124e3bf73065fc8a1d45aca862ad1 18896 Packages.gz
+ 737a98a597dd9b6a2edbd2aba44e53c6 16344 Packages.xz
+ f409b12c7b45b645f3498ff3910e70ab 16298 Packages.lzma
 SHA1:
- cf710bf7ab572c6d9455a17047b411bba98ba383 72511 Packages
- c1b8cc6e850f32b34b7c72fac155e0ae5dfc3b8a 19115 Packages.gz
- 899be9792dd6a1ad1e0fa4c606200ed565b2f271 16540 Packages.xz
- 4b810ee3b17d47de83f3b689aa247a365948f45f 16495 Packages.lzma
+ 8ed2efdf4fae0e537fc8f25c6142d0196a2b8e71 70949 Packages
+ d868d9a0f9a132536a51751c08a141b2ea913635 18896 Packages.gz
+ 231d533884ab3a32b590cb6625ddb595b1d351b9 16344 Packages.xz
+ 451212fe5a0e03f96e1826d7e75ca61ca13abc01 16298 Packages.lzma
 SHA256:
- 8fcef8e3bf816bd63fa1b92acebd06faac406250e3eac6f6b3bca63ef1daf036 72511 Packages
- 33c9a373d1b2a76c52e4d27cdcde51f1176b81c9e77e461f40a4cc542dfe766b 19115 Packages.gz
- 02a347cefac3a5f1824892c97c38bdc1498cc8f516c46aee6a54d851c69cb0af 16540 Packages.xz
- 723c9c77dc9a56719c1e15bc8c36676e18c188f9936b964aa3c6ba6077c2528b 16495 Packages.lzma
+ 622265eee106832b8a0c58158970ca0aa27151a20bc22a8ac3ba3438ee7d5be0 70949 Packages
+ 358a788aa46e8619ea77f933e72d295b32e79a560284fbe1de13a08ef89c8ccb 18896 Packages.gz
+ 29aebaac58b20feec401850a86b2b4af4bd510f47adcccb5fe1ff991d3eb5772 16344 Packages.xz
+ dce97a42ac298ceeaf3b7b17c3a21b62262b2eba131d365f08c5051f9862697f 16298 Packages.lzma
