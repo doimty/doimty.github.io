@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>libhooker Configurator 1.5.2 · Doimty Repo</title>
+<title>libhooker Configurator 1.6.0 · Doimty Repo</title>
 <meta name="description" content="libhooker 的插件管理器：按 App、SpringBoard 和后台进程启停插件，RootHide 专用。">
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--fg:#18212b;--muted:#606b78;--accent:#286852;--line:#dde2e7}
@@ -13,35 +13,41 @@
 </head>
 <body><main>
 <a href="../../">Doimty's Repo</a>
-<header><img src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标"><div><h1>libhooker Configurator</h1><small>1.5.2 · RootHide · arm64e</small></div></header>
+<header><img src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标"><div><h1>libhooker Configurator</h1><small>1.6.0 · RootHide · arm64e</small></div></header>
 <p>libhooker 的<strong>插件管理器</strong>。可以全局开关插件，也可以按 <strong>App</strong>、<strong>SpringBoard</strong> 和<strong>后台进程</strong>分别设置，还能对单个进程允许或禁止某些插件。</p>
 <p class="muted" lang="en">Optional process and tweak configuration for libhooker on RootHide Procursus.</p>
 <section><h2>功能</h2><ul>
 <li><strong>全局开关：</strong>一键关闭所有插件注入，也可以单独关闭网页进程的注入。</li>
-<li><strong>默认策略：</strong>设定新进程默认加载插件还是不加载。</li>
+<li><strong>黑名单 / 白名单：</strong>左上角一键切换。黑名单默认全部注入、按进程关闭；白名单只给允许的进程注入。</li>
+<li><strong>App 插件：</strong>列出每个 App 的扩展（小组件、分享、键盘等），可以让扩展跟随宿主 App 的设置。</li>
 <li><strong>按进程设置：</strong>列出已安装的 App 和系统守护进程，逐个启停插件。</li>
 <li><strong>插件名单：</strong>对某个进程只允许或只禁止指定插件。</li>
 <li><strong>自动保存：</strong>改动立即保存，目标进程下次启动时生效。</li>
 </ul></section>
 <section><h2>使用方法</h2><ol>
-<li>先安装 libhooker 1.6.9-23 或更新版本。</li>
+<li>先安装 libhooker 1.6.9-36 或更新版本。</li>
 <li>打开 libhooker App，选择要调整的进程或使用全局开关。</li>
 <li>改完后重新打开对应 App；SpringBoard 的设置需要注销生效。</li>
 <li>需要重启用户空间时，请在 Dopamine 里操作。</li>
 </ol></section>
-<section><h2>1.5.2 更新了什么</h2><ul><li>显示的越狱版本改为读取 Dopamine RootHide 自身的版本号。</li><li>适配引擎库改名 libdoimty。</li></ul>
-<p class="muted"><strong>1.5.1：</strong>包名改为 libhooker Configurator，代码与 1.5 相同。</p>
-<p class="muted"><strong>1.5：</strong></p><ul>
-<li>版本列表和插件目录改在后台读取，打开更流畅；读取失败时保留上次的结果。</li>
-<li>修复下拉刷新一直转圈的问题。</li>
-<li>修复路径规范化把 <code>/private</code> 前缀去掉、导致部分设置不生效的问题。</li>
-<li>修正包状态识别的拼写错误。</li>
-</ul></section>
+<section><h2>1.6.0 更新了什么</h2><ul>
+<li><strong>黑白名单切换：</strong>首页左上角按钮切换黑名单 / 白名单，切换后可直接重启用户空间生效。第一次进入白名单时会引导你挑选要允许的进程，推荐项（如网页进程）一并列出。</li>
+<li><strong>白名单高亮：</strong>根据已装插件的作用范围（插件 Filter 里的 Bundles / Executables），把插件会注入的进程排到列表最前；还没允许的，包名用紫色标出，允许后恢复灰色。</li>
+<li><strong>批量操作：</strong>列表右上角「全选」，白名单下批量允许 / 移出（也可以只允许高亮的进程），黑名单下批量启用 / 禁用；支持左滑操作。</li>
+<li><strong>App 插件与跟随宿主：</strong>App 配置页新增「App 插件」，扩展可一键跟随宿主 App，关闭跟随时保留当前实际生效的设置。</li>
+<li><strong>配置文件更安全：</strong>与其他修改同一配置文件的工具共用文件锁，同时写入不会互相覆盖；读取规则与注入引擎一致，文件损坏、是符号链接或过大时会提示并可修复；新增重置与恢复备份。</li>
+<li>插件名单格式有误、引擎会忽略时在配置页提示。</li>
+<li>所有弹窗改为统一的卡片样式；首页向上滑动时，左右上角按钮会随头图淡出。</li>
+<li>修复：打开「自定义插件」后开关立刻弹回、打不开的问题。</li>
+</ul>
+<p class="muted"><strong>1.5.3 – 1.5.9：</strong>界面全面重做：渐变头图、开关卡片、分段列表、App 图标与状态标签、圆角分组、动态字体与深色模式适配，修复下拉刷新、标题闪烁和粗体文字崩溃等问题。</p>
+<p class="muted"><strong>1.5.2：</strong>显示的越狱版本改为读取 Dopamine RootHide 自身的版本号；适配引擎库改名 libdoimty。</p>
+</section>
 <section><h2>下载与兼容性</h2><p>优先在包管理器中刷新本源后安装或升级。</p>
 <div class="downloads">
-<a class="button" href="../../debs/org.coolstar.libhooker-configurator_1.5.2_iphoneos-arm64e.deb">下载 1.5.2 · RootHide</a>
+<a class="button" href="../../debs/org.coolstar.libhooker-configurator_1.6.0_iphoneos-arm64e.deb">下载 1.6.0 · RootHide</a>
 </div>
-<p class="muted">RootHide 专用 arm64e 包，支持 iOS 15.0 到 17.x，依赖 libhooker 1.6.9-23 或更新版本。</p></section>
+<p class="muted">RootHide 专用 arm64e 包，支持 iOS 15.0 到 17.x，依赖 libhooker 1.6.9-36 或更新版本。</p></section>
 <section><h2>使用时请注意</h2><p>RootHide 版不带原版的提权助手，App 本身不会注销或重启，只保存设置。正在运行的进程不会即时读取新设置。</p></section>
 <footer>原作者 CoolStar · RootHide 适配与维护：doimty · 遵循原版许可证，仅用于 Procursus 环境</footer>
 </main></body></html>
