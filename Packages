@@ -843,6 +843,25 @@ MD5sum: 20a604c66f2d87d94929db71dfa243fc
 SHA1: 5035a5ba1157b5eb8be9419c1059b14bb2a06397
 SHA256: 38b009bc19030bb604aa5488706b47427895a860c3059c00ee17a860b3a53c8c
 
+Package: com.doimty.urlschemeguard
+Name: URL Scheme Guard
+Description: 让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。
+Maintainer: doimty
+Author: doimty
+Section: Tweaks
+Depends: firmware (>= 14.0), roothide (>= 0.0.1), ellekit | mobilesubstrate, preferenceloader
+Tag: purpose::uikit, compatible::ios14
+Architecture: iphoneos-arm64e
+Version: 0.6.3.1
+Installed-Size: 1704
+Icon: https://doimty.github.io/icons/com.doimty.urlschemeguard.png
+Depiction: https://doimty.github.io/depictions/com.doimty.urlschemeguard/
+Filename: debs/com.doimty.urlschemeguard_0.6.3.1_iphoneos-arm64e.deb
+Size: 311938
+MD5sum: de1054b9ef37fc2cdc9f00933b223f49
+SHA1: 4f77add3011781e2058f1c73984f22c43b5ea7ab
+SHA256: 05e1efb80c31287a94de14617858c57b0e8d3fbb291dedae5b8f842ce9c8718c
+
 Package: com.doimty.vedette
 Name: Vedette
 Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优先级

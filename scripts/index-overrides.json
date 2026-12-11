@@ -62,6 +62,12 @@
   "Icon": "https://doimty.github.io/icons/com.doimty.urlschemeguard.png",
   "Depiction": "https://doimty.github.io/depictions/com.doimty.urlschemeguard/"
  },
+ "debs/com.doimty.urlschemeguard_0.6.3.1_iphoneos-arm64e.deb": {
+  "Name": "URL Scheme Guard",
+  "Description": "让 App 之间的链接跳转更可控：按 Scheme 拦截或转到别处，支持全局与单个 App 规则。",
+  "Icon": "https://doimty.github.io/icons/com.doimty.urlschemeguard.png",
+  "Depiction": "https://doimty.github.io/depictions/com.doimty.urlschemeguard/"
+ },
  "debs/com.doimty.vedette_1.1.12-3_iphoneos-arm64.deb": {
   "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
   "Author": "doimty"

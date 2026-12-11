@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
-<title>URL Scheme Guard 0.6.1 · Doimty's Repo</title>
+<title>URL Scheme Guard 0.6.3.1 · Doimty's Repo</title>
 <meta name="description" content="按 URL Scheme 拦截或转发 App 之间的链接跳转，可对所有 App 或单个 App 生效。">
 <link rel="stylesheet" href="../depiction.css">
 <script>/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)&&document.documentElement.classList.add('in-pm')</script>
@@ -19,7 +19,7 @@
 <img class="icon" src="../../icons/com.doimty.urlschemeguard.png" alt="URL Scheme Guard 图标" width="76" height="76">
 <div>
 <h1>URL Scheme Guard</h1>
-<p class="sub">0.6.1 · com.doimty.urlschemeguard</p>
+<p class="sub">0.6.3.1 · com.doimty.urlschemeguard</p>
 </div>
 </header>
 <p class="lede">让 App 之间的链接跳转更可控。按 URL Scheme 直接拦截，或者转到别的地址；规则可以对所有 App 生效，也可以只限制某个 App，在系统设置里就能管理。</p>
@@ -52,7 +52,26 @@
 <section class="card">
 <h2><span class="n">03</span>更新日志</h2>
 <div class="log">
-<div class="ver">0.6.1 <span class="now">当前</span></div>
+<div class="ver">0.6.3.1 <span class="now">当前</span></div>
+<ul>
+<li>设置界面换上新外观：卡片宽度、边距和圆角统一；App 列表分「已配置 / 全部」，带状态标签和空状态提示。</li>
+<li>规则编辑页和文本编辑页改用新样式，并避开刘海和底部横条；推入、返回时导航栏标题不再闪烁。</li>
+<li>修复首页总开关卡片点不动的问题；删除按钮恢复红色。</li>
+<li>拦截引擎重写关键路径：大小写有歧义的 Scheme 一律不生效，不再只认第一种写法；跳转判断和转发目标取自同一份规则，修改规则后不会出现前后不一致。</li>
+<li>规则文件按需合并重载，lsd 先查规则再识别调用方并缓存结果，减少系统开销；插件自己发起的转发不会再次被拦截，避免循环。</li>
+<li>转到网页时去掉原链接的参数，避免把原 App 的信息带到网页。</li>
+</ul>
+</div>
+<details class="older">
+<summary>更早版本</summary>
+<div class="log">
+<div class="ver">0.6.2</div>
+<ul>
+<li>设置首页图标与标题统一，去掉重复的入口行。</li>
+</ul>
+</div>
+<div class="log">
+<div class="ver">0.6.1</div>
 <ul>
 <li>设置界面全面重做：首页显示保护状态和规则数量，分为「全部规则」「单独设置」「文本编辑」「添加规则」四项。</li>
 <li>规则改为两行显示，配有注册该 Scheme 的 App 图标；红色表示直接拦截，蓝色表示转到别处。分组标题显示数量。</li>
@@ -63,8 +82,6 @@
 <li>图标统一为超椭圆样式，适配深色模式和动态字体；不再提示注销，规则修改即时生效。</li>
 </ul>
 </div>
-<details class="older">
-<summary>更早版本</summary>
 <div class="log">
 <div class="ver">0.5.6</div>
 <ul>
@@ -88,7 +105,7 @@
 </dl>
 <p class="muted">不是通用 rootless 安装包。优先在包管理器中刷新本源后安装或升级。</p>
 <div class="btns">
-<a class="btn primary" href="../../debs/com.doimty.urlschemeguard_0.6.1_iphoneos-arm64e.deb"><span>下载 0.6.1<small>RootHide · iphoneos-arm64e</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+<a class="btn primary" href="../../debs/com.doimty.urlschemeguard_0.6.3.1_iphoneos-arm64e.deb"><span>下载 0.6.3.1<small>RootHide · iphoneos-arm64e</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
 </div>
 </section>
 <section class="card">
