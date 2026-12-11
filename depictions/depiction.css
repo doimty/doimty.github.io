@@ -1,0 +1,151 @@
+/* Doimty's Repo · 插件介绍页共享样式  /depictions/depiction.css
+   视觉沿用主页：暮色天空渐变 + 玻璃卡片 + 衬线标题 + 胶囊按钮
+   兼容：iOS 13+ Safari、Sileo / Zebra / Cydia 内置 WebView */
+
+:root{color-scheme:light dark;
+--serif:ui-serif,"New York","Iowan Old Style",Georgia,"Songti SC","STSong",serif;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,monospace;
+--sky0:#6c7ca5;--sky1:#8f8bb0;--sky2:#c099a6;--sky3:#e6a48e;
+--cA:rgba(86,116,186,.72);--cB:rgba(178,152,208,.55);--cC:rgba(247,148,160,.72);--cD:rgba(255,136,108,.82);
+--on:#fff;--on-2:rgba(255,255,255,.84);--rule:rgba(255,255,255,.4);--shade:rgba(46,36,90,.3);
+--ink:#1b1830;--ink-2:#5f5a74;--ink-3:rgba(27,24,48,.1);
+--g1:rgba(255,255,255,.66);--g2:rgba(255,255,255,.42);--g-rim:rgba(255,255,255,.74);--g-hl:rgba(255,255,255,.96);
+--g-drop:rgba(70,42,100,.34);--g-solid:rgba(250,247,250,.95);--spec:rgba(255,255,255,.4);
+--pill:rgba(255,255,255,.62);--pill-ring:rgba(27,24,48,.06);--field:rgba(60,50,100,.08);
+--cta:#1b1830;--cta-fg:#fff;
+--warn:#b4532a;--warn-bg:rgba(255,160,110,.18);--accent:#5674ba;
+--r:26px}
+@media(prefers-color-scheme:dark){:root{
+--sky0:#0d1230;--sky1:#211c45;--sky2:#43264a;--sky3:#6e3742;
+--cA:rgba(46,72,176,.55);--cB:rgba(112,72,166,.42);--cC:rgba(184,70,124,.4);--cD:rgba(232,102,80,.45);
+--on-2:rgba(255,255,255,.78);--rule:rgba(255,255,255,.24);--shade:rgba(0,0,0,.4);
+--ink:#f4f1fa;--ink-2:#b6afcb;--ink-3:rgba(255,255,255,.1);
+--g1:rgba(42,36,74,.54);--g2:rgba(22,18,42,.4);--g-rim:rgba(255,255,255,.14);--g-hl:rgba(255,255,255,.22);
+--g-drop:rgba(0,0,0,.6);--g-solid:rgba(26,22,44,.96);--spec:rgba(255,255,255,.08);
+--pill:rgba(255,255,255,.1);--pill-ring:rgba(255,255,255,.06);--field:rgba(255,255,255,.06);
+--cta:#fff;--cta-fg:#1b1830;
+--warn:#ffb08a;--warn-bg:rgba(255,140,100,.12);--accent:#9fb2ff}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--sky1)}
+/* 注意：Sileo 会把 WebView 高度撑到内容高度，100vh/fixed 会失真，
+   所以天空用 absolute 铺满 body，尺寸只用 vw，不用 vh / vmax */
+body{position:relative;margin:0;overflow-x:hidden;color:var(--on);
+font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+background:linear-gradient(172deg,var(--sky0) 0,var(--sky1) 420px,var(--sky2) 62%,var(--sky3) 100%)}
+.sky{position:absolute;left:0;top:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;display:block;border-radius:50%}
+.sky .c1{width:150vw;height:110vw;left:-70vw;top:-60vw;background:radial-gradient(closest-side,var(--cA),transparent)}
+.sky .c2{width:120vw;height:90vw;right:-60vw;top:10vw;background:radial-gradient(closest-side,var(--cB),transparent)}
+.sky .c3{width:110vw;height:80vw;right:-50vw;top:45%;background:radial-gradient(closest-side,var(--cC),transparent)}
+.sky .c4{width:130vw;height:100vw;left:-60vw;bottom:-50vw;background:radial-gradient(closest-side,var(--cD),transparent)}
+@media(min-width:760px){.sky .c1,.sky .c2,.sky .c3,.sky .c4{width:900px;height:640px}}
+
+a{color:inherit}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+img{max-width:100%}
+
+/* ── 版式 ── */
+.page{position:relative;z-index:1;max-width:720px;margin:0 auto;
+padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.crumb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;margin-bottom:14px;border-radius:999px;
+font-size:14px;font-weight:600;text-decoration:none;color:var(--on);
+background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.crumb svg{width:14px;height:14px}
+html.in-pm .crumb{display:none} /* 包管理器自带返回与包头，隐藏面包屑 */
+
+/* ── 头部 ── */
+.hero{display:flex;align-items:center;gap:16px;padding:8px 4px 22px;text-shadow:0 1px 20px var(--shade)}
+.hero .icon{flex:none;width:76px;height:76px;border-radius:22.5%;object-fit:cover;
+box-shadow:0 10px 24px -10px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.4)}
+.hero h1{margin:0;font:400 clamp(32px,9vw,46px)/1.02 var(--serif);letter-spacing:-.025em}
+.hero .sub{margin:6px 0 0;font-size:14px;color:var(--on-2)}
+.lede{margin:0 4px 6px;font:400 17px/1.55 var(--serif);color:var(--on-2);text-shadow:0 1px 20px var(--shade)}
+.lede-en{margin:6px 4px 0;font-size:13px;color:var(--on-2);opacity:.85}
+
+/* 标签 / 兼容性徽章 */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:600;
+color:var(--on);background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.38)}
+.tag.ok::before{content:"";width:6px;height:6px;margin-right:6px;border-radius:50%;background:#7be3a2}
+
+/* ── 玻璃卡片 ── */
+.card{position:relative;overflow:hidden;margin-top:14px;padding:20px 20px 18px;border-radius:var(--r);color:var(--ink);
+background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--g-rim);
+box-shadow:inset 0 1px 0 var(--g-hl),0 30px 60px -34px var(--g-drop),0 8px 20px -14px var(--g-drop);
+-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none;
+background:radial-gradient(120% 100% at 12% 0,var(--spec),rgba(255,255,255,0) 62%)}
+.card>*{position:relative}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.card{background:var(--g-solid)}}
+@media(prefers-reduced-transparency:reduce){.card{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+.card h2{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font:600 13px/1.2 var(--sans);letter-spacing:.18em;color:var(--ink-2)}
+.card h2 .n{font:italic 400 20px/1 var(--serif);letter-spacing:0;color:var(--ink)}
+.card h3{margin:16px 0 6px;font-size:15px}
+.card p{margin:8px 0}
+.card .muted{color:var(--ink-2);font-size:14px}
+code,kbd{font:13px/1 var(--mono);padding:2px 6px;border-radius:6px;background:var(--field)}
+
+/* 功能列表 */
+.features{list-style:none;margin:0;padding:0}
+.features li{padding:11px 0;border-top:1px solid var(--ink-3)}
+.features li:first-child{border-top:0;padding-top:2px}
+.features b{display:block;font-size:15px;margin-bottom:2px}
+.features span{color:var(--ink-2);font-size:14.5px}
+
+/* 步骤 */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:6px 0 6px 36px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;
+font:600 12px/24px var(--sans);text-align:center;color:var(--cta-fg);background:var(--cta)}
+
+/* 更新日志 */
+.log{border-left:2px solid var(--ink-3);padding-left:14px;margin-top:14px}
+.log:first-of-type{margin-top:0}
+.log .ver{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.log .ver .now{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:var(--cta-fg);background:var(--cta)}
+.log ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+.log li{margin:3px 0}
+details.older summary{cursor:pointer;margin-top:14px;font-size:14px;font-weight:600;color:var(--accent);list-style:none}
+details.older summary::-webkit-details-marker{display:none}
+details.older summary::after{content:" ›"}
+details.older[open] summary::after{content:" ⌄"}
+
+/* 截图：横向滚动 + 吸附 */
+.shots{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;
+scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:none;width:58%;max-width:240px;height:auto;border-radius:18px;scroll-snap-align:start;
+border:1px solid var(--ink-3);box-shadow:0 10px 24px -14px var(--g-drop)}
+
+/* 键值表（兼容性） */
+.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0}
+
+/* 按钮 */
+.btns{display:grid;gap:8px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:8px 16px 8px 18px;border-radius:999px;
+text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);background:var(--pill);box-shadow:inset 0 0 0 1px var(--pill-ring)}
+.btn small{display:block;font-weight:500;font-size:12px;color:var(--ink-2)}
+.btn.primary{color:var(--cta-fg);background:var(--cta);box-shadow:none}
+.btn.primary small{color:inherit;opacity:.7}
+.btn svg{flex:none;width:18px;height:18px}
+.btn:active{transform:scale(.985)}
+
+/* 提示框 */
+.note{margin-top:12px;padding:12px 14px;border-radius:16px;font-size:14px;color:var(--ink);background:var(--warn-bg);border-left:3px solid var(--warn)}
+.note p{margin:4px 0}
+
+.foot{margin:22px 4px 0;font-size:12.5px;color:var(--on-2);text-align:center;text-shadow:0 1px 16px var(--shade)}
+.foot a{font-weight:600}
+
+@media(min-width:640px){.btns.two{grid-template-columns:1fr 1fr}.card{padding:24px 26px 22px}.shots{margin:0 -26px;padding:2px 26px 6px}}
+
+/* 无图标时的占位：取名称首字 */
+.hero .icon.ph{display:grid;place-items:center;font:400 38px/1 var(--serif);color:var(--on);
+background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.45)}
+.log li b{color:var(--ink)}

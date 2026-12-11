@@ -1,8 +1,66 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProMotion 120Hz · 1.0.15-1</title><style>body{font:17px/1.7 -apple-system,BlinkMacSystemFont,sans-serif;max-width:680px;margin:32px auto;padding:0 22px;color:#252532;background:#f5f4fa}section{background:white;border-radius:20px;padding:20px;margin:18px 0}h1{font-size:30px;line-height:1.3}h2{font-size:20px;margin-top:0}a{color:#5b54e8}small{color:#666674}code{overflow-wrap:anywhere}@media(prefers-color-scheme:dark){body{color:#ecebf2;background:#18171e}section{background:#25242e}small{color:#aaa8b6}a{color:#afa5ff}}</style></head><body>
-<h1>ProMotion 120Hz <small>1.0.15-1</small></h1><p>由 doimty 维护的高刷新率策略插件。</p>
-<section><h2>用途</h2><p>针对支持 ProMotion 120Hz 的 iPhone，调整应用与系统的刷新率请求，并通过 SpringBoard 常驻 DisplayLink 保持高刷新策略。</p><p>实际刷新率与画面帧率仍受应用、系统、温度及硬件状态影响；请求 120Hz 不等于所有场景固定输出 120 FPS，也不能让 60Hz 屏幕变为 120Hz。</p></section>
-<section><h2>适用环境</h2><ul><li>iOS 15 或更高版本，具备 120Hz ProMotion 屏幕的兼容 iPhone。</li><li>RootHide：选择 <code>iphoneos-arm64e</code> 包，主库为 arm64e。</li><li>普通 rootless：选择 <code>iphoneos-arm64</code> 包，主库包含 arm64 与 arm64e，使用 <code>/var/jb</code> 布局。</li><li>需要与你的越狱环境匹配的 MobileSubstrate 兼容注入框架。两个包不能混装。</li></ul><p>不要与其他强制刷新率插件叠加。高刷新率策略可能增加耗电或发热；如遇异常，请先停用本插件并重启相关应用。</p></section>
-<section><h2>本次更新</h2><ul><li>游戏自动兼容：支持 120Hz 的游戏继续稳定高刷；只跑 60 帧的游戏（如天天酷跑）在前台时不再被强制 120Hz，减少卡顿和发热。无需新增设置。</li><li>修复部分 App（如 QQ）启动时可能被系统看门狗杀掉的问题。</li><li>降低桌面悬浮窗判断开销；发布版不再输出调试日志。</li></ul></section>
-<section><h2>下载安装包</h2><p><a href="../../debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64e.deb">下载 RootHide 安装包</a> · <a href="../../debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64.deb">下载 rootless 安装包</a></p><p>软件源：<a href="https://doimty.github.io/">https://doimty.github.io/</a></p></section>
-</body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
+<title>ProMotion 120Hz 1.0.15-1 · Doimty's Repo</title>
+<meta name="description" content="针对支持 ProMotion 120Hz 的 iPhone，调整应用与系统的刷新率请求，保持高刷新策略。">
+<link rel="stylesheet" href="../depiction.css">
+<script>/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)&&document.documentElement.classList.add('in-pm')</script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<main class="page">
+<a class="crumb" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg>Doimty's Repo</a>
+<header class="hero">
+<div class="icon ph" aria-hidden="true">P</div>
+<div>
+<h1>ProMotion 120Hz</h1>
+<p class="sub">1.0.15-1 · com.doimty.promotion</p>
+</div>
+</header>
+<p class="lede">由 doimty 维护的高刷新率策略插件。针对支持 ProMotion 120Hz 的 iPhone，调整应用与系统的刷新率请求，并通过 SpringBoard 常驻 DisplayLink 保持高刷新策略。</p>
+<div class="tags">
+<span class="tag ok">iOS 15+</span><span class="tag">Rootless</span><span class="tag">RootHide</span><span class="tag">120Hz</span>
+</div>
+<section class="card">
+<h2><span class="n">01</span>用途</h2>
+<p>实际刷新率与画面帧率仍受应用、系统、温度及硬件状态影响；请求 120Hz 不等于所有场景固定输出 120 FPS，也不能让 60Hz 屏幕变为 120Hz。</p>
+</section>
+<section class="card">
+<h2><span class="n">02</span>更新日志</h2>
+<div class="log">
+<div class="ver">1.0.15-1 <span class="now">当前</span></div>
+<ul>
+<li>游戏自动兼容：支持 120Hz 的游戏继续稳定高刷；只跑 60 帧的游戏（如天天酷跑）在前台时不再被强制 120Hz，减少卡顿和发热。无需新增设置。</li>
+<li>修复部分 App（如 QQ）启动时可能被系统看门狗杀掉的问题。</li>
+<li>降低桌面悬浮窗判断开销；发布版不再输出调试日志。</li>
+</ul>
+</div>
+</section>
+<section class="card">
+<h2><span class="n">03</span>下载与兼容性</h2>
+<dl class="kv">
+<dt>系统</dt><dd>iOS 15 或更高版本，具备 120Hz ProMotion 屏幕的兼容 iPhone</dd>
+<dt>架构</dt><dd>RootHide <code>iphoneos-arm64e</code>（主库为 arm64e） · Rootless <code>iphoneos-arm64</code>（主库含 arm64 与 arm64e，使用 <code>/var/jb</code> 布局）</dd>
+<dt>依赖</dt><dd>与越狱环境匹配的 MobileSubstrate 兼容注入框架</dd>
+</dl>
+<p class="muted">两个包不能混装。优先在包管理器中刷新本源后安装，由客户端按环境选择对应架构。</p>
+<div class="btns two">
+<a class="btn primary" href="../../debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64e.deb"><span>RootHide<small>iphoneos-arm64e · 1.0.15-1</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+<a class="btn primary" href="../../debs/com.doimty.promotion_1.0.15-1_iphoneos-arm64.deb"><span>Rootless<small>iphoneos-arm64 · 1.0.15-1</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+</div>
+</section>
+<section class="card">
+<h2><span class="n">04</span>使用时请注意</h2>
+<div class="note">
+<p>不要与其他强制刷新率插件叠加。高刷新率策略可能增加耗电或发热；如遇异常，请先停用本插件并重启相关应用。</p>
+</div>
+</section>
+<p class="foot">维护：doimty<br><a href="../../">Doimty's Repo</a> · https://doimty.github.io/</p>
+</main>
+</body>
+</html>

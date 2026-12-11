@@ -1,51 +1,95 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>libhooker 1.6.9-36 · Doimty Repo</title>
-<meta name="description" content="RootHide 版 libhooker：Hook 引擎、插件加载器与安全模式，支持 iOS 15–17。">
-<style>
-:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--fg:#18212b;--muted:#606b78;--accent:#286852;--line:#dde2e7}
-@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#1b2229;--fg:#e8edf3;--muted:#a2aebb;--accent:#87d0b0;--line:#35414a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:700px;margin:0 auto;padding:28px 20px 50px}header{display:flex;gap:18px;align-items:center;margin:10px 0 26px}header img{width:76px;height:76px;border-radius:18px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:0 0 12px}p{margin:10px 0}a{color:var(--accent);text-underline-offset:3px}small,.muted{color:var(--muted)}section{padding:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:16px 0}ul,ol{padding-left:21px;margin-bottom:0}.downloads{display:grid;gap:10px}.button{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-weight:600}code{font-size:.88em;overflow-wrap:anywhere}footer{font-size:14px;color:var(--muted);padding-top:12px}
-</style>
+<meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
+<title>libhooker 1.6.9-36 · Doimty's Repo</title>
+<meta name="description" content="CoolStar 的 libhooker 移植到 RootHide：Hook 引擎、插件加载和安全模式。">
+<link rel="stylesheet" href="../depiction.css">
+<script>/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)&&document.documentElement.classList.add('in-pm')</script>
 </head>
-<body><main>
-<a href="../../">Doimty's Repo</a>
-<header><img src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标"><div><h1>libhooker</h1><small>1.6.9-36 · RootHide · arm64e</small></div></header>
-<p>CoolStar 的 <strong>libhooker</strong> 移植到 <strong>RootHide</strong> 的版本，负责 Hook 引擎、<strong>插件加载</strong>和<strong>安全模式</strong>，可以替代 ElleKit 给插件提供 Substrate 接口。</p>
-<p class="muted" lang="en">libhooker engine, tweak loader and safe mode for iOS 15+ RootHide.</p>
-<section><h2>功能</h2><ul>
-<li><strong>Hook 引擎：</strong>C 函数和 Objective-C 方法 Hook，兼容 Substrate 与 ElleKit 接口，现有插件无需改动。</li>
-<li><strong>插件加载：</strong>从 <code>/usr/lib/TweakInject</code> 和 <code>/Library/MobileSubstrate/DynamicLibraries</code> 加载插件，路径都在 RootHide 的越狱根目录下。</li>
-<li><strong>安全模式：</strong>插件导致 SpringBoard 崩溃时自动进入安全模式，方便卸载出问题的插件。</li>
-<li><strong>黑名单 / 白名单：</strong>默认全部注入、按进程关闭（黑名单），或只给允许的进程注入（白名单），在 libhooker Configurator 里切换。</li>
-<li><strong>可选管理器：</strong>配合 libhooker Configurator 可以按 App 或进程启停插件。</li>
-</ul></section>
-<section><h2>1.6.9-36 更新了什么</h2><ul>
-<li><strong>白名单模式：</strong>配置切到白名单后，只有被允许的进程才加载插件，没列入的进程一律不注入；配置写错类型时按「不注入」处理，不会意外放行。</li>
-<li><strong>App 扩展跟随宿主：</strong>小组件、分享、键盘等 App 扩展可以直接沿用宿主 App 的设置（只跟随一层，链式跟随视为不注入）。</li>
+<body>
+<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<main class="page">
+<a class="crumb" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg>Doimty's Repo</a>
+<header class="hero">
+<img class="icon" src="../../icons/org.coolstar.libhooker.png" alt="libhooker 图标" width="76" height="76">
+<div>
+<h1>libhooker</h1>
+<p class="sub">1.6.9-36 · org.coolstar.libhooker</p>
+</div>
+</header>
+<p class="lede">CoolStar 的 libhooker 移植到 RootHide 的版本，负责 Hook 引擎、插件加载和安全模式，可以替代 ElleKit 给插件提供 Substrate 接口。</p>
+<p class="lede-en">libhooker engine, tweak loader and safe mode for iOS 15+ RootHide.</p>
+<div class="tags">
+<span class="tag ok">iOS 15–17</span><span class="tag">RootHide</span><span class="tag">arm64e</span>
+</div>
+<section class="card">
+<h2><span class="n">01</span>功能</h2>
+<ul class="features">
+<li><b>Hook 引擎</b><span>C 函数和 Objective-C 方法 Hook，兼容 Substrate 与 ElleKit 接口，现有插件无需改动。</span></li>
+<li><b>插件加载</b><span>从 <code>/usr/lib/TweakInject</code> 和 <code>/Library/MobileSubstrate/DynamicLibraries</code> 加载插件，路径都在 RootHide 的越狱根目录下。</span></li>
+<li><b>安全模式</b><span>插件导致 SpringBoard 崩溃时自动进入安全模式，方便卸载出问题的插件。</span></li>
+<li><b>黑名单 / 白名单</b><span>默认全部注入、按进程关闭（黑名单），或只给允许的进程注入（白名单），在 libhooker Configurator 里切换。</span></li>
+<li><b>可选管理器</b><span>配合 libhooker Configurator 可以按 App 或进程启停插件。</span></li>
+</ul>
+</section>
+<section class="card">
+<h2><span class="n">02</span>更新日志</h2>
+<div class="log">
+<div class="ver">1.6.9-36 <span class="now">当前</span></div>
+<ul>
+<li><b>白名单模式：</b>配置切到白名单后，只有被允许的进程才加载插件，没列入的进程一律不注入；配置写错类型时按「不注入」处理，不会意外放行。</li>
+<li><b>App 扩展跟随宿主：</b>小组件、分享、键盘等 App 扩展可以直接沿用宿主 App 的设置（只跟随一层，链式跟随视为不注入）。</li>
 <li>插件兼容列表改为读取越狱根目录下的 <code>/usr/lib/TweakInject</code>。</li>
 <li>需要搭配 libhooker Configurator 1.6.0 使用黑白名单切换。</li>
 </ul>
-<p class="muted"><strong>1.6.9-35：</strong></p><ul>
+</div>
+<details class="older">
+<summary>更早版本</summary>
+<div class="log">
+<div class="ver">1.6.9-35</div>
+<ul>
 <li>修复 Sileo 刷源、安装时整机卡顿：查询内存页权限改用更轻的接口，每次 Hook 提交从约 220 毫秒降到 0.2 毫秒。</li>
 <li>Hook 引擎库改名为 libdoimty，插件无需改动。</li>
 </ul>
-<p class="muted"><strong>1.6.9-27：</strong></p><ul>
+</div>
+<div class="log">
+<div class="ver">1.6.9-27</div>
+<ul>
 <li>包名改为 libhooker，代码与 1.6.9-26 相同。</li>
 <li>同步上游 w2599/libhooker-roothide 1.6.9-25：入口覆盖分析、共享缓存索引、系统子框架 Hook 修复。</li>
 <li>支持 iOS 15：缺少 iOS 16 才有的 dyld 接口时改用公开接口查找镜像，共享缓存里的库不再查找失败。</li>
 <li>修复 fork 后 dyld 状态导致的启动问题。</li>
 <li>Dopamine 2 等缺少内存接口的环境改用本地写时复制后端，写入失败会重试一次恢复页面权限。</li>
 <li>接入 libhooker Configurator 的配置（需要 1.6.9-23 或更新）。</li>
-</ul></section>
-<section><h2>下载与兼容性</h2><p>优先在包管理器中刷新本源后安装或升级。</p>
-<div class="downloads">
-<a class="button" href="../../debs/org.coolstar.libhooker_1.6.9-36_iphoneos-arm64e.deb">下载 1.6.9-36 · RootHide</a>
+</ul>
 </div>
-<p class="muted">RootHide 专用 arm64e 包，支持 iOS 15.0 到 17.x。不是通用 rootless 安装包。</p></section>
-<section><h2>使用时请注意</h2><p>安装会<strong>替换 ElleKit</strong>，并与 Mobile Substrate、Substitute 冲突。它会自称提供 ellekit 和 mobilesubstrate，依赖这两者的插件可以照常安装。</p><p>安装或升级后请在越狱工具里重启用户空间，让已运行的进程载入新版。iOS 15 支持仍在实测阶段，遇到问题可以进安全模式卸载插件。</p></section>
-<footer>原作者 CoolStar · RootHide 移植 w2599 · 本版维护：doimty</footer>
-</main></body></html>
+</details>
+</section>
+<section class="card">
+<h2><span class="n">03</span>下载与兼容性</h2>
+<dl class="kv">
+<dt>系统</dt><dd>iOS 15.0 到 17.x</dd>
+<dt>架构</dt><dd>RootHide 专用 <code>iphoneos-arm64e</code></dd>
+<dt>冲突</dt><dd>替换 ElleKit；与 Mobile Substrate、Substitute 冲突</dd>
+</dl>
+<p class="muted">不是通用 rootless 安装包。优先在包管理器中刷新本源后安装或升级。</p>
+<div class="btns">
+<a class="btn primary" href="../../debs/org.coolstar.libhooker_1.6.9-36_iphoneos-arm64e.deb"><span>下载 1.6.9-36<small>RootHide · iphoneos-arm64e</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+</div>
+</section>
+<section class="card">
+<h2><span class="n">04</span>使用时请注意</h2>
+<div class="note">
+<p>安装会替换 ElleKit，并与 Mobile Substrate、Substitute 冲突。它会自称提供 ellekit 和 mobilesubstrate，依赖这两者的插件可以照常安装。</p>
+</div>
+<p>安装或升级后请在越狱工具里重启用户空间，让已运行的进程载入新版。iOS 15 支持仍在实测阶段，遇到问题可以进安全模式卸载插件。</p>
+</section>
+<p class="foot">原作者 CoolStar · RootHide 移植 w2599 · 本版维护：doimty<br><a href="../../">Doimty's Repo</a> · https://doimty.github.io/</p>
+</main>
+</body>
+</html>
