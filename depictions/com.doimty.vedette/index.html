@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
-<title>Vedette 1.1.15-1 · Doimty's Repo</title>
+<title>Vedette 1.2.3 · Doimty's Repo</title>
 <meta name="description" content="分别设置每个 App、守护进程和 App 扩展的 CPU 用量、运行优先级、内存上限和回收优先级。">
 <link rel="stylesheet" href="../depiction.css">
 <script>/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)&&document.documentElement.classList.add('in-pm')</script>
@@ -16,10 +16,10 @@
 <main class="page">
 <a class="crumb" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg>Doimty's Repo</a>
 <header class="hero">
-<img class="icon" src="../../icons/com.doimty.vedette-1.1.15.png" alt="Vedette 图标" width="76" height="76">
+<img class="icon" src="../../icons/com.doimty.vedette-1.2.3.png" alt="Vedette 图标" width="76" height="76">
 <div>
 <h1>Vedette</h1>
-<p class="sub">1.1.15-1 · com.doimty.vedette</p>
+<p class="sub">1.2.3 · com.doimty.vedette</p>
 </div>
 </header>
 <p class="lede">分别设置每个 App、守护进程和 App 扩展的 CPU 用量、运行优先级、内存上限和回收优先级，在系统设置里就能调整。</p>
@@ -41,7 +41,19 @@
 <section class="card">
 <h2><span class="n">02</span>更新日志</h2>
 <div class="log">
-<div class="ver">1.1.15-1 <span class="now">当前</span></div>
+<div class="ver">1.2.3 <span class="now">当前</span></div>
+<ul>
+<li>设置界面改用系统配色，去掉毛玻璃和光晕，滚动更顺；按压不再变色，也不再出现灰色底板。</li>
+<li>应用列表进入时不再闪方角、不再卡顿；App 与扩展图标加入磁盘缓存，再次打开立刻显示。</li>
+<li>运行优先级（nice）改为 −20～+20 滑块，松手即保存。</li>
+<li>多实例进程分别读回确认，显示「已确认 (n/n)」或「部分确认」，已退出的进程不计入。</li>
+<li>检查详情页去掉诊断信息入口。</li>
+</ul>
+</div>
+<details class="older">
+<summary>更早版本</summary>
+<div class="log">
+<div class="ver">1.1.15-1</div>
 <ul>
 <li>新的插件图标。</li>
 <li>规则备份：可以把全部规则导出为备份文件，也能从备份导入恢复。</li>
@@ -51,10 +63,6 @@
 <li>守护进程列表会保存缓存，第二次打开几乎立刻显示。</li>
 <li>移除原作者相关链接。</li>
 </ul>
-</div>
-<details class="older">
-<summary>更早版本</summary>
-<div class="log">
 <div class="ver">1.1.14-9</div>
 <ul>
 <li>内存上限和回收优先级设置会实际生效，可以按 App、守护进程和扩展分别设置；关闭或卸载时尽量恢复原值。</li>
@@ -72,8 +80,8 @@
 </dl>
 <p class="muted">优先在包管理器中刷新本源后安装，由客户端按环境选择对应架构。</p>
 <div class="btns two">
-<a class="btn primary" href="../../debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64.deb"><span>Rootless<small>iphoneos-arm64 · 1.1.15-1</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
-<a class="btn primary" href="../../debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64e.deb"><span>RootHide<small>iphoneos-arm64e · 1.1.15-1</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+<a class="btn primary" href="../../debs/com.doimty.vedette_1.2.3_iphoneos-arm64.deb"><span>Rootless<small>iphoneos-arm64 · 1.2.3</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+<a class="btn primary" href="../../debs/com.doimty.vedette_1.2.3_iphoneos-arm64e.deb"><span>RootHide<small>iphoneos-arm64e · 1.2.3</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
 </div>
 </section>
 <section class="card">

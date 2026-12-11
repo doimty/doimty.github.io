@@ -871,7 +871,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.12-3
@@ -891,7 +891,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.12-3
@@ -911,7 +911,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.13-4
@@ -931,7 +931,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.13-4
@@ -951,7 +951,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.14-9
@@ -971,7 +971,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.14-9
@@ -991,7 +991,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64
 Version: 1.1.15-1
@@ -1011,7 +1011,7 @@ Maintainer: doimty
 Author: doimty
 Section: Tweaks
 Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
-Icon: https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
 Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
 Architecture: iphoneos-arm64e
 Version: 1.1.15-1
@@ -1021,6 +1021,46 @@ Size: 321592
 MD5sum: 5a522d708cb73140bdd4a5a13d826e3f
 SHA1: 4bfc92b409c53d84555e0036dd393cd2955d92c0
 SHA256: 7795a05df22dd496c80119a9bbe079f885f02f4d1b9b0130e3c23fb1721508e9
+
+Package: com.doimty.vedette
+Name: Vedette
+Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优先级，支持内存上限及回收优先级规则
+Conflicts: com.udevs.vedette
+Replaces: com.udevs.vedette
+Maintainer: doimty
+Author: doimty
+Section: Tweaks
+Depends: firmware (>= 15.0), preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
+Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
+Architecture: iphoneos-arm64
+Version: 1.2.3
+Installed-Size: 1996
+Filename: debs/com.doimty.vedette_1.2.3_iphoneos-arm64.deb
+Size: 401044
+MD5sum: a6b1048f26aaffdffb89b8c7288e0534
+SHA1: 7205be66c5e64f6f00b5af45412094ec147c408d
+SHA256: 3d997e772f3191fa5673b3d9b1d854b94eb8b92066f2a78b187aeafbbe18ae92
+
+Package: com.doimty.vedette
+Name: Vedette
+Description: 按应用与守护进程独立管理 CPU 限制和 nice 调度优先级，支持内存上限及回收优先级规则
+Conflicts: com.udevs.vedette
+Replaces: com.udevs.vedette
+Maintainer: doimty
+Author: doimty
+Section: Tweaks
+Depends: firmware (>= 15.0), roothide, preferenceloader, mobilesubstrate (>= 0.9.5000), com.opa334.altlist
+Icon: https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png
+Depiction: https://doimty.github.io/depictions/com.doimty.vedette/
+Architecture: iphoneos-arm64e
+Version: 1.2.3
+Installed-Size: 1976
+Filename: debs/com.doimty.vedette_1.2.3_iphoneos-arm64e.deb
+Size: 394788
+MD5sum: 0502afbfb2594fcde72e5e7b79542a80
+SHA1: 3d62165308e4d309b6d54e4b8e44754eded11624
+SHA256: a54157e5852cd4a60e3e6c038848ebb2afaafc07a4a1c69419e0185c663f7bd9
 
 Package: com.eliassfeir.smartnetwork
 Section: Tweaks

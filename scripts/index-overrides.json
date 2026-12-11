@@ -69,35 +69,35 @@
   "Depiction": "https://doimty.github.io/depictions/com.doimty.urlschemeguard/"
  },
  "debs/com.doimty.vedette_1.1.12-3_iphoneos-arm64.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.vedette_1.1.12-3_iphoneos-arm64e.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.vedette_1.1.13-4_iphoneos-arm64.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.vedette_1.1.13-4_iphoneos-arm64e.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.vedette_1.1.14-9_iphoneos-arm64.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.vedette_1.1.14-9_iphoneos-arm64e.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.vedette_1.1.15-1_iphoneos-arm64e.deb": {
-  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.1.15.png",
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png",
   "Author": "doimty"
  },
  "debs/com.doimty.nrmanager_2.0.6_iphoneos-arm64.deb": {
@@ -164,5 +164,11 @@
  "debs/org.coolstar.libhooker-configurator_1.6.0_iphoneos-arm64e.deb": {
   "Icon": "https://doimty.github.io/icons/org.coolstar.libhooker.png",
   "Depiction": "https://doimty.github.io/depictions/org.coolstar.libhooker-configurator/"
+ },
+ "debs/com.doimty.vedette_1.2.3_iphoneos-arm64.deb": {
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png"
+ },
+ "debs/com.doimty.vedette_1.2.3_iphoneos-arm64e.deb": {
+  "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png"
  }
 }
