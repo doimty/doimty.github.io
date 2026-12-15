@@ -170,5 +170,11 @@
  },
  "debs/com.doimty.vedette_1.2.3_iphoneos-arm64e.deb": {
   "Icon": "https://doimty.github.io/icons/com.doimty.vedette-1.2.3.png"
+ },
+ "debs/com.be-huge.floating-view_1.6.0-6.1_iphoneos-arm64e.deb": {
+  "Icon": "https://doimty.github.io/icons/com.be-huge.floating-view.png",
+  "Depiction": "https://doimty.github.io/depictions/com.be-huge.floating-view/",
+  "Maintainer": "doimty",
+  "Tag": "supports::roothide"
  }
 }

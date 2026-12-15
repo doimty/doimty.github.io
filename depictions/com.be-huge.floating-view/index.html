@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
+<title>floatingView 1.6.0-6.1 · Doimty's Repo</title>
+<meta name="description" content="分屏、悬浮窗与三屏控制台。原作者已停更，由 doimty 修复崩溃并改为纯血 RootHide。">
+<link rel="stylesheet" href="../depiction.css">
+<script>/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)&&document.documentElement.classList.add('in-pm')</script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<main class="page">
+<a class="crumb" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg>Doimty's Repo</a>
+<header class="hero">
+<img class="icon" src="../../icons/com.be-huge.floating-view.png" alt="floatingView 图标" width="76" height="76">
+<div>
+<h1>floatingView</h1>
+<p class="sub">1.6.0-6.1 · com.be-huge.floating-view</p>
+</div>
+</header>
+<p class="lede">be-huge 原作，作者已停止更新。这一版由 doimty 维护，修复了崩溃，并改为纯血 RootHide。分屏，不必太复杂，一切从简即可。</p>
+<div class="tags">
+<span class="tag ok">iOS 15</span><span class="tag">RootHide</span><span class="tag">arm64e</span>
+</div>
+<section class="card">
+<h2><span class="n">01</span>功能</h2>
+<p>App 分屏与悬浮窗，以及从屏幕边缘拖出的三屏控制台，可以放快捷操作、付款码和常用 App。原有功能与设置保持不变。</p>
+</section>
+<section class="card">
+<h2><span class="n">02</span>更新日志</h2>
+<div class="log">
+<div class="ver">1.6.0-6.1 <span class="now">当前</span></div>
+<ul>
+<li>修复 SpringBoard 启动时构建锁屏界面导致的崩溃（SIGABRT）。</li>
+<li>修复三屏控制台窗口开机即显示、注销时闪现的问题。窗口改为按需显示，锁屏时和关闭三屏后会自动隐藏。</li>
+<li>修复首次拖出三屏时视图尚未初始化导致的崩溃。</li>
+<li>改为纯血 RootHide：去掉 rootless-compat 依赖和 .roothidepatch 兼容层，路径直接由 jbroot 解析。</li>
+<li>版本号高于原版 1.6.0-6，可直接覆盖升级。</li>
+</ul>
+</div>
+</section>
+<section class="card">
+<h2><span class="n">03</span>下载与兼容性</h2>
+<dl class="kv">
+<dt>系统</dt><dd>已在 iOS 15.1.1 上验证</dd>
+<dt>架构</dt><dd>原生 RootHide <code>iphoneos-arm64e</code></dd>
+<dt>依赖</dt><dd>Orion 运行库 <code>dev.theos.orion</code></dd>
+</dl>
+<p class="muted">这个包不是普通 rootless 的 <code>iphoneos-arm64</code> 版本，也不再需要 rootless-compat。</p>
+<div class="btns">
+<a class="btn primary" href="../../debs/com.be-huge.floating-view_1.6.0-6.1_iphoneos-arm64e.deb"><span>下载 1.6.0-6.1<small>RootHide · iphoneos-arm64e</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+</div>
+</section>
+<section class="card">
+<h2><span class="n">04</span>使用时请注意</h2>
+<div class="note">
+<p>这些修复是在原版二进制上打的补丁，没有源码重编。安装后 mediaserverd 会重启一次。如果遇到崩溃，请把设置 › 隐私 › 分析中的 SpringBoard 崩溃日志（.ips）发给维护者。</p>
+</div>
+</section>
+<p class="foot">原作者 be-huge · RootHide 修复与维护：doimty<br><a href="../../">Doimty's Repo</a> · https://doimty.github.io/</p>
+</main>
+</body>
+</html>

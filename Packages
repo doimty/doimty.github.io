@@ -53,6 +53,25 @@ MD5sum: 3a73c12341adf5bac2407fdb929de877
 SHA1: a1f76951ab3da4651626bb1064d18936c9f1c00f
 SHA256: 54d1510ed84fd30a70f5fa6cab849f7069c025afcbb3d93fead356823341bcb1
 
+Package: com.be-huge.floating-view
+Name: floatingView
+Description: 分屏，不必太复杂，一切从简即可。
+Maintainer: doimty
+Author: be-huge
+Section: Tweaks
+Depends: dev.theos.orion (>= 1.0.0), firmware (>= 12.2)
+Architecture: iphoneos-arm64e
+Version: 1.6.0-6.1
+Installed-Size: 3324
+Icon: https://doimty.github.io/icons/com.be-huge.floating-view.png
+Depiction: https://doimty.github.io/depictions/com.be-huge.floating-view/
+Tag: supports::roothide
+Filename: debs/com.be-huge.floating-view_1.6.0-6.1_iphoneos-arm64e.deb
+Size: 728172
+MD5sum: d270506a26be69a6e106aed255f30159
+SHA1: 4f25d7a1914a8ab8d9df5470dd7d0e14c69cc9e5
+SHA256: 51f21d4a275642ac2b831faad96a02914aeec771ee5ccf8417c208d507518dee
+
 Package: com.brend0n.notransitcardversionlimit
 Name: NoTransitCardVersionLimit
 Depends: mobilesubstrate

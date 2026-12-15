@@ -39,6 +39,8 @@ def control_from_deb(path: pathlib.Path) -> str:
     data = path.read_bytes()
     for name, content in ar_members(data) or []:
         if name.startswith('control.tar'):
+            if content[:4] == b'\x28\xb5\x2f\xfd':  # zstd
+                content = subprocess.run(['zstd', '-dc'], input=content, capture_output=True, check=True).stdout
             with tarfile.open(fileobj=io.BytesIO(content)) as tf:
                 for member in ('./control', 'control'):
                     try:
