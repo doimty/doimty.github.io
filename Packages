@@ -67,10 +67,10 @@ Icon: https://doimty.github.io/icons/com.be-huge.floating-view.png
 Depiction: https://doimty.github.io/depictions/com.be-huge.floating-view/
 Tag: supports::roothide
 Filename: debs/com.be-huge.floating-view_1.6.0-6.1_iphoneos-arm64e.deb
-Size: 728172
-MD5sum: d270506a26be69a6e106aed255f30159
-SHA1: 4f25d7a1914a8ab8d9df5470dd7d0e14c69cc9e5
-SHA256: 51f21d4a275642ac2b831faad96a02914aeec771ee5ccf8417c208d507518dee
+Size: 728254
+MD5sum: 9b1f5669b99f67be27617655e9fccd52
+SHA1: f8a49c3a856fd3c5de5aebd952dcab4ceb575d63
+SHA256: 2da5b9a2289fc5fd9ded49a60d09b3455fd43b1b8a6de11db8ede91b19580c48
 
 Package: com.brend0n.notransitcardversionlimit
 Name: NoTransitCardVersionLimit
