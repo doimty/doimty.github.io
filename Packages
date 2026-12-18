@@ -1895,9 +1895,10 @@ SHA256: 17df02e20574cc55d26b4226cd95e71018b153eb8f2b9219f4b1b23e2c83f46d
 
 Package: re.frida.server
 Name: Frida
-Version: 17.25.1
+Version: 17.32.1
 Priority: optional
-Installed-Size: 78466
+Size: 24145920
+Installed-Size: 80264
 Architecture: iphoneos-arm64e
 Description: Observe and reprogram running programs.
 Homepage: https://frida.re/
@@ -1905,9 +1906,9 @@ Maintainer: Ole André Vadla Ravnås <oleavr@nowsecure.com>
 Author: Frida Developers <oleavr@nowsecure.com>
 Section: Development
 Conflicts: re.frida.server64
-Filename: debs/re.frida.server_17.25.1_iphoneos-arm64e.deb
-Size: 23526852
-MD5sum: 0384d04d2ad3074f966759e50eb47fe7
-SHA1: db7280dbe1c26cca6daa3fd358bbb2bef82973d8
-SHA256: fe9f71535a7e99d28c2e62dc4cb8fa966ffbb84246fcece7ec9ebac5fd815027
+Filename: debs/re.frida.server_17.32.1_iphoneos-arm64e.deb
+Size: 24143144
+MD5sum: 54006592f2a7a330819f43510c15d33b
+SHA1: ebdcb1e0b6f3900924c097e8b5a25c8264b2929e
+SHA256: 29ab99fdbcb4bf0e2e450217f8f9a5d55fa0d1f42408c916e7a3e7270c00d459
 
