@@ -176,5 +176,8 @@
   "Depiction": "https://doimty.github.io/depictions/com.be-huge.floating-view/",
   "Maintainer": "doimty",
   "Tag": "supports::roothide"
+ },
+ "debs/re.frida.server_17.32.1_iphoneos-arm64e.deb": {
+  "Size": null
  }
 }

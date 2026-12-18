@@ -1897,7 +1897,6 @@ Package: re.frida.server
 Name: Frida
 Version: 17.32.1
 Priority: optional
-Size: 24145920
 Installed-Size: 80264
 Architecture: iphoneos-arm64e
 Description: Observe and reprogram running programs.
