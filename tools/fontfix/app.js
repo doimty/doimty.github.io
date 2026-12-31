@@ -113,6 +113,9 @@
     f.arrayBuffer().then(function (buf) { W.postMessage({ type: 'load', buffer: buf }, [buf]); })
       .catch(function (e) { fail('读取文件失败：' + e.message); });
   }
+  // iOS 的文件选择器按 accept 过滤，.ttc 没有登记的类型会被灰掉，所以只在电脑上加 accept
+  if (!/iPhone|iPad|iPod/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)))
+    $('file').setAttribute('accept', '.ttc,.ttf,.otf');
   $('file').addEventListener('change', function () { pick(this.files[0]); this.value = ''; });
   var drop = $('drop');
   ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
