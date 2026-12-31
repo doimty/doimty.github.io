@@ -1,0 +1,325 @@
+/* 字体修复 · 页面逻辑（不上传：文件只交给本页的后台线程） */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var W = null, ready = false, file = null, info = null, busy = false, pending = false;
+  var seq = 0, pvTimer = 0, t0 = 0, tick = 0, outURL = null, hasClipper = true;
+  var MOBILE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+
+  if (/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)) document.documentElement.classList.add('in-pm');
+  if (MOBILE) $('mobile-note').hidden = false;
+
+  function env(text, cls) { $('env-t').textContent = text; $('env').className = 'env' + (cls ? ' ' + cls : ''); }
+  function mb(n) { return (n / 1048576).toFixed(n > 10485760 ? 1 : 2) + ' MB'; }
+  function fmt(n) { return Number(n).toLocaleString('zh-CN'); }
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ── 后台线程 ── */
+  function start() {
+    ready = false;
+    if (!window.Worker || typeof WebAssembly !== 'object') { env('这个浏览器不支持 WebAssembly，请换用新版 Chrome、Edge 或 Safari', 'bad'); return; }
+    var lp = new URLSearchParams(location.search).get('pyodide');
+    W = new Worker('worker.js?v=1' + (lp ? '&pyodide=' + encodeURIComponent(lp) : ''));
+    W.onmessage = onMsg;
+    W.onerror = function (e) { fail('运行环境出错：' + (e.message || '未知错误')); };
+    env('正在下载运行环境（约 13 MB，第一次较慢）…');
+    W.postMessage({ type: 'init' });
+  }
+  function onMsg(ev) {
+    var m = ev.data;
+    if (m.type === 'progress') {
+      if (!ready) { env(m.stage + '…'); return; }
+      progress(m.stage, m.done, m.total); return;
+    }
+    if (m.type === 'ready') {
+      ready = true; hasClipper = m.pyclipper;
+      $('no-clipper').hidden = hasClipper;
+      $('o-weight').disabled = !hasClipper;
+      env('运行环境就绪，字体只在本机处理', 'ok');
+      if (file) load(file);
+      return;
+    }
+    if (m.type === 'inspected') { busy = false; info = m.info; showInfo(); return; }
+    if (m.type === 'preview') { if (m.seq === seq) drawPreview(m.data); return; }
+    if (m.type === 'done') { finish(m.result, m.buffer); return; }
+    if (m.type === 'error') {
+      if (m.op === 'preview') return;
+      fail(m.message);
+    }
+  }
+
+  /* ── 选择文件 ── */
+  function pick(f) {
+    if (!f) return;
+    if (!/\.(ttc|ttf|otf)$/i.test(f.name)) { fail('请选择 .ttc、.ttf 或 .otf 字体文件'); return; }
+    file = f; info = null; resetDone();
+    $('drop-t').textContent = f.name;
+    $('drop-s').textContent = mb(f.size) + ' · 点这里换一个';
+    $('go').disabled = true; $('go-s').textContent = '正在读取字体';
+    if (ready) load(f); else env('运行环境还在下载，下载完自动读取…');
+  }
+  function load(f) {
+    busy = true; env('正在读取 ' + f.name + '…');
+    f.arrayBuffer().then(function (buf) { W.postMessage({ type: 'load', buffer: buf }, [buf]); })
+      .catch(function (e) { fail('读取文件失败：' + e.message); });
+  }
+  $('file').addEventListener('change', function () { pick(this.files[0]); this.value = ''; });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { pick(e.dataTransfer.files[0]); });
+
+  /* ── 检查结果 ── */
+  function groups() {
+    var g = [];
+    info.faces.forEach(function (f) { (g[f.group] = g[f.group] || []).push(f); });
+    return g;
+  }
+  function shortName(f) {
+    var s = f.name.replace(/^\./, '').replace(/PingFang|\b(SC|TC|HK|MO)\b/g, '').trim();
+    return s || f.name;
+  }
+  function showInfo() {
+    var faces = info.faces, gs = groups();
+    var cjk = faces.some(function (f) { return f.cjk; });
+    var sorted = cjk && gs.every(function (g) { var f = g[0]; return !f.cjk || f.gidcid >= f.gidcid_total * 0.99; });
+    var withOrd = faces.filter(function (f) { return f.ordering; });
+    var cidgN = withOrd.filter(function (f) { return f.cidg; }).length;
+    var badW = faces.filter(function (f) { return f.want && f.weight !== f.want; });
+    var dl = $('summary'); dl.innerHTML = ''; dl.hidden = false;
+    function row(k, v, cls) {
+      dl.appendChild(el('dt', null, k));
+      var dd = el('dd'); var b = el('b', cls ? { 'class': cls } : null, v); dd.appendChild(b); dl.appendChild(dd);
+    }
+    row('字面', faces.length + ' 个' + (info.ttc ? '，' + info.groups + ' 套字形' : ''));
+    if (cjk) {
+      var g0 = gs.map(function (g) { return g[0]; }).filter(function (f) { return f.cjk; })[0];
+      row('字形号', sorted ? '已按 GB1 排好（' + fmt(g0.gidcid) + ' 字）' : '没按 GB1 排，微信 PDF 会乱码', sorted ? 'ok' : 'bad');
+    } else row('字形号', '英文字体，不需要重排');
+    if (withOrd.length) row('cidg 表', cidgN === withOrd.length ? '有' : cidgN ? cidgN + '/' + withOrd.length + ' 个字面有' : '没有', cidgN === withOrd.length ? 'ok' : 'bad');
+    var wd = faces.filter(function (f) { return f.want; }).length;
+    if (wd) row('字重标记', badW.length ? badW.length + ' 个字面不对' + (badW.every(function (f) { return f.weight === 400; }) ? '（都写着 400）' : '') : '正确', badW.length ? 'bad' : 'ok');
+    var outl = faces[0].outlines;
+    if (outl !== 'glyf') row('轮廓', outl + '，只能缩放和补标记', 'bad');
+
+    // 预设
+    $('o-reorder').disabled = !cjk; $('o-cidg').disabled = !withOrd.length; $('o-wmark').disabled = !wd;
+    $('o-reorder').checked = cjk && !sorted;
+    $('o-cidg').checked = !!withOrd.length && (cidgN < withOrd.length || (cjk && !sorted));
+    $('o-wmark').checked = badW.length > 0;
+    var weightable = hasClipper && outl === 'glyf';
+    $('o-weight').disabled = !weightable;
+
+    // 字重组
+    var wrap = $('wgroups'); wrap.innerHTML = '';
+    if (gs.length > 1) {
+      gs.forEach(function (g, i) {
+        var rep = g.filter(function (f) { return f.ordering === 'GB1' && f.name.charAt(0) !== '.'; })[0] || g[0];
+        var b = el('button', { type: 'button', 'class': 'on', 'data-g': i, 'aria-pressed': 'true' }, shortName(rep));
+        b.onclick = function () { var on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); summary(); };
+        wrap.appendChild(b);
+      });
+    }
+    $('wgroups-wrap').hidden = gs.length < 2;
+
+    // 预览字面
+    var sel = $('pv-face'); sel.innerHTML = '';
+    var best = 0, bestScore = -1;
+    faces.forEach(function (f) {
+      if (f.name.charAt(0) === '.' && faces.length > 1) return;
+      sel.appendChild(el('option', { value: f.index }, f.name));
+      var sc = (f.ordering === 'GB1' ? 2 : 0) + (f.want === 400 || /Regular/i.test(f.name) ? 1 : 0);
+      if (sc > bestScore) { bestScore = sc; best = f.index; }
+    });
+    sel.value = best;
+    if (!cjk) $('pv-text').value = 'Hamburg 2026 ¥€£ @#&';
+    env('已读取 ' + file.name, 'ok');
+    sizeLabel(); weightLabel(); summary(); preview();
+  }
+
+  /* ── 选项 ── */
+  function fill(r) {
+    var p = (r.value - r.min) / (r.max - r.min) * 100;
+    if (r.id === 'o-weight') {
+      r.classList.add('mid'); r.style.setProperty('--a', Math.min(p, 50) + '%'); r.style.setProperty('--b', Math.max(p, 50) + '%');
+    } else r.style.setProperty('--p', p + '%');
+  }
+  function lineCenter() {
+    var f = info && info.faces[0];
+    return f ? (f.ascent + f.descent) / 2 : 360;
+  }
+  function sizeLabel() {
+    var v = +$('o-scale').value, s = v / 100;
+    $('v-scale').textContent = v + '%';
+    var up = info ? Math.round(lineCenter() * (1 - s)) : Math.round(360 * (1 - s));
+    var upem = info ? info.faces[0].upem : 1000;
+    $('v-scale-s').textContent = v === 100 ? '原大小' : '整体上移 ' + up + ' 单位（字高 ' + upem + '）';
+    [].forEach.call($('scale-chips').children, function (b) { b.classList.toggle('on', +b.dataset.v === v); });
+    fill($('o-scale'));
+  }
+  function weightLabel() {
+    var v = +$('o-weight').value;
+    $('v-weight').textContent = v === 0 ? '原样' : (v < 0 ? '变细 ' : '加粗 ') + Math.abs(v);
+    $('v-weight-s').textContent = v === 0 ? '拖动滑块调整' : '每边' + (v < 0 ? '内收 ' : '外扩 ') + (Math.abs(v) / 10).toFixed(2).replace(/0$/, '') + '% 字号';
+    fill($('o-weight'));
+  }
+  function opts() {
+    var gsel = [].map.call(document.querySelectorAll('#wgroups button.on'), function (b) { return +b.dataset.g; });
+    var w = $('o-weight').disabled ? 0 : +$('o-weight').value;
+    var multi = info && info.groups > 1;
+    if (multi && !gsel.length) w = 0;
+    return {
+      reorder: !$('o-reorder').disabled && $('o-reorder').checked,
+      cidg: !$('o-cidg').disabled && $('o-cidg').checked,
+      weightmark: !$('o-wmark').disabled && $('o-wmark').checked,
+      scale: +$('o-scale').value / 100,
+      weight: w,
+      scope: document.querySelector('#scope .on').dataset.v,
+      weight_groups: multi && info && gsel.length < info.groups ? gsel : null
+    };
+  }
+  function summary() {
+    if (!info) return;
+    var o = opts(), t = [];
+    if (o.reorder) t.push('重排字形号');
+    if (o.cidg) t.push('补 cidg');
+    if (o.weightmark) t.push('补字重标记');
+    if (o.scale < 1) t.push('缩到 ' + Math.round(o.scale * 100) + '%');
+    if (o.weight) {
+      var n = o.weight_groups ? o.weight_groups.length : info.groups;
+      t.push((o.weight < 0 ? '变细 ' : '加粗 ') + Math.abs(o.weight) + (info.groups > 1 ? '（' + n + ' 个字重）' : ''));
+    }
+    $('go').disabled = busy || !t.length;
+    $('go-s').textContent = t.length ? t.join(' · ') : '还没选要改什么';
+    var mins = o.weight ? (o.scope === 'latin' ? '1–2 分钟' : '约 ' + 8 * (o.weight_groups ? o.weight_groups.length : info.groups) + '–' + 12 * (o.weight_groups ? o.weight_groups.length : info.groups) + ' 分钟') : '';
+    $('weight-hint').textContent = '轮廓整体向内收或向外扩。变细会保留细横杠和孔洞，加粗时笔画快碰上会自动少扩一点。' + (mins ? '这次调粗细预计' + mins + '。' : '');
+  }
+  ['o-reorder', 'o-cidg', 'o-wmark'].forEach(function (id) { $(id).addEventListener('change', summary); });
+  $('o-scale').addEventListener('input', function () { sizeLabel(); summary(); preview(); });
+  $('o-weight').addEventListener('input', function () { weightLabel(); summary(); preview(); });
+  [].forEach.call($('scale-chips').children, function (b) {
+    b.onclick = function () { $('o-scale').value = b.dataset.v; sizeLabel(); summary(); preview(); };
+  });
+  [].forEach.call($('scope').children, function (b) {
+    b.onclick = function () {
+      [].forEach.call($('scope').children, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+      summary(); preview();
+    };
+  });
+  $('pv-face').addEventListener('change', preview);
+  $('pv-text').addEventListener('input', preview);
+  sizeLabel(); weightLabel();
+
+  /* ── 预览 ── */
+  function preview() {
+    if (!info || !ready) return;
+    clearTimeout(pvTimer);
+    pvTimer = setTimeout(function () {
+      if (busy) return;
+      var o = opts(), face = +$('pv-face').value, text = $('pv-text').value.slice(0, 40) || '国永';
+      var fg = info.faces[face] ? info.faces[face].group : 0;
+      var w = o.weight && (!o.weight_groups || o.weight_groups.indexOf(fg) >= 0) ? o.weight : 0;
+      W.postMessage({ type: 'preview', seq: ++seq, face: face, text: text, scale: o.scale, weight: w, scope: o.scope });
+    }, 160);
+  }
+  var NS = 'http://www.w3.org/2000/svg';
+  function drawPreview(d) {
+    var box = $('pv'); box.innerHTML = '';
+    var asc = d.ascent, desc = d.descent, h = asc - desc, pad = d.upem * 0.06;
+    var wmax = Math.max(d.rows[0].width, d.rows[1].width, d.upem) + pad * 2;
+    ['修改前', '修改后'].forEach(function (cap, i) {
+      var fig = el('figure'); fig.appendChild(el('figcaption', null, cap));
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', [-pad, -asc, wmax, h].join(' '));
+      svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap + '的预览');
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('transform', 'scale(1,-1)');
+      [[0, 'base'], [asc - 1, 'guide'], [desc + 1, 'guide']].forEach(function (l) {
+        var ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', -pad); ln.setAttribute('x2', wmax); ln.setAttribute('y1', l[0]); ln.setAttribute('y2', l[0]);
+        ln.setAttribute('class', l[1]); g.appendChild(ln);
+      });
+      d.rows[i].parts.forEach(function (p) {
+        var path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', p[0]); path.setAttribute('fill', 'currentColor');
+        path.setAttribute('transform', 'translate(' + p[1] + ',' + p[3] + ') scale(' + p[2] + ')');
+        g.appendChild(path);
+      });
+      svg.appendChild(g); fig.appendChild(svg); box.appendChild(fig);
+    });
+  }
+
+  /* ── 处理 ── */
+  function clock() {
+    var s = Math.round((Date.now() - t0) / 1000);
+    $('p-time').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+  }
+  function progress(stage, done, total) {
+    $('p-stage').textContent = stage;
+    var bar = $('p-bar').parentNode;
+    if (total > 0) {
+      bar.classList.remove('busy'); $('p-bar').style.width = (done / total * 100).toFixed(1) + '%';
+      $('p-detail').textContent = fmt(done) + ' / ' + fmt(total) + ' 个字形';
+    } else { bar.classList.add('busy'); $('p-detail').textContent = ''; }
+  }
+  function resetDone() {
+    $('done').hidden = true; $('err').hidden = true;
+    if (outURL) { URL.revokeObjectURL(outURL); outURL = null; }
+  }
+  $('go').addEventListener('click', function () {
+    if (!info || busy) return;
+    resetDone(); busy = true; $('go').disabled = true;
+    $('prog').hidden = false; progress('准备', 0, 0);
+    t0 = Date.now(); clock(); tick = setInterval(clock, 1000);
+    W.postMessage({ type: 'run', opts: opts() });
+  });
+  $('cancel').addEventListener('click', function () {
+    if (!busy) return;
+    W.terminate(); stop(); env('已取消，重新准备运行环境…');
+    info = null; $('go').disabled = true; $('go-s').textContent = '正在重新读取字体';
+    start();
+  });
+  function stop() { busy = false; clearInterval(tick); $('prog').hidden = true; }
+  function finish(res, buf) {
+    stop();
+    var blob = new Blob([buf], { type: 'application/octet-stream' });
+    outURL = URL.createObjectURL(blob);
+    var a = $('dl'); a.href = outURL; a.download = file.name;
+    $('dl-t').firstChild.nodeValue = '下载 ' + file.name;
+    $('dl-s').textContent = mb(res.size) + ' · 用时 ' + Math.round(res.seconds) + ' 秒';
+    var ul = $('report'); ul.innerHTML = '';
+    res.groups.forEach(function (g) {
+      var lines = [];
+      if (g.weight) lines.push('调粗细 ' + fmt(g.weight[0]) + ' 个字形' + (g.weight[1] ? '，' + fmt(g.weight[1]) + ' 个改了会破形，保持原样' : ''));
+      if (g.weight_skip) lines.push('没调粗细：' + g.weight_skip);
+      if (g.shift != null) lines.push('缩放后上移 ' + g.shift + ' 单位');
+      if (g.reorder) lines.push(g.reorder[2] === 'already' ? '字形号原本就排好了' : '重排为 ' + fmt(g.reorder[0]) + ' 个字形');
+      if (g.gidcid) lines.push('字形号 = GB1 编号：' + fmt(g.gidcid[0]) + ' / ' + fmt(g.gidcid[1]) + ' 字');
+      var c = g.cidg || {}; var ck = Object.keys(c);
+      if (ck.length) lines.push('cidg：' + ck.map(function (k) { return k + ' ' + fmt(c[k]) + ' 字'; }).join('，'));
+      if (!lines.length) lines.push('只改了字重标记或没有改动');
+      var li = el('li'); li.appendChild(el('b', null, g.faces.filter(function (n) { return n.charAt(0) !== '.'; }).join('、') || g.faces.join('、')));
+      li.appendChild(el('span', null, lines.join('；')));
+      ul.appendChild(li);
+    });
+    $('sha').textContent = 'SHA-256 ' + res.sha256;
+    $('done').hidden = false;
+    summary(); preview();
+  }
+  function fail(msg) {
+    if (!ready) env(msg.replace(/^MEMORY:/, ''), 'bad');
+    var mem = /^MEMORY:/.test(msg);
+    var wasRun = busy && !$('prog').hidden;
+    stop();
+    var e = $('err'); e.hidden = false; e.innerHTML = '';
+    e.appendChild(el('p', null, mem ? '内存不够，浏览器停止了处理。请换用电脑上的浏览器，或者少选几个字重再试。' : '出错了：' + msg));
+    if (mem || wasRun) { try { W.terminate(); } catch (x) {} info = null; start(); }
+    else summary();
+  }
+
+  start();
+})();

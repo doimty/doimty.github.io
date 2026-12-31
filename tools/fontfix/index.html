@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
+<title>字体修复 · Doimty's Repo</title>
+<meta name="description" content="修复 iOS 替换字体包：微信 PDF 乱码、字重标记、等比缩放、调粗细。全部在浏览器本地处理，不上传。">
+<link rel="stylesheet" href="../../depictions/depiction.css">
+<link rel="stylesheet" href="fontfix.css?v=1">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<main class="page">
+<a class="crumb" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg>Doimty's Repo</a>
+<header class="hero">
+<div class="icon ph" aria-hidden="true">字</div>
+<div>
+<h1>字体修复</h1>
+<p class="sub">PingFang.ttc · 英文字体包 · 本地处理</p>
+</div>
+</header>
+<p class="lede">换了字体后微信里的 PDF 乱码、字号偏大、笔画太粗或太细，都可以在这里修。字体只在你自己的浏览器里处理，不会上传。</p>
+<div class="tags">
+<span class="tag ok">不上传</span><span class="tag">微信 PDF 乱码</span><span class="tag">等比缩放</span><span class="tag">调粗细</span><span class="tag">建议用电脑</span>
+</div>
+
+<section class="card" id="c-file">
+<h2><span class="n">01</span>选择字体</h2>
+<label class="drop" id="drop">
+<input type="file" id="file" accept=".ttc,.ttf,.otf,font/collection,font/ttf,font/otf">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V5m-5 5 5-5 5 5"/><path d="M5 17v3.5A2.5 2.5 0 0 0 7.5 23h13a2.5 2.5 0 0 0 2.5-2.5V17"/></svg>
+<b id="drop-t">选择 PingFang.ttc</b>
+<span id="drop-s">也可以选 SFUI.ttf、Keycaps.ttc 等英文字体，或直接拖进来</span>
+</label>
+<div id="env" class="env"><i class="dot"></i><span id="env-t">正在准备运行环境…</span></div>
+<div id="mobile-note" class="note" hidden><p>手机浏览器内存有限，40 MB 左右的 PingFang.ttc 可能处理到一半被关掉。建议用电脑上的 Chrome、Edge 或 Safari。</p></div>
+<dl class="kv" id="summary" hidden></dl>
+</section>
+
+<section class="card" id="c-pdf">
+<h2><span class="n">02</span>微信 PDF 乱码</h2>
+<p class="muted">微信打开没嵌字体的中文 PDF 时，直接拿 Adobe-GB1 编号去找字。把字形按这个编号重新排好，就不会乱码。</p>
+<div class="rows">
+<label class="row"><span><b>重排字形号</b><small>第 N 号字形 = GB1 编号 N，修微信 PDF</small></span><input type="checkbox" class="sw" id="o-reorder"></label>
+<label class="row"><span><b>补 cidg 表</b><small>系统自带的 PDF 预览用，简体按 GB1、繁体按 CNS1</small></span><input type="checkbox" class="sw" id="o-cidg"></label>
+<label class="row"><span><b>补字重标记</b><small>按字面名写 Regular 400、Medium 500 等，避免粗细错乱</small></span><input type="checkbox" class="sw" id="o-wmark"></label>
+</div>
+</section>
+
+<section class="card" id="c-size">
+<h2><span class="n">03</span>字体大小</h2>
+<div class="big"><b id="v-scale">100%</b><span id="v-scale-s">原大小</span></div>
+<input type="range" id="o-scale" min="70" max="100" step="1" value="100" aria-label="字体大小">
+<div class="chips" id="scale-chips"><button type="button" data-v="100">100%</button><button type="button" data-v="95">95%</button><button type="button" data-v="90">90%</button><button type="button" data-v="85">85%</button><button type="button" data-v="80">80%</button></div>
+<p class="muted">和 FontCreator 的做法一样：字形、字宽、字距一起等比缩小，再整体上移到行框中间，行高不变，所以不会显得字小、间距松。</p>
+</section>
+
+<section class="card" id="c-weight">
+<h2><span class="n">04</span>粗细</h2>
+<div class="big"><b id="v-weight">原样</b><span id="v-weight-s">拖动滑块调整</span></div>
+<input type="range" id="o-weight" min="-20" max="20" step="0.5" value="0" aria-label="粗细">
+<div class="scale-ends"><span>更细</span><span>更粗</span></div>
+<div class="seg" id="scope" role="radiogroup" aria-label="调整范围">
+<button type="button" data-v="all" class="on" role="radio" aria-checked="true">全部字形</button>
+<button type="button" data-v="latin" role="radio" aria-checked="false">只调英数和符号</button>
+</div>
+<div id="wgroups-wrap" hidden>
+<p class="lbl">调哪几个字重</p>
+<div class="chips multi" id="wgroups"></div>
+</div>
+<p class="muted" id="weight-hint">轮廓整体向内收或向外扩。变细会保留细横杠和孔洞，加粗时笔画快碰上会自动少扩一点。每个字重在电脑上约 8–12 分钟。</p>
+<div id="no-clipper" class="note" hidden><p>这个浏览器没加载到轮廓运算组件，只能修乱码和缩放。</p></div>
+</section>
+
+<section class="card" id="c-preview">
+<h2><span class="n">05</span>预览</h2>
+<div class="pv-head">
+<select id="pv-face" aria-label="预览字面"></select>
+<input id="pv-text" type="text" value="微信乱码修好了 国永疼 ¥€£ Hamburg 2026" aria-label="预览文字">
+</div>
+<div class="pv" id="pv"><p class="muted pv-empty">选好字体后在这里对比修改前后。</p></div>
+</section>
+
+<section class="card" id="c-run">
+<h2><span class="n">06</span>开始处理</h2>
+<button type="button" class="btn primary go" id="go" disabled><span>开始处理<small id="go-s">先选择字体</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10m-4-4 4 4-4 4"/></svg></button>
+<div class="prog" id="prog" hidden>
+<div class="prog-top"><b id="p-stage">准备中</b><span id="p-time">0:00</span></div>
+<div class="bar"><i id="p-bar"></i></div>
+<div class="prog-foot"><span id="p-detail"></span><button type="button" class="link" id="cancel">取消</button></div>
+</div>
+<div id="err" class="note" hidden></div>
+<div id="done" hidden>
+<a class="btn primary" id="dl" download><span id="dl-t">下载 PingFang.ttc<small id="dl-s"></small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+<ul class="features" id="report"></ul>
+<p class="sha" id="sha"></p>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="n">07</span>装回手机</h2>
+<ol class="steps">
+<li>把下载的文件改回原来的名字（例如 <code>PingFang.ttc</code>），放回字体包原来的位置。PingFang.ttc 放进版本目录（如 <code>iOS14-16/</code>）最稳，英文字体保持 <code>Core</code>、<code>CoreAddition</code>、<code>CoreUI</code> 原目录。</li>
+<li>用 MountFont 或你用的字体工具重新应用字体包。</li>
+<li>删除键盘缓存 <code>/var/mobile/Library/Caches/com.apple.keyboards</code>，然后注销。不删的话，键盘可能显示错字，比如数字只剩一个、空格标签空白。</li>
+<li>彻底关掉微信再打开 PDF。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2><span class="n">08</span>使用时请注意</h2>
+<div class="note">
+<p>处理前先备份原字体。PingFang.ttc 有 40 MB 以上，请用电脑浏览器；手机上可能因为内存不够被浏览器关掉。</p>
+<p>第一次打开要下载约 13 MB 的运行环境（Python 和 fontTools），之后浏览器会缓存。字体文件本身不离开你的设备。</p>
+<p>重排后字形会多出一两千个（给没有 Unicode 的编号留空位），文件略变大，属于正常。调粗细会把曲线换成细分的直线段，文件会再大一些。</p>
+<p>加粗做不出原厂粗体的效果，太大的数值会让密集的字糊在一起；只想让英文和中文粗细一致时，选「只调英数和符号」。</p>
+</div>
+</section>
+
+<p class="foot"><a href="../../">Doimty's Repo</a> · https://doimty.github.io/</p>
+</main>
+<script src="app.js?v=1"></script>
+</body>
+</html>

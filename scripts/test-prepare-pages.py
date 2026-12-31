@@ -121,6 +121,25 @@ class PublicationBoundary(unittest.TestCase):
         (self.root / 'scripts' / 'notes.txt').write_text('maintenance')
         self.rejected('unapproved repository file')
 
+    def test_tool_page_published(self):
+        folder = self.root / 'tools' / 'fontfix'
+        folder.mkdir(parents=True)
+        for name in ('index.html', 'app.js', 'fontfix.py', 'UniGB-UTF32-H.txt'):
+            (folder / name).write_text('<html></html>' if name.endswith('.html') else 'x')
+        self.run_stage()
+        self.assertTrue((self.output / 'tools' / 'fontfix' / 'fontfix.py').exists())
+
+    def test_tool_unknown_type_rejected(self):
+        folder = self.root / 'tools' / 'fontfix'
+        folder.mkdir(parents=True)
+        (folder / 'PingFang.ttc').write_bytes(b'font')
+        self.rejected('unapproved repository file')
+
+    def test_tool_root_file_rejected(self):
+        (self.root / 'tools').mkdir()
+        (self.root / 'tools' / 'notes.py').write_text('x')
+        self.rejected('unapproved repository file')
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

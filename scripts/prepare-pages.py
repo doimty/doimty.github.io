@@ -17,6 +17,8 @@ PUBLIC_ARCHIVES = {
 }
 ROOT_ASSETS = frozenset(('.nojekyll', 'Categories', 'CydiaIcon.png', 'Packages', 'Packages.gz', 'Packages.lzma', 'Packages.xz', 'Release', 'index.html'))
 METADATA = frozenset(('.gitignore', 'README.md'))
+# 纯前端工具页（如 tools/fontfix/）：只发布网页资源
+TOOL_SUFFIXES = frozenset(('.html', '.css', '.js', '.json', '.py', '.txt', '.png', '.svg', '.webp'))
 
 class Links(HTMLParser):
     def __init__(self):
@@ -77,6 +79,8 @@ def stage(root, output, lookup=github_public):
         elif top == 'icons' and len(rel.parts) == 2 and path.suffix == '.png':
             site = True
         elif top == 'depictions' and path.suffix in ('.html', '.json', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp'):
+            site = True
+        elif top == 'tools' and len(rel.parts) >= 3 and path.suffix in TOOL_SUFFIXES:
             site = True
         elif top == 'sources' and len(rel.parts) == 2 and path.name in PUBLIC_ARCHIVES:
             repo, expected = PUBLIC_ARCHIVES[path.name]
