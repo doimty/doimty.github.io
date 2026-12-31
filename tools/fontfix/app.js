@@ -46,7 +46,9 @@
     });
   }
   function fileKey() { return file ? file.name + '|' + file.size + '|' + file.lastModified + '|' : ''; }
-  function paramKey(o) { return fileKey() + 'w' + o.weight + '|' + o.scope + '|'; }
+  function paramKey(o) {
+    return fileKey() + 'w' + o.weight + '|' + o.scope + '|' + (o.latin_src && latinFile ? 'L' + latinFile.size + '-' + o.latin_size + '-' + o.latin_dy + '|' : '');
+  }
 
   if (/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)) document.documentElement.classList.add('in-pm');
   if (MOBILE) $('mobile-note').hidden = false;
@@ -66,7 +68,7 @@
     ready = false;
     if (!window.Worker || typeof WebAssembly !== 'object') { env('这个浏览器不支持 WebAssembly，请换用新版 Chrome、Edge 或 Safari', 'bad'); return; }
     var q = new URLSearchParams(location.search), lp = q.get('pyodide'), rtq = q.get('rt');
-    W = new Worker('worker.js?v=3' + (lp ? '&pyodide=' + encodeURIComponent(lp) : '') + (rtq ? '&rt=' + encodeURIComponent(rtq) : ''));
+    W = new Worker('worker.js?v=4' + (lp ? '&pyodide=' + encodeURIComponent(lp) : '') + (rtq ? '&rt=' + encodeURIComponent(rtq) : ''));
     W.onmessage = onMsg;
     W.onerror = function (e) { fail('运行环境出错：' + (e.message || '未知错误')); };
     env('正在下载运行环境（约 13 MB，第一次较慢）…');
@@ -83,9 +85,11 @@
       $('no-clipper').hidden = hasClipper;
       $('o-weight').disabled = !hasClipper;
       env('运行环境就绪' + (m.version === '0.24.1' ? '（旧版 Safari 兼容模式）' : '') + '，字体只在本机处理', 'ok');
+      if (latinFile) sendLatin();
       if (file) load(file);
       return;
     }
+    if (m.type === 'latininfo') { latinInfo = m.info; showLatin(); return; }
     if (m.type === 'inspected') { busy = false; info = m.info; showInfo(); return; }
     if (m.type === 'preview') { if (m.seq === seq) drawPreview(m.data); return; }
     if (m.type === 'done') { finish(m.result, m.buffer); return; }
@@ -113,9 +117,44 @@
     f.arrayBuffer().then(function (buf) { W.postMessage({ type: 'load', buffer: buf }, [buf]); })
       .catch(function (e) { fail('读取文件失败：' + e.message); });
   }
+  /* ── 英数替换 ── */
+  var latinFile = null, latinInfo = null;
+  function sendLatin() {
+    latinFile.arrayBuffer().then(function (buf) { W.postMessage({ type: 'latin', buffer: buf }, [buf]); });
+  }
+  function pickLatin(f) {
+    if (!f) return;
+    if (!/\.(ttc|ttf|otf)$/i.test(f.name)) { $('latin-s').textContent = '请选择 .ttc、.ttf 或 .otf'; return; }
+    latinFile = f; latinInfo = null;
+    $('latin-t').textContent = f.name; $('latin-s').textContent = '正在读取…';
+    if (ready) sendLatin();
+  }
+  function showLatin() {
+    var fs = latinInfo.faces.filter(function (x) { return x.cover > 0; });
+    var cov = fs.reduce(function (a, x) { return Math.max(a, x.cover); }, 0);
+    var ok = fs.length > 0;
+    $('o-latin').disabled = !ok;
+    if (ok && !$('o-latin').dataset.touched) $('o-latin').checked = true;
+    var ws = {}; fs.forEach(function (x) { ws[x.weight] = 1; });
+    $('latin-s').textContent = ok ? (fs.length > 1 ? fs.length + ' 个字面、' + Object.keys(ws).length + ' 种字重' : (fs[0].name || latinFile.name)) + ' · 有 ' + cov + ' 个可替换的字' : '这个字体里没有英数，换一个';
+    $('latin-t').textContent = latinFile.name + ' · 点这里换一个';
+    latinOpts(); summary(); preview();
+  }
+  function latinOn() { return !!latinInfo && !$('o-latin').disabled && $('o-latin').checked; }
+  function latinOpts() {
+    $('latin-opts').hidden = !latinOn();
+    var v = +$('o-lsize').value, d = +$('o-ldy').value;
+    $('v-lsize').textContent = v + '%';
+    $('v-ldy').textContent = d === 0 ? '不动' : (d > 0 ? '上移 ' : '下移 ') + Math.abs(d) + '‰ 字号';
+    fill($('o-lsize')); fill($('o-ldy'));
+  }
+  $('latin-file').addEventListener('change', function () { pickLatin(this.files[0]); this.value = ''; });
+  $('o-latin').addEventListener('change', function () { this.dataset.touched = '1'; latinOpts(); summary(); preview(); });
+  ['o-lsize', 'o-ldy'].forEach(function (id) { $(id).addEventListener('input', function () { latinOpts(); summary(); preview(); }); });
+
   // iOS 的文件选择器按 accept 过滤，.ttc 没有登记的类型会被灰掉，所以只在电脑上加 accept
   if (!/iPhone|iPad|iPod/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)))
-    $('file').setAttribute('accept', '.ttc,.ttf,.otf');
+    { $('file').setAttribute('accept', '.ttc,.ttf,.otf'); $('latin-file').setAttribute('accept', '.ttc,.ttf,.otf'); }
   $('file').addEventListener('change', function () { pick(this.files[0]); this.value = ''; });
   var drop = $('drop');
   ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
@@ -234,7 +273,7 @@
   /* ── 选项 ── */
   function fill(r) {
     var p = (r.value - r.min) / (r.max - r.min) * 100;
-    if (r.id === 'o-weight') {
+    if (r.id === 'o-weight' || r.id === 'o-ldy') {
       r.classList.add('mid'); r.style.setProperty('--a', Math.min(p, 50) + '%'); r.style.setProperty('--b', Math.max(p, 50) + '%');
     } else r.style.setProperty('--p', p + '%');
   }
@@ -270,12 +309,16 @@
       weight: w,
       scope: document.querySelector('#scope .on').dataset.v,
       weight_groups: isOne() ? null : (multi && info && gsel.length < info.groups ? gsel : null),
-      only_groups: isOne() ? [oneSel()] : null
+      only_groups: isOne() ? [oneSel()] : null,
+      latin_src: latinOn() ? '/ff/latin.bin' : null,
+      latin_size: +$('o-lsize').value / 100,
+      latin_dy: +$('o-ldy').value
     };
   }
   function summary() {
     if (!info) return;
     var o = opts(), t = [];
+    if (o.latin_src) t.push('换英数');
     if (o.reorder) t.push('重排字形号');
     if (o.cidg) t.push('补 cidg');
     if (o.weightmark) t.push('补字重标记');
@@ -337,7 +380,9 @@
       var wg = o.only_groups || o.weight_groups;
       var w = o.weight && (!wg || wg.indexOf(fg) >= 0) ? o.weight : 0;
       var sc = !o.only_groups || o.only_groups.indexOf(fg) >= 0 ? o.scale : 1;
-      W.postMessage({ type: 'preview', seq: ++seq, face: face, text: text, scale: sc, weight: w, scope: o.scope });
+      var lat = o.latin_src && (!o.only_groups || o.only_groups.indexOf(fg) >= 0);
+      W.postMessage({ type: 'preview', seq: ++seq, face: face, text: text, scale: sc, weight: w, scope: o.scope,
+        latin: lat ? o.latin_src : null, lsize: o.latin_size, ldy: o.latin_dy });
     }, 160);
   }
   var NS = 'http://www.w3.org/2000/svg';
@@ -420,6 +465,7 @@
     res.groups.forEach(function (g) {
       if (g.skipped) return;
       var lines = [];
+      if (g.latin) lines.push('换英数 ' + fmt(g.latin[0]) + ' 个字' + (g.latin[1] ? '（来自 ' + g.latin[1] + '）' : ''));
       if (g.weight) lines.push('调粗细 ' + fmt(g.weight[0]) + ' 个字形' + (g.weight[1] ? '，' + fmt(g.weight[1]) + ' 个改了会破形，保持原样' : '') + (g.weight[2] ? '（' + fmt(g.weight[2]) + ' 个用的是上次保存的进度）' : ''));
       if (g.weight_skip) lines.push('没调粗细：' + g.weight_skip);
       if (g.shift != null) lines.push('缩放后上移 ' + g.shift + ' 单位');

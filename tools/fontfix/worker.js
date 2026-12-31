@@ -58,7 +58,7 @@ async function boot() {
   var files = ['fontfix.py', 'UniGB-UTF32-H.txt', 'UniCNS-UTF32-H.txt'];
   py.FS.mkdirTree('/ff');
   for (var k = 0; k < files.length; k++) {
-    var r = await fetch(files[k] + '?v=1');
+    var r = await fetch(files[k] + '?v=2');
     if (!r.ok) throw new Error('缺少 ' + files[k]);
     py.FS.writeFile('/ff/' + files[k], new Uint8Array(await r.arrayBuffer()));
   }
@@ -87,8 +87,15 @@ self.onmessage = async function (ev) {
       post('inspected', { info: toJs(F.inspect('/ff/in.bin')) });
       return;
     }
+    if (m.type === 'latin') {
+      try { py.FS.unlink('/ff/latin.bin'); } catch (e) {}
+      py.FS.writeFile('/ff/latin.bin', new Uint8Array(m.buffer)); m.buffer = null;
+      py.runPython('F._latin.clear(); F._lsrc.clear(); F._pc.clear()');
+      post('latininfo', { info: toJs(F.inspect_latin('/ff/latin.bin')) });
+      return;
+    }
     if (m.type === 'preview') {
-      var r = F.preview('/ff/in.bin', m.face, m.text, m.scale, m.weight, m.scope);
+      var r = F.preview('/ff/in.bin', m.face, m.text, m.scale, m.weight, m.scope, m.latin || null, m.lsize || 1, m.ldy || 0);
       post('preview', { seq: m.seq, data: toJs(r) });
       return;
     }

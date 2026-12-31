@@ -412,11 +412,71 @@ def gidcid_ok(f):
         if us[0] in cm: tot += 1; ok += gid[cm[us[0]]] == cid
     return ok, tot
 
+# ───────── 5. 英数替换（pk.py）：从英文字体取轮廓，按字高等比换进来，字宽同比 ─────────
+LATIN = list(range(0x21, 0x7F)) + [c for c in range(0xA1, 0x100) if c != 0xAD] + [0x20AC]
+_latin = {}
+def latin_faces(path):
+    """英文字体的各字面：[(字面号, 字重, 名字, 覆盖字数)]"""
+    if path in _latin: return _latin[path]
+    b = open(path, 'rb').read(); offs, ttc = faces_of(b); out = []
+    for i in range(len(offs)):
+        f = TTFont(path, fontNumber=i if ttc else -1, lazy=True)
+        cm = f.getBestCmap() or {}
+        nm = f['name'].getDebugName(4) or f['name'].getDebugName(1) or ('#%d' % i)
+        w = f['OS/2'].usWeightClass if 'OS/2' in f else 400
+        out.append((i if ttc else -1, w, nm, sum(1 for u in LATIN if u in cm)))
+        f.close()
+    _latin[path] = out
+    return out
+def inspect_latin(path):
+    fs = latin_faces(path)
+    return dict(faces=[dict(index=i, weight=w, name=n, cover=c) for i, w, n, c in fs])
+_lsrc = {}
+def latin_src(path, weight):
+    fs = [x for x in latin_faces(path) if x[3]]
+    if not fs: return None
+    vis = [x for x in fs if not x[2].startswith('.')] or fs
+    idx = min(vis, key=lambda x: (abs(x[1] - (weight or 400)), x[0]))[0]
+    key = (path, idx)
+    if key not in _lsrc: _lsrc[key] = TTFont(path, fontNumber=idx, lazy=True)
+    return _lsrc[key]
+def latin_pen_draw(src, u, target_upem, size, dy, pen):
+    """把英文字体里 u 的轮廓画到 pen（目标字体单位）；返回字宽，没有这个字返回 None"""
+    from fontTools.pens.transformPen import TransformPen
+    cm = src.getBestCmap() or {}
+    if u not in cm: return None
+    gs = src.getGlyphSet(); g = gs[cm[u]]
+    s = target_upem / src['head'].unitsPerEm * size
+    g.draw(TransformPen(pen, (s, 0, 0, s, 0, dy)))
+    return g.width * s
+def swap_latin(f, src, size=1.0, dy_pm=0.0):
+    from fontTools.pens.cu2quPen import Cu2QuPen
+    gl = f['glyf']; hm = f['hmtx'].metrics; vm = f['vmtx'].metrics if 'vmtx' in f else None
+    cm = f.getBestCmap() or {}; upem = f['head'].unitsPerEm; dy = dy_pm * upem / 1000.0
+    cff = 'glyf' not in src; n = 0; done = set()
+    for u in LATIN:
+        if u not in cm: continue
+        name = cm[u]
+        if name in done: continue
+        pen = TTGlyphPen(None)
+        dst = Cu2QuPen(pen, max_err=1.0 * upem / 1000, reverse_direction=True) if cff else pen
+        try: adv = latin_pen_draw(src, u, upem, size, dy, dst)
+        except Exception: adv = None
+        if adv is None: continue
+        g = pen.glyph(); g.recalcBounds(gl)
+        old = gl[name]; oy = getattr(old, 'yMax', None)
+        gl[name] = g; hm[name] = (int(round(adv)), getattr(g, 'xMin', 0))
+        if vm is not None and name in vm and oy is not None and hasattr(g, 'yMax'):
+            vm[name] = (vm[name][0], vm[name][1] + (oy - g.yMax))
+        done.add(name); n += 1
+    return n
+
 # ───────── 总流程 ─────────
 def process(src, dst, opts):
     """opts: reorder, cidg, weightmark (bool); scale (0.7–1.0); weight (‰ em，负=变细);
     scope ('all'|'latin'); weight_groups (只调这些组的粗细，None=全部);
-    only_groups (这次只处理这些组，其余原样拷贝——手机一次一个字重); resume ({组号: {字形名: 数据}})"""
+    only_groups (这次只处理这些组，其余原样拷贝——手机一次一个字重); resume ({组号: {字形名: 数据}});
+    latin_src (英文字体路径，换英数), latin_size (英数大小倍数), latin_dy (英数上下偏移，‰ em)"""
     t0 = time.time()
     b = open(src, 'rb').read(); offs, ttc = faces_of(b); log = []
     scale = float(opts.get('scale', 1.0)); wt = float(opts.get('weight', 0)); scope = opts.get('scope', 'all')
@@ -461,6 +521,17 @@ def process(src, dst, opts):
         cjk = 0x4E2D in cm
         changed = False; info = {'faces': names}
         wg = opts.get('weight_groups')
+        if opts.get('latin_src') and isglyf:
+            report(lab + '替换英数', 0, 0, True)
+            w0 = None
+            for i in idxs:
+                fx = TTFont(src, fontNumber=i if ttc else -1, lazy=True)
+                if 'OS/2' in fx: w0 = weight_of(fx['name'].getDebugName(4) or '', i, len(offs)) or fx['OS/2'].usWeightClass
+                fx.close(); break
+            ls = latin_src(opts['latin_src'], w0)
+            if ls is not None:
+                info['latin'] = (swap_latin(f, ls, float(opts.get('latin_size', 1.0)), float(opts.get('latin_dy', 0))), ls['name'].getDebugName(4) or '')
+                changed = True
         if wt and isglyf and (wg is None or gi in wg):
             d, k, ru = adjust_weight(f, wt, scope, lab, gi, resume.get(gi) or resume.get(str(gi)))
             changed = True; info['weight'] = (d, k, ru)
@@ -525,7 +596,7 @@ def _svg(polys):
         if len(p) < 3: continue
         out.append('M' + 'L'.join('%.1f %.1f' % (x / SC, y / SC) for x, y in p) + 'Z')
     return ''.join(out)
-def preview(src, idx, text, scale=1.0, weight=0.0, scope='all'):
+def preview(src, idx, text, scale=1.0, weight=0.0, scope='all', latin=None, lsize=1.0, ldy=0.0):
     """只算要显示的字；轮廓从原始字体快照取，缩放交给 SVG 变换，粗细结果按字缓存。"""
     key = (src, idx)
     if key not in _pv:
@@ -537,22 +608,35 @@ def preview(src, idx, text, scale=1.0, weight=0.0, scope='all'):
     W = Weight(upem, weight) if (weight and pyclipper is not None) else None
     rows = [dict(width=0, parts=[]), dict(width=0, parts=[])]
     xs = [0, 0]
+    ls = None
+    if latin:
+        w0 = weight_of(f['name'].getDebugName(4) or '', idx, 0) or (f['OS/2'].usWeightClass if 'OS/2' in f else 400)
+        ls = latin_src(latin, w0)
+    lkey = (latin, float(lsize), float(ldy))
     for ch in text:
         n = cm.get(ord(ch))
         if n is None: xs[0] += upem // 3; xs[1] += upem // 3 * s; continue
         adv = hm[n][0]
         if ('o', n) not in _pc:
             fp = FP(gs); gs[n].draw(fp); _pc[('o', n)] = _svg(fp.polys); _pc[('p', n)] = fp.polys
-        d0 = _pc[('o', n)]; d1 = d0
-        if W is not None and _pc[('p', n)] and not (scope == 'latin' and ord(ch) >= 0x2E80):
-            wk = ('w', n, weight)
+        d0 = _pc[('o', n)]; d1 = d0; adv1 = adv; base = ('p', n)
+        if ls is not None and ord(ch) in LATIN:
+            lk = ('l', ord(ch)) + lkey
+            if lk not in _pc:
+                fp = FP(); a1 = latin_pen_draw(ls, ord(ch), upem, float(lsize), float(ldy) * upem / 1000.0, fp)
+                _pc[lk] = (fp.polys, a1)
+            if _pc[lk][1] is not None:
+                base = lk; d1 = _svg(_pc[lk][0]); adv1 = _pc[lk][1]
+        polys1 = _pc[base][0] if base[0] == 'l' else _pc[base]
+        if W is not None and polys1 and not (scope == 'latin' and ord(ch) >= 0x2E80):
+            wk = ('w', base, weight)
             if wk not in _pc:
                 try:
-                    r = W.glyph(_pc[('p', n)]); _pc[wk] = _svg(r) if r else d0
-                except Exception: _pc[wk] = d0
+                    r = W.glyph(polys1); _pc[wk] = _svg(r) if r else d1
+                except Exception: _pc[wk] = d1
             d1 = _pc[wk]
         if d0: rows[0]['parts'].append((d0, xs[0], 1.0, 0))
         if d1: rows[1]['parts'].append((d1, xs[1], s, dy))
-        xs[0] += adv; xs[1] += adv * s
+        xs[0] += adv; xs[1] += adv1 * s
     rows[0]['width'] = xs[0]; rows[1]['width'] = xs[1]
     return dict(upem=upem, ascent=asc, descent=desc, rows=rows)

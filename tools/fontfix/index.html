@@ -9,7 +9,7 @@
 <title>字体修复 · Doimty's Repo</title>
 <meta name="description" content="修复 iOS 替换字体包：微信 PDF 乱码、字重标记、等比缩放、调粗细。全部在浏览器本地处理，不上传。">
 <link rel="stylesheet" href="../../depictions/depiction.css">
-<link rel="stylesheet" href="fontfix.css?v=2">
+<link rel="stylesheet" href="fontfix.css?v=3">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
@@ -50,8 +50,23 @@
 </div>
 </section>
 
+<section class="card" id="c-latin">
+<h2><span class="n">03</span>替换英数</h2>
+<p class="muted">从另一个英文字体（比如字体包里的 SFUI.ttf）取 A–Z、a–z、0–9 和常用拉丁符号，按字高等比换进来，字宽同比例。英文包是多字重 ttc 时按字重自动配对，单个 ttf 就所有字重共用。</p>
+<div class="rows">
+<label class="row"><span><b>替换英数</b><small id="latin-s">先选英文字体</small></span><input type="checkbox" class="sw" id="o-latin" disabled></label>
+</div>
+<label class="btn pick" id="latin-pick"><input type="file" id="latin-file"><span><b id="latin-t">选择英文字体</b><small>ttf、ttc、otf 都可以</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4m-4 4 4-4 4 4"/><path d="M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13"/></svg></label>
+<div id="latin-opts" hidden>
+<div class="sub"><b>英数大小</b><span id="v-lsize">100%</span></div>
+<input type="range" id="o-lsize" min="80" max="120" step="1" value="100" aria-label="英数大小">
+<div class="sub"><b>上下位置</b><span id="v-ldy">不动</span></div>
+<input type="range" id="o-ldy" min="-60" max="60" step="1" value="0" aria-label="英数上下位置">
+</div>
+</section>
+
 <section class="card" id="c-size">
-<h2><span class="n">03</span>字体大小</h2>
+<h2><span class="n">04</span>字体大小</h2>
 <div class="big"><b id="v-scale">100%</b><span id="v-scale-s">原大小</span></div>
 <input type="range" id="o-scale" min="70" max="100" step="1" value="100" aria-label="字体大小">
 <div class="chips" id="scale-chips"><button type="button" data-v="100">100%</button><button type="button" data-v="95">95%</button><button type="button" data-v="90">90%</button><button type="button" data-v="85">85%</button><button type="button" data-v="80">80%</button></div>
@@ -59,7 +74,7 @@
 </section>
 
 <section class="card" id="c-weight">
-<h2><span class="n">04</span>粗细</h2>
+<h2><span class="n">05</span>粗细</h2>
 <div class="big"><b id="v-weight">原样</b><span id="v-weight-s">拖动滑块调整</span></div>
 <input type="range" id="o-weight" min="-20" max="20" step="0.5" value="0" aria-label="粗细">
 <div class="scale-ends"><span>更细</span><span>更粗</span></div>
@@ -76,7 +91,7 @@
 </section>
 
 <section class="card" id="c-preview">
-<h2><span class="n">05</span>预览</h2>
+<h2><span class="n">06</span>预览</h2>
 <div class="pv-head">
 <select id="pv-face" aria-label="预览字面"></select>
 <input id="pv-text" type="text" value="微信乱码修好了 国永疼 ¥€£ Hamburg 2026" aria-label="预览文字">
@@ -85,7 +100,7 @@
 </section>
 
 <section class="card" id="c-run">
-<h2><span class="n">06</span>开始处理</h2>
+<h2><span class="n">07</span>开始处理</h2>
 <div id="one-wrap" hidden>
 <label class="row"><span><b>一次只处理一个字重</b><small>省内存，手机上默认打开。其他字重原样保留；下载后再选这个新文件，处理下一个字重</small></span><input type="checkbox" class="sw" id="o-one"></label>
 <div class="chips" id="one-groups" role="radiogroup" aria-label="这次处理的字重"></div>
@@ -107,7 +122,7 @@
 </section>
 
 <section class="card">
-<h2><span class="n">07</span>装回手机</h2>
+<h2><span class="n">08</span>装回手机</h2>
 <ol class="steps">
 <li>把下载的文件改回原来的名字（例如 <code>PingFang.ttc</code>），放回字体包原来的位置。PingFang.ttc 放进版本目录（如 <code>iOS14-16/</code>）最稳，英文字体保持 <code>Core</code>、<code>CoreAddition</code>、<code>CoreUI</code> 原目录。</li>
 <li>用 MountFont 或你用的字体工具重新应用字体包。</li>
@@ -117,7 +132,7 @@
 </section>
 
 <section class="card">
-<h2><span class="n">08</span>使用时请注意</h2>
+<h2><span class="n">09</span>使用时请注意</h2>
 <div class="note">
 <p>处理前先备份原字体。PingFang.ttc 有 40 MB 以上，请用电脑浏览器；手机上可能因为内存不够被浏览器关掉。</p>
 <p>第一次打开要从本站下载约 16 MB 的运行环境（Python、fontTools、numpy），之后浏览器会缓存；本站下不动时自动换 jsDelivr。字体文件本身不离开你的设备。</p>
@@ -128,6 +143,6 @@
 
 <p class="foot"><a href="../../">Doimty's Repo</a> · https://doimty.github.io/</p>
 </main>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
