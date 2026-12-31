@@ -65,8 +65,8 @@
   function start() {
     ready = false;
     if (!window.Worker || typeof WebAssembly !== 'object') { env('这个浏览器不支持 WebAssembly，请换用新版 Chrome、Edge 或 Safari', 'bad'); return; }
-    var lp = new URLSearchParams(location.search).get('pyodide');
-    W = new Worker('worker.js?v=1' + (lp ? '&pyodide=' + encodeURIComponent(lp) : ''));
+    var q = new URLSearchParams(location.search), lp = q.get('pyodide'), rtq = q.get('rt');
+    W = new Worker('worker.js?v=3' + (lp ? '&pyodide=' + encodeURIComponent(lp) : '') + (rtq ? '&rt=' + encodeURIComponent(rtq) : ''));
     W.onmessage = onMsg;
     W.onerror = function (e) { fail('运行环境出错：' + (e.message || '未知错误')); };
     env('正在下载运行环境（约 13 MB，第一次较慢）…');
@@ -82,7 +82,7 @@
       ready = true; hasClipper = m.pyclipper;
       $('no-clipper').hidden = hasClipper;
       $('o-weight').disabled = !hasClipper;
-      env('运行环境就绪，字体只在本机处理', 'ok');
+      env('运行环境就绪' + (m.version === '0.24.1' ? '（旧版 Safari 兼容模式）' : '') + '，字体只在本机处理', 'ok');
       if (file) load(file);
       return;
     }

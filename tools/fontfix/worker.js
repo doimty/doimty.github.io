@@ -1,13 +1,26 @@
 /* 字体修复 · 后台线程：Pyodide + fontTools + pyclipper，全部在本机运行，不上传 */
 'use strict';
-var PYODIDE = 'v0.28.3';
-// 默认从本站加载（tools/fontfix/pyodide/），jsDelivr 与镜像作备用
-var MIRRORS = [new URL('pyodide/', self.location.href).href].concat(['cdn', 'fastly', 'gcore', 'testingcf'].map(function (h) {
-  return 'https://' + h + '.jsdelivr.net/pyodide/' + PYODIDE + '/full/';
-}));
-// 自托管时可用 ?pyodide=/路径/ 指向同源目录（只接受本站路径）
-var LOCAL = new URLSearchParams(self.location.search).get('pyodide');
-if (LOCAL && /^\/[\w\/.-]*\/$/.test(LOCAL)) MIRRORS.unshift(self.location.origin + LOCAL);
+// 两套运行环境：新浏览器用 0.28.3；iOS / Safari 16.4 以下（如 iOS 15）用 0.24.1（官方支持 Safari 14+）
+// 都默认从本站加载，jsDelivr 与镜像作备用
+var CDN = ['cdn', 'fastly', 'gcore', 'testingcf'];
+function rt(ver, dir, pkgs) {
+  var bases = [new URL(dir, self.location.href).href].concat(CDN.map(function (h) { return 'https://' + h + '.jsdelivr.net/pyodide/v' + ver + '/full/'; }));
+  return { ver: ver, bases: bases, pkgs: pkgs };
+}
+var MODERN = rt('0.28.3', 'pyodide/', ['fonttools', 'numpy']);
+var LEGACY = rt('0.24.1', 'pyodide-legacy/', ['fonttools']);
+function oldWebKit() {
+  var ua = self.navigator.userAgent, m = ua.match(/OS (\d+)_(\d+)[_ ].*like Mac OS X/);
+  if (m) return +m[1] < 16 || (+m[1] === 16 && +m[2] < 4);
+  m = ua.match(/Version\/(\d+)\.(\d+).*Safari/);
+  if (m && !/Chrome|Chromium|Edg\//.test(ua)) return +m[1] < 16 || (+m[1] === 16 && +m[2] < 4);
+  return false;
+}
+var Q = new URLSearchParams(self.location.search);
+var RUNTIMES = (Q.get('rt') === 'legacy' || (Q.get('rt') !== 'modern' && oldWebKit())) ? [LEGACY, MODERN] : [MODERN, LEGACY];
+// 自托管调试：?pyodide=/路径/ 指向同源目录（只接受本站路径）
+var LOCAL = Q.get('pyodide');
+if (LOCAL && /^\/[\w\/.-]*\/$/.test(LOCAL)) RUNTIMES[0].bases.unshift(self.location.origin + LOCAL);
 var py = null, F = null, hasClipper = false;
 
 function post(type, data) { data = data || {}; data.type = type; self.postMessage(data); }
@@ -19,20 +32,27 @@ self.ffCheckpoint = function (group, batch, data) {
   self.postMessage({ type: 'ckpt', group: group, batch: batch, data: buf }, [buf]);
 };
 
-async function tryBase(base) {
-  if (typeof loadPyodide !== 'function') importScripts(base + 'pyodide.js');
+async function tryBase(base, r) {
+  self.loadPyodide = undefined;
+  importScripts(base + 'pyodide.js');
   var p = await loadPyodide({ indexURL: base });
   post('progress', { stage: '下载 fontTools' });
-  await p.loadPackage(['fonttools', 'numpy']);
+  await p.loadPackage(r.pkgs);
   return p;
 }
 async function boot() {
-  var lastErr = null;
-  for (var i = 0; i < MIRRORS.length && !py; i++) {
-    try { py = await tryBase(MIRRORS[i]); self.ffBase = MIRRORS[i]; }
-    catch (e) { lastErr = e; py = null; try { delete self.loadPyodide; } catch (x) { self.loadPyodide = undefined; } }
+  var errs = [];
+  for (var k = 0; k < RUNTIMES.length && !py; k++) {
+    var r = RUNTIMES[k];
+    for (var i = 0; i < r.bases.length && !py; i++) {
+      try { py = await tryBase(r.bases[i], r); self.ffBase = r.bases[i]; self.ffVer = r.ver; }
+      catch (e) {
+        py = null; var msg = String(e && e.message || e);
+        if (msg !== 'Script error.') errs.push(r.ver + '：' + msg.slice(0, 160));
+      }
+    }
   }
-  if (!py) throw new Error('运行环境下载失败，请检查网络后重试（' + (lastErr && lastErr.message) + '）');
+  if (!py) throw new Error('运行环境加载失败（' + (errs[0] || '网络错误') + '）');
   try { await py.loadPackage('pyclipper'); hasClipper = true; } catch (e) { hasClipper = false; }
   post('progress', { stage: '准备字表' });
   var files = ['fontfix.py', 'UniGB-UTF32-H.txt', 'UniCNS-UTF32-H.txt'];
@@ -51,7 +71,7 @@ async function boot() {
     'F.set_checkpoint(lambda g, b, blob: js.ffCheckpoint(g, b, to_js(blob)))'
   ].join('\n'));
   F = py.globals.get('F');
-  post('ready', { pyclipper: hasClipper && !!F.pyclipper });
+  post('ready', { pyclipper: hasClipper && !!F.pyclipper, version: self.ffVer });
 }
 
 function toJs(x) { var v = x.toJs({ dict_converter: Object.fromEntries }); if (x.destroy) x.destroy(); return v; }
