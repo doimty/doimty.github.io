@@ -129,6 +129,21 @@ class PublicationBoundary(unittest.TestCase):
         self.run_stage()
         self.assertTrue((self.output / 'tools' / 'fontfix' / 'fontfix.py').exists())
 
+    def test_tool_runtime_assets_published(self):
+        folder = self.root / 'tools' / 'fontfix' / 'pyodide'
+        folder.mkdir(parents=True)
+        for name in ('pyodide.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'numpy-2-py3-none-any.whl'):
+            (folder / name).write_bytes(b'x')
+        self.run_stage()
+        self.assertTrue((self.output / 'tools' / 'fontfix' / 'pyodide' / 'pyodide.asm.wasm').exists())
+
+    def test_tool_oversized_file_rejected(self):
+        folder = self.root / 'tools' / 'fontfix'
+        folder.mkdir(parents=True)
+        (folder / 'big.wasm').write_bytes(b'x')
+        with patch.object(pages, 'TOOL_MAX_BYTES', 0):
+            self.rejected('tool file too large')
+
     def test_tool_unknown_type_rejected(self):
         folder = self.root / 'tools' / 'fontfix'
         folder.mkdir(parents=True)

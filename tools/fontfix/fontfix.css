@@ -98,3 +98,9 @@ box-shadow:inset 0 0 0 1px var(--pill-ring);min-width:0}
 .sha{margin:10px 0 0;font-size:12.5px;color:var(--ink-2);word-break:break-all}
 #err{white-space:pre-wrap;word-break:break-word}
 @media(prefers-color-scheme:dark){.seg button.on{background:rgba(255,255,255,.18);color:#fff}}
+#one-wrap{margin-bottom:10px}
+#one-wrap .row{border-top:0;padding-top:0}
+#resume-note{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+#resume-note p{margin:0}
+#resume-note .link{flex:none;padding:6px 2px}
+#next{margin-top:8px;color:var(--ink);background:var(--pill);box-shadow:inset 0 0 0 1px var(--pill-ring)}

@@ -9,7 +9,7 @@
 <title>字体修复 · Doimty's Repo</title>
 <meta name="description" content="修复 iOS 替换字体包：微信 PDF 乱码、字重标记、等比缩放、调粗细。全部在浏览器本地处理，不上传。">
 <link rel="stylesheet" href="../../depictions/depiction.css">
-<link rel="stylesheet" href="fontfix.css?v=1">
+<link rel="stylesheet" href="fontfix.css?v=2">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
@@ -36,7 +36,7 @@
 <span id="drop-s">也可以选 SFUI.ttf、Keycaps.ttc 等英文字体，或直接拖进来</span>
 </label>
 <div id="env" class="env"><i class="dot"></i><span id="env-t">正在准备运行环境…</span></div>
-<div id="mobile-note" class="note" hidden><p>手机浏览器内存有限，40 MB 左右的 PingFang.ttc 可能处理到一半被关掉。建议用电脑上的 Chrome、Edge 或 Safari。</p></div>
+<div id="mobile-note" class="note" hidden><p>手机内存有限，建议用电脑上的 Chrome、Edge 或 Safari。在手机上会一次只处理一个字重，调粗细的进度会自动保存，页面被关掉后重新打开、选同一个文件就能接着算。</p></div>
 <dl class="kv" id="summary" hidden></dl>
 </section>
 
@@ -86,6 +86,11 @@
 
 <section class="card" id="c-run">
 <h2><span class="n">06</span>开始处理</h2>
+<div id="one-wrap" hidden>
+<label class="row"><span><b>一次只处理一个字重</b><small>省内存，手机上默认打开。其他字重原样保留；下载后再选这个新文件，处理下一个字重</small></span><input type="checkbox" class="sw" id="o-one"></label>
+<div class="chips" id="one-groups" role="radiogroup" aria-label="这次处理的字重"></div>
+</div>
+<div id="resume-note" class="note" hidden><p id="resume-t"></p><button type="button" class="link" id="resume-clear">清除，从头算</button></div>
 <button type="button" class="btn primary go" id="go" disabled><span>开始处理<small id="go-s">先选择字体</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10m-4-4 4 4-4 4"/></svg></button>
 <div class="prog" id="prog" hidden>
 <div class="prog-top"><b id="p-stage">准备中</b><span id="p-time">0:00</span></div>
@@ -95,6 +100,7 @@
 <div id="err" class="note" hidden></div>
 <div id="done" hidden>
 <a class="btn primary" id="dl" download><span id="dl-t">下载 PingFang.ttc<small id="dl-s"></small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
+<button type="button" class="btn go" id="next" hidden><span>接着处理下一个字重<small>用这次的结果继续，不用重新选文件</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10m-4-4 4 4-4 4"/></svg></button>
 <ul class="features" id="report"></ul>
 <p class="sha" id="sha"></p>
 </div>
@@ -114,7 +120,7 @@
 <h2><span class="n">08</span>使用时请注意</h2>
 <div class="note">
 <p>处理前先备份原字体。PingFang.ttc 有 40 MB 以上，请用电脑浏览器；手机上可能因为内存不够被浏览器关掉。</p>
-<p>第一次打开要下载约 13 MB 的运行环境（Python 和 fontTools），之后浏览器会缓存。字体文件本身不离开你的设备。</p>
+<p>第一次打开要从本站下载约 16 MB 的运行环境（Python、fontTools、numpy），之后浏览器会缓存；本站下不动时自动换 jsDelivr。字体文件本身不离开你的设备。</p>
 <p>重排后字形会多出一两千个（给没有 Unicode 的编号留空位），文件略变大，属于正常。调粗细会把曲线换成细分的直线段，文件会再大一些。</p>
 <p>加粗做不出原厂粗体的效果，太大的数值会让密集的字糊在一起；只想让英文和中文粗细一致时，选「只调英数和符号」。</p>
 </div>
@@ -122,6 +128,6 @@
 
 <p class="foot"><a href="../../">Doimty's Repo</a> · https://doimty.github.io/</p>
 </main>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -1,7 +1,11 @@
 # iOS 替换字体修复：在浏览器（Pyodide）或本机 Python 里运行。
 # 字形号按 Adobe-GB1 重排（微信 PDF）、补 cidg、补字重标记、等比缩放、调粗细。
 # 算法来自 doimty/hark-skills skills/ios-font-pack/scripts（reorder2 / cidg2 / shrink / thin / rebold / fixwind）。
-import re, struct, hashlib, io, copy, gc, time
+import re, struct, hashlib, io, copy, gc, time, math
+try:
+    import numpy as np
+except Exception:
+    np = None
 
 try:
     import pyclipper
@@ -146,28 +150,51 @@ def inspect(path):
     return dict(ttc=ttc, size=len(b), faces=faces, groups=len(groups), pyclipper=pyclipper is not None)
 
 # ───────── 1. 等比缩放（shrink.py）─────────
+_lab = ['']
+def _otr(v, S): return int(math.floor(v * S + 0.5))
 def shrink(f, S):
+    """字形、字宽、字距等比缩 S，再整体上移 行框中心×(1−S)；UPM 与行高不变。
+    glyf 坐标用 numpy 原地批量变换，其余表交给 fontTools 的 ScalerVisitor。"""
     from fontTools.ttLib.scaleUpem import ScalerVisitor
     upem = f['head'].unitsPerEm; keep = {}
     for t, attrs in (('hhea', ('ascent', 'descent', 'lineGap')), ('vhea', ('ascent', 'descent', 'lineGap')),
                      ('OS/2', ('sTypoAscender', 'sTypoDescender', 'sTypoLineGap', 'usWinAscent', 'usWinDescent'))):
         if t in f: keep[t] = {a: getattr(f[t], a) for a in attrs if hasattr(f[t], a)}
-    ScalerVisitor(S).visit(f)
+    dy = round((keep['hhea']['ascent'] + keep['hhea']['descent']) / 2 * (1 - S))
+    v = ScalerVisitor(S); v.font = f
+    for tag in f.keys():
+        if tag in ('GlyphOrder', 'glyf', 'loca') or (tag == 'glyf' and np is None): continue
+        v.visit(f[tag])
+    simple = set()
+    if 'glyf' in f:
+        gl = f['glyf']; order = f.getGlyphOrder(); tot = len(order)
+        for k, name in enumerate(order):
+            if k % 2000 == 0: report(_lab[0] + '等比缩放', k, tot)
+            g = gl[name]
+            if g.isComposite():
+                for c in g.components: c.x = _otr(c.x, S); c.y = _otr(c.y, S)
+                for at in ('xMin', 'xMax', 'yMin', 'yMax'):
+                    if hasattr(g, at): setattr(g, at, _otr(getattr(g, at), S))
+                continue
+            if getattr(g, 'numberOfContours', 0) <= 0: continue
+            co = g.coordinates
+            if np is not None and getattr(co, '_a', None) is not None and co._a.typecode == 'd' and len(co._a):
+                a = np.frombuffer(co._a, dtype=np.float64)   # 直接改原数组，一次算完整个字形
+                a *= S; np.floor(a + 0.5, out=a); a[1::2] += dy
+                xs = a[0::2]; ys = a[1::2]
+                g.xMin, g.xMax, g.yMin, g.yMax = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
+            else:
+                for i, (x, y) in enumerate(co): co[i] = _otr(x, S), _otr(y, S) + dy
+                g.recalcBounds(gl)
+            simple.add(name)
+        report(_lab[0] + '等比缩放', tot, tot, True)
     f['head'].unitsPerEm = upem
     for t, d in keep.items():
-        for a, v in d.items(): setattr(f[t], a, v)
-    dy = round((keep['hhea']['ascent'] + keep['hhea']['descent']) / 2 * (1 - S))
-    if 'glyf' in f:
-        gl = f['glyf']
-        for g in f.getGlyphOrder():
-            gg = gl[g]
-            if gg.isComposite() or getattr(gg, 'numberOfContours', 0) <= 0: continue
-            gg.coordinates.translate((0, dy)); gg.recalcBounds(gl)
-        if 'vmtx' in f:
-            vm = f['vmtx'].metrics
-            for g, (adv, tsb) in list(vm.items()):
-                gg = gl[g]
-                if not gg.isComposite() and getattr(gg, 'numberOfContours', 0) > 0: vm[g] = (adv, tsb - dy)
+        for a, val in d.items(): setattr(f[t], a, val)
+    if 'vmtx' in f and simple:
+        vm = f['vmtx'].metrics
+        for g, (adv, tsb) in list(vm.items()):
+            if g in simple: vm[g] = (adv, tsb - dy)
     return dy
 
 # ───────── 2. 调粗细（thin.py / rebold.py / fixwind.py）─────────
@@ -273,7 +300,27 @@ def to_glyph(paths):
     g = p.glyph()
     return g if getattr(g, 'numberOfContours', 0) > 0 else None
 
-def adjust_weight(f, per_mille, scope, label=''):
+# 续跑：每处理 BATCH 个字形，把结果打包交给页面存起来（IndexedDB）；下次同一文件、同样参数直接用
+BATCH = 400
+_ckpt = None
+def set_checkpoint(fn):
+    global _ckpt
+    _ckpt = fn
+def pack_batch(items):
+    out = bytearray()
+    for n, data in items:
+        nb = n.encode('utf-8'); out += struct.pack('>H', len(nb)) + nb + struct.pack('>I', len(data)) + data
+    return bytes(out)
+def unpack_batch(b, into):
+    i = 0
+    while i < len(b):
+        ln = struct.unpack('>H', b[i:i + 2])[0]; i += 2; n = b[i:i + ln].decode('utf-8'); i += ln
+        ld = struct.unpack('>I', b[i:i + 4])[0]; i += 4; into[n] = bytes(b[i:i + ld]); i += ld
+    return into
+
+def adjust_weight(f, per_mille, scope, label='', group=0, resume=None):
+    """resume: {字形名: 已算好的字形数据（空 = 改了会破形，保持原样）}"""
+    from fontTools.ttLib.tables._g_l_y_f import Glyph
     gl = f['glyf']; hm = f['hmtx'].metrics; vm = f['vmtx'].metrics if 'vmtx' in f else None
     W = Weight(f['head'].unitsPerEm, per_mille)
     names = f.getGlyphOrder()
@@ -281,23 +328,37 @@ def adjust_weight(f, per_mille, scope, label=''):
         ok = {g for u, g in (f.getBestCmap() or {}).items() if u < 0x2E80}
         names = [n for n in names if n in ok]
     names = [n for n in names if not gl[n].isComposite() and getattr(gl[n], 'numberOfContours', 0) > 0]
-    done = kept = 0; tot = len(names)
-    for k, n in enumerate(names):
-        if k % 50 == 0: report(label + '调粗细', k, tot)
-        g = gl[n]; fp = FP(); g.draw(fp, gl)
-        if not fp.polys: continue
-        try: res = W.glyph(fp.polys)
-        except Exception: res = None
-        ng = to_glyph(res) if res else None
-        if ng is None: kept += 1; continue
+    resume = resume or {}
+    done = kept = reused = 0; tot = len(names); batch = []; bidx = len(resume)  # 续跑时编号接在后面，不覆盖旧存档
+    def put(n, ng, g):
         oy = getattr(g, 'yMax', 0); ng.recalcBounds(gl); gl[n] = ng
         hm[n] = (hm[n][0], ng.xMin)
         if vm is not None and n in vm: vm[n] = (vm[n][0], vm[n][1] + (oy - ng.yMax))
-        done += 1
+    for k, n in enumerate(names):
+        if k % 50 == 0: report(label + '调粗细', k, tot)
+        g = gl[n]
+        if n in resume:
+            data = resume[n]; reused += 1
+            if not data: kept += 1
+            else:
+                ng = Glyph(data); ng.expand(gl); put(n, ng, g); done += 1
+        else:
+            fp = FP(); g.draw(fp, gl)
+            if not fp.polys: continue
+            try: res = W.glyph(fp.polys)
+            except Exception: res = None
+            ng = to_glyph(res) if res else None
+            if ng is None:
+                kept += 1; batch.append((n, b''))
+            else:
+                put(n, ng, g); done += 1
+                batch.append((n, ng.compile(gl)))
+        if _ckpt is not None and (len(batch) >= BATCH or (k == tot - 1 and batch)):
+            _ckpt(group, bidx, pack_batch(batch)); bidx += 1; batch = []
     report(label + '调粗细', tot, tot, True)
     for t in ('gvar', 'cvar'):  # 变体增量和新轮廓点数对不上
         if t in f: del f[t]
-    return done, kept
+    return done, kept, reused
 
 # ───────── 3. 重排字形号：第 N 号字形 = GB1 CID N（reorder2.py）─────────
 def reorder(f):
@@ -354,7 +415,8 @@ def gidcid_ok(f):
 # ───────── 总流程 ─────────
 def process(src, dst, opts):
     """opts: reorder, cidg, weightmark (bool); scale (0.7–1.0); weight (‰ em，负=变细);
-    scope ('all'|'latin'); weight_groups (只调这些组的粗细，None=全部)"""
+    scope ('all'|'latin'); weight_groups (只调这些组的粗细，None=全部);
+    only_groups (这次只处理这些组，其余原样拷贝——手机一次一个字重); resume ({组号: {字形名: 数据}})"""
     t0 = time.time()
     b = open(src, 'rb').read(); offs, ttc = faces_of(b); log = []
     scale = float(opts.get('scale', 1.0)); wt = float(opts.get('weight', 0)); scope = opts.get('scope', 'all')
@@ -364,9 +426,28 @@ def process(src, dst, opts):
         r = recs(b, o); key = r[b'glyf'][1] if b'glyf' in r else ('x', i)
         groups.setdefault(key, []).append(i)
     face_tabs = {}; ng = len(groups)
+    only = opts.get('only_groups'); resume = dict(opts.get('resume') or {})
+    rd = opts.get('resume_dir')
+    if rd:
+        import os
+        for fn in sorted(os.listdir(rd)):
+            m = re.match(r'g(\d+)_b\d+\.bin$', fn)
+            if m: unpack_batch(open(os.path.join(rd, fn), 'rb').read(), resume.setdefault(int(m.group(1)), {}))
     for gi, (key, idxs) in enumerate(groups.items()):
         lab = '第 %d/%d 组 · ' % (gi + 1, ng) if ng > 1 else ''
-        report(lab + '读取', 0, 0, True)
+        if only is not None and gi not in only:
+            names = []
+            for i in idxs:
+                r = recs(b, offs[i]); tabs = {tag: bytes(b[o:o + l]) for tag, (cs, o, l) in r.items()}
+                if opts.get('weightmark') and b'OS/2' in tabs:
+                    fx = TTFont(src, fontNumber=i if ttc else -1, lazy=True); nm = fx['name'].getDebugName(4) or ''; fx.close()
+                    w = weight_of(nm, i, len(offs))
+                    if w:
+                        os2 = bytearray(tabs[b'OS/2']); os2[4:6] = struct.pack('>H', w); tabs[b'OS/2'] = bytes(os2)
+                face_tabs[i] = (bytes(b[offs[i]:offs[i] + 4]), tabs)
+            log.append({'faces': [], 'skipped': True})
+            continue
+        report(lab + '读取', 0, 0, True); _lab[0] = lab
         ff = [TTFont(src, fontNumber=i if ttc else -1, lazy=True) for i in idxs]
         names = [x['name'].getDebugName(4) or '' for x in ff]
         # 代表字面：组里有 SC 用 SC
@@ -381,10 +462,11 @@ def process(src, dst, opts):
         changed = False; info = {'faces': names}
         wg = opts.get('weight_groups')
         if wt and isglyf and (wg is None or gi in wg):
-            d, k = adjust_weight(f, wt, scope, lab); changed = True; info['weight'] = (d, k)
+            d, k, ru = adjust_weight(f, wt, scope, lab, gi, resume.get(gi) or resume.get(str(gi)))
+            changed = True; info['weight'] = (d, k, ru)
         elif wt and not isglyf: info['weight_skip'] = '不是 TrueType 轮廓'
         if scale < 0.999:
-            report(lab + '等比缩放', 0, 0, True); info['shift'] = shrink(f, scale); changed = True
+            info['shift'] = shrink(f, scale); changed = True
         if opts.get('reorder') and cjk and isglyf:
             report(lab + '重排字形号', 0, 0, True); info['reorder'] = reorder(f); changed = True
         raw = None
@@ -436,7 +518,7 @@ def process(src, dst, opts):
 
 
 # ───────── 预览：只处理几个字，给网页画对比 ─────────
-_pv = {}
+_pv = {}; _pc = {}
 def _svg(polys):
     out = []
     for p in polys:
@@ -444,30 +526,33 @@ def _svg(polys):
         out.append('M' + 'L'.join('%.1f %.1f' % (x / SC, y / SC) for x, y in p) + 'Z')
     return ''.join(out)
 def preview(src, idx, text, scale=1.0, weight=0.0, scope='all'):
+    """只算要显示的字；轮廓从原始字体快照取，缩放交给 SVG 变换，粗细结果按字缓存。"""
     key = (src, idx)
     if key not in _pv:
-        _pv.clear(); _pv[key] = TTFont(src, fontNumber=idx, lazy=True)
+        _pv.clear(); _pc.clear(); _pv[key] = TTFont(src, fontNumber=idx, lazy=True)
     f = _pv[key]; gs = f.getGlyphSet(); cm = f.getBestCmap() or {}; hm = f['hmtx']
     upem = f['head'].unitsPerEm; asc = f['hhea'].ascent; desc = f['hhea'].descent
     s = float(scale); dy = round((asc + desc) / 2 * (1 - s))
+    weight = float(weight)
     W = Weight(upem, weight) if (weight and pyclipper is not None) else None
-    rows = []
-    for mode in (0, 1):
-        x = 0; parts = []
-        for ch in text:
-            n = cm.get(ord(ch))
-            if n is None: x += upem // 3; continue
-            adv = hm[n][0]
-            fp = FP(gs); gs[n].draw(fp)
-            polys = fp.polys
-            if mode and W is not None and polys and not (scope == 'latin' and ord(ch) >= 0x2E80):
+    rows = [dict(width=0, parts=[]), dict(width=0, parts=[])]
+    xs = [0, 0]
+    for ch in text:
+        n = cm.get(ord(ch))
+        if n is None: xs[0] += upem // 3; xs[1] += upem // 3 * s; continue
+        adv = hm[n][0]
+        if ('o', n) not in _pc:
+            fp = FP(gs); gs[n].draw(fp); _pc[('o', n)] = _svg(fp.polys); _pc[('p', n)] = fp.polys
+        d0 = _pc[('o', n)]; d1 = d0
+        if W is not None and _pc[('p', n)] and not (scope == 'latin' and ord(ch) >= 0x2E80):
+            wk = ('w', n, weight)
+            if wk not in _pc:
                 try:
-                    r = W.glyph(polys)
-                    if r: polys = r
-                except Exception: pass
-            sc = s if mode else 1.0; ty = dy if mode else 0
-            d = _svg(polys)
-            if d: parts.append((d, x, sc, ty))
-            x += adv * sc
-        rows.append(dict(width=x, parts=parts))
+                    r = W.glyph(_pc[('p', n)]); _pc[wk] = _svg(r) if r else d0
+                except Exception: _pc[wk] = d0
+            d1 = _pc[wk]
+        if d0: rows[0]['parts'].append((d0, xs[0], 1.0, 0))
+        if d1: rows[1]['parts'].append((d1, xs[1], s, dy))
+        xs[0] += adv; xs[1] += adv * s
+    rows[0]['width'] = xs[0]; rows[1]['width'] = xs[1]
     return dict(upem=upem, ascent=asc, descent=desc, rows=rows)
