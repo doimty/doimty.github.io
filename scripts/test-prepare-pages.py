@@ -144,6 +144,28 @@ class PublicationBoundary(unittest.TestCase):
         with patch.object(pages, 'TOOL_MAX_BYTES', 0):
             self.rejected('tool file too large')
 
+    def test_rate_limit_retries_with_workflow_token(self):
+        import io, json as js
+        from urllib.error import HTTPError
+        calls = []
+        def fake(req, timeout=30):
+            calls.append(req.get_header('Authorization'))
+            if len(calls) == 1:
+                raise HTTPError(req.full_url, 403, 'rate limit exceeded', {}, io.BytesIO(b''))
+            return io.BytesIO(js.dumps({'private': False, 'visibility': 'public', 'full_name': 'doimty/vedette'}).encode())
+        with patch.object(pages, 'urlopen', fake), patch.dict('os.environ', {'GITHUB_TOKEN': 't'}):
+            self.assertTrue(pages.github_public('doimty/vedette'))
+        self.assertEqual(calls, [None, 'Bearer t'])
+
+    def test_rate_limit_without_token_fails_closed(self):
+        import io
+        from urllib.error import HTTPError
+        def fake(req, timeout=30):
+            raise HTTPError(req.full_url, 403, 'rate limit exceeded', {}, io.BytesIO(b''))
+        with patch.object(pages, 'urlopen', fake), patch.dict('os.environ', {}, clear=True):
+            with self.assertRaises(HTTPError):
+                pages.github_public('doimty/vedette')
+
     def test_tool_unknown_type_rejected(self):
         folder = self.root / 'tools' / 'fontfix'
         folder.mkdir(parents=True)

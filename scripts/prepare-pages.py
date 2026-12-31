@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import os
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -39,13 +41,24 @@ class Links(HTMLParser):
 
 def github_public(repo):
     # Anonymous API access is deliberate: private repositories must not pass.
-    req = Request('https://api.github.com/repos/' + repo, headers={
+    # Shared runner IPs often hit the anonymous rate limit; only then retry with the
+    # workflow's own GITHUB_TOKEN, which can read public repositories and this repo only,
+    # and still require the API to report the repository as public.
+    headers = {
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'doimty-pages-source-privacy',
         'X-GitHub-Api-Version': '2022-11-28',
-    })
-    with urlopen(req, timeout=30) as response:
-        data = json.load(response)
+    }
+    try:
+        with urlopen(Request('https://api.github.com/repos/' + repo, headers=headers), timeout=30) as response:
+            data = json.load(response)
+    except HTTPError as e:
+        token = os.environ.get('GITHUB_TOKEN')
+        if e.code not in (403, 429) or not token:
+            raise
+        headers['Authorization'] = 'Bearer ' + token
+        with urlopen(Request('https://api.github.com/repos/' + repo, headers=headers), timeout=30) as response:
+            data = json.load(response)
     return (data.get('private') is False and data.get('visibility') == 'public'
             and data.get('full_name', '').casefold() == repo.casefold())
 

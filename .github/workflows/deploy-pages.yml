@@ -26,6 +26,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Prepare public-only site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/test-prepare-pages.py
           python3 scripts/prepare-pages.py --output _site
