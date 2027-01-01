@@ -7,6 +7,8 @@
   var MOBILE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 
   var doneGroups = {}, chaining = false, curKey = '', outBlob = null;
+  var gen = 0, runCtx = null;  // gen：每次重启后台线程或换文件加一，过期的异步回调据此丢弃
+  var CKV = 'v2|';  // 续跑存档格式/算法版本，改了算法就加一
 
   /* ── 续跑存档（IndexedDB）：调粗细每 400 个字形存一批 ── */
   var DB = null;
@@ -18,6 +20,7 @@
         r.onupgradeneeded = function () { r.result.createObjectStore('ck'); };
         r.onsuccess = function () { res(r.result); };
         r.onerror = function () { res(null); };
+        r.onblocked = function () { res(null); };
       } catch (e) { res(null); }
     });
     return DB;
@@ -45,9 +48,9 @@
       return new Promise(function (res) { var t = db.transaction('ck', 'readwrite'); t.objectStore('ck').delete(range(p)); t.oncomplete = res; t.onerror = res; });
     });
   }
-  function fileKey() { return file ? file.name + '|' + file.size + '|' + file.lastModified + '|' : ''; }
+  function fileKey() { return file ? CKV + file.name + '|' + file.size + '|' + file.lastModified + '|' : ''; }
   function paramKey(o) {
-    return fileKey() + 'w' + o.weight + '|' + o.scope + '|' + (o.latin_src && latinFile ? 'L' + latinFile.size + '-' + o.latin_size + '-' + o.latin_dy + '|' : '');
+    return fileKey() + 'w' + o.weight + '|' + o.scope + '|' + (o.latin_src && latinFile ? 'L' + latinFile.name + '-' + latinFile.size + '-' + latinFile.lastModified + '-' + o.latin_size + '-' + o.latin_dy + '|' : '');
   }
 
   if (/Sileo|Zebra|Cydia|Installer/i.test(navigator.userAgent)) document.documentElement.classList.add('in-pm');
@@ -65,10 +68,10 @@
 
   /* ── 后台线程 ── */
   function start() {
-    ready = false;
+    ready = false; gen++;
     if (!window.Worker || typeof WebAssembly !== 'object') { env('这个浏览器不支持 WebAssembly，请换用新版 Chrome、Edge 或 Safari', 'bad'); return; }
     var q = new URLSearchParams(location.search), lp = q.get('pyodide'), rtq = q.get('rt');
-    W = new Worker('worker.js?v=4' + (lp ? '&pyodide=' + encodeURIComponent(lp) : '') + (rtq ? '&rt=' + encodeURIComponent(rtq) : ''));
+    W = new Worker('worker.js?v=5' + (lp ? '&pyodide=' + encodeURIComponent(lp) : '') + (rtq ? '&rt=' + encodeURIComponent(rtq) : ''));
     W.onmessage = onMsg;
     W.onerror = function (e) { fail('运行环境出错：' + (e.message || '未知错误')); };
     env('正在下载运行环境（约 13 MB，第一次较慢）…');
@@ -92,8 +95,8 @@
     if (m.type === 'latininfo') { latinInfo = m.info; showLatin(); return; }
     if (m.type === 'inspected') { busy = false; info = m.info; showInfo(); return; }
     if (m.type === 'preview') { if (m.seq === seq) drawPreview(m.data); return; }
-    if (m.type === 'done') { finish(m.result, m.buffer); return; }
-    if (m.type === 'ckpt') { if (curKey) ckPut(curKey + 'g' + m.group + '_b' + m.batch, m.data); return; }
+    if (m.type === 'done') { if (runCtx) finish(m.result, m.buffer); return; }
+    if (m.type === 'ckpt') { if (curKey && runCtx) ckPut(curKey + 'g' + m.group + '_b' + m.batch, m.data); return; }
     if (m.type === 'error') {
       if (m.op === 'preview') return;
       fail(m.message);
@@ -102,10 +105,10 @@
 
   /* ── 选择文件 ── */
   function pick(f) {
-    if (!f) return;
+    if (!f || runCtx) return;  // 处理中不换文件（先取消）
     if (!/\.(ttc|ttf|otf)$/i.test(f.name)) { fail('请选择 .ttc、.ttf 或 .otf 字体文件'); return; }
-    file = f; info = null; resetDone();
-    if (!chaining) doneGroups = {};
+    file = f; info = null; resetDone(); gen++;
+    if (!chaining) { doneGroups = {}; outBlob = null; }
     chaining = false;
     $('drop-t').textContent = f.name;
     $('drop-s').textContent = mb(f.size) + ' · 点这里换一个';
@@ -114,13 +117,23 @@
   }
   function load(f) {
     busy = true; env('正在读取 ' + f.name + '…');
-    f.arrayBuffer().then(function (buf) { W.postMessage({ type: 'load', buffer: buf }, [buf]); })
-      .catch(function (e) { fail('读取文件失败：' + e.message); });
+    var g = gen, w = W;
+    f.arrayBuffer().then(function (buf) {
+      if (g !== gen || w !== W || file !== f) return;  // 期间换了文件或重启了线程
+      w.postMessage({ type: 'load', buffer: buf }, [buf]);
+    }).catch(function (e) { if (g === gen && file === f) fail('读取文件失败：' + (e && e.message || e)); });
   }
   /* ── 英数替换 ── */
   var latinFile = null, latinInfo = null;
   function sendLatin() {
-    latinFile.arrayBuffer().then(function (buf) { W.postMessage({ type: 'latin', buffer: buf }, [buf]); });
+    var lf = latinFile, w = W;
+    lf.arrayBuffer().then(function (buf) {
+      if (lf !== latinFile || w !== W) return;
+      w.postMessage({ type: 'latin', buffer: buf }, [buf]);
+    }).catch(function (e) {
+      if (lf !== latinFile) return;
+      $('latin-s').textContent = '读取失败：' + (e && e.message || e) + '，换一个试试';
+    });
   }
   function pickLatin(f) {
     if (!f) return;
@@ -426,7 +439,7 @@
   }
   function resetDone() {
     $('done').hidden = true; $('err').hidden = true;
-    if (outURL) { URL.revokeObjectURL(outURL); outURL = null; }
+    if (outURL) { URL.revokeObjectURL(outURL); outURL = null; $('dl').removeAttribute('href'); }
   }
   $('go').addEventListener('click', function () {
     if (!info || busy) return;
@@ -434,32 +447,41 @@
     $('prog').hidden = false; progress('准备', 0, 0);
     t0 = Date.now(); clock(); tick = setInterval(clock, 1000);
     var o = opts(); curKey = o.weight ? paramKey(o) : '';
+    var g = gen, w = W, key = curKey;
+    runCtx = { opts: o, file: file, key: key };
     var send = function (resume) {
+      if (g !== gen || w !== W || !runCtx) return;  // 已取消或换了文件
       var bufs = resume.map(function (r) { return r.data; });
-      W.postMessage({ type: 'run', opts: o, resume: resume }, bufs);
+      w.postMessage({ type: 'run', opts: o, resume: resume }, bufs);
     };
-    if (!curKey) { send([]); return; }
-    ckList(curKey).then(function (list) {
+    if (!key) { send([]); return; }
+    ckList(key).then(function (list) {
       if (list.length) progress('读取上次保存的进度（' + list.length + ' 批）', 0, 0);
-      send(list.map(function (r) { return { name: r.key.slice(curKey.length) + '.bin', data: r.data }; }));
-    });
+      send(list.map(function (r) { return { name: r.key.slice(key.length) + '.bin', data: r.data }; }));
+    }).catch(function () { send([]); });
   });
   $('cancel').addEventListener('click', function () {
     if (!busy) return;
-    W.terminate(); stop(); env('已取消，重新准备运行环境…');
+    W.terminate(); runCtx = null; curKey = ''; stop(); env('已取消，重新准备运行环境…');
     info = null; $('go').disabled = true; $('go-s').textContent = '正在重新读取字体';
     start();
   });
   function stop() { busy = false; clearInterval(tick); $('prog').hidden = true; }
   function finish(res, buf) {
+    var ctx = runCtx; runCtx = null;
     stop();
     var blob = new Blob([buf], { type: 'application/octet-stream' }); outBlob = blob;
-    var lastOpts = opts();
+    var lastOpts = ctx.opts, rf = ctx.file;
     if (lastOpts.only_groups) lastOpts.only_groups.forEach(function (g) { doneGroups[g] = 1; });
-    ckDel(fileKey()); curKey = '';
+    // 只清这次用过的存档：单字重模式只清处理过的组，其他组和其他参数的进度留着
+    if (ctx.key) {
+      if (lastOpts.only_groups) lastOpts.only_groups.forEach(function (g) { ckDel(ctx.key + 'g' + g + '_'); });
+      else ckDel(ctx.key);
+    }
+    curKey = '';
     outURL = URL.createObjectURL(blob);
-    var a = $('dl'); a.href = outURL; a.download = file.name;
-    $('dl-t').firstChild.nodeValue = '下载 ' + file.name;
+    var a = $('dl'); a.href = outURL; a.download = rf.name;
+    $('dl-t').firstChild.nodeValue = '下载 ' + rf.name;
     $('dl-s').textContent = mb(res.size) + ' · 用时 ' + Math.round(res.seconds) + ' 秒';
     var ul = $('report'); ul.innerHTML = '';
     res.groups.forEach(function (g) {
@@ -498,6 +520,7 @@
     if (!ready) env(msg.replace(/^MEMORY:/, ''), 'bad');
     var mem = /^MEMORY:/.test(msg);
     var wasRun = busy && !$('prog').hidden;
+    runCtx = null; curKey = '';
     stop();
     var e = $('err'); e.hidden = false; e.innerHTML = '';
     e.appendChild(el('p', null, mem ? '内存不够，浏览器停止了处理。请换用电脑上的浏览器，或者少选几个字重再试。' : '出错了：' + msg));

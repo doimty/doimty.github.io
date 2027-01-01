@@ -1,7 +1,7 @@
 /* 字体修复页：在 depiction.css 的玻璃卡片上补控件。不用等宽字体。 */
-:root{--sw-off:rgba(120,120,128,.24);--track:rgba(60,50,100,.14);--ok:#2f9e63;--bad:#c2502a}
+:root{--sw-off:rgba(120,120,128,.24);--track:rgba(60,50,100,.14);--ok:#1f7a49;--bad:#c2502a}
 @media(prefers-color-scheme:dark){:root{--sw-off:rgba(120,120,128,.4);--track:rgba(255,255,255,.14);--ok:#7be3a2;--bad:#ffb08a}}
-code{font:600 13px/1.4 var(--sans);padding:1px 6px;overflow-wrap:anywhere}
+code{font-weight:600;font-size:13px;line-height:1.4;font-family:var(--sans,-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif);padding:1px 6px;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 
 /* 选择文件 */
@@ -36,7 +36,7 @@ box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transf
 .sw:checked{background:var(--ok)}
 .sw:checked::after{transform:translateX(20px)}
 .sw:disabled{opacity:.45;cursor:default}
-.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw:focus{outline:2px solid var(--accent);outline-offset:2px}.sw:focus:not(:focus-visible){outline:none}
 
 /* 数值 + 滑块 */
 .big{display:flex;align-items:baseline;gap:10px;margin:2px 0 8px}

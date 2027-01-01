@@ -445,9 +445,12 @@ def latin_pen_draw(src, u, target_upem, size, dy, pen):
     from fontTools.pens.transformPen import TransformPen
     cm = src.getBestCmap() or {}
     if u not in cm: return None
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
     gs = src.getGlyphSet(); g = gs[cm[u]]
     s = target_upem / src['head'].unitsPerEm * size
-    g.draw(TransformPen(pen, (s, 0, 0, s, 0, dy)))
+    rec = DecomposingRecordingPen(gs)  # 复合字（é、ü…）先展开成轮廓，不引用英文字体里的部件名
+    g.draw(rec)
+    rec.replay(TransformPen(pen, (s, 0, 0, s, 0, dy)))
     return g.width * s
 def swap_latin(f, src, size=1.0, dy_pm=0.0):
     from fontTools.pens.cu2quPen import Cu2QuPen
@@ -460,10 +463,11 @@ def swap_latin(f, src, size=1.0, dy_pm=0.0):
         if name in done: continue
         pen = TTGlyphPen(None)
         dst = Cu2QuPen(pen, max_err=1.0 * upem / 1000, reverse_direction=True) if cff else pen
-        try: adv = latin_pen_draw(src, u, upem, size, dy, dst)
-        except Exception: adv = None
-        if adv is None: continue
-        g = pen.glyph(); g.recalcBounds(gl)
+        try:
+            adv = latin_pen_draw(src, u, upem, size, dy, dst)
+            if adv is None: continue
+            g = pen.glyph(); g.recalcBounds(gl)
+        except Exception: continue
         old = gl[name]; oy = getattr(old, 'yMax', None)
         gl[name] = g; hm[name] = (int(round(adv)), getattr(g, 'xMin', 0))
         if vm is not None and name in vm and oy is not None and hasattr(g, 'yMax'):

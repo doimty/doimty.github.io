@@ -84,6 +84,7 @@ self.onmessage = async function (ev) {
       try { py.FS.unlink('/ff/in.bin'); } catch (e) {}
       py.FS.writeFile('/ff/in.bin', new Uint8Array(m.buffer));
       m.buffer = null;
+      py.runPython('F._pv.clear(); F._pc.clear()');
       post('inspected', { info: toJs(F.inspect('/ff/in.bin')) });
       return;
     }
@@ -108,8 +109,9 @@ self.onmessage = async function (ev) {
       }
       m.resume = null;
       var opts = py.toPy(o);
-      var res = toJs(F.process('/ff/in.bin', '/ff/out.bin', opts));
-      opts.destroy();
+      var res;
+      try { res = toJs(F.process('/ff/in.bin', '/ff/out.bin', opts)); }
+      finally { opts.destroy(); }
       var out = py.FS.readFile('/ff/out.bin');
       py.FS.unlink('/ff/out.bin');
       var buf = out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength);
