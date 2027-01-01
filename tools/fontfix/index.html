@@ -4,59 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#6c7ca5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1230" media="(prefers-color-scheme: dark)">
-<title>字体修复 · Doimty's Repo</title>
-<meta name="description" content="修复 iOS 替换字体包：微信 PDF 乱码、字重标记、等比缩放、调粗细。全部在浏览器本地处理，不上传。">
-<link rel="stylesheet" href="../../depictions/depiction.css">
-<link rel="stylesheet" href="fontfix.css?v=4">
+<meta name="theme-color" content="#ECF4FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070C15" media="(prefers-color-scheme: dark)">
+<title>FontFix · 字体修复 · Doimty's Repo</title>
+<meta name="description" content="修 iOS 替换字体包：微信 PDF 乱码、字重标记、等比缩放、调粗细、修加粗糊字、移植字形。浏览器本地处理，不上传。">
+<link rel="stylesheet" href="fontfix.css?v=7">
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+<nav class="topbar">
+<a class="crumb" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span>Doimty's Repo</span></a>
+<b class="tb-title">字体修复</b>
+<div id="env" class="env chip"><i class="dot"></i><span id="env-t">正在准备运行环境…</span></div>
+</nav>
 <main class="page">
-<a class="crumb" href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg>Doimty's Repo</a>
 <header class="hero">
-<div class="icon ph" aria-hidden="true">字</div>
+<div class="icon" aria-hidden="true"><span>Ff</span></div>
 <div>
-<h1>字体修复</h1>
-<p class="sub">PingFang.ttc · 英文字体包 · 本地处理</p>
+<p class="eyebrow">iOS Font Toolkit</p>
+<h1>FontFix</h1>
+<p class="hsub">字体修复 · PingFang.ttc · 全部在本机处理</p>
 </div>
 </header>
-<p class="lede">换了字体后微信里的 PDF 乱码、字号偏大、笔画太粗或太细，都可以在这里修。字体只在你自己的浏览器里处理，不会上传。</p>
+<p class="lede">修替换字体包的常见毛病：微信 PDF 乱码、字偏大、笔画粗细不对、Semibold 糊字。文件不上传，全在浏览器里算。</p>
 <div class="tags">
-<span class="tag ok">不上传</span><span class="tag">微信 PDF 乱码</span><span class="tag">等比缩放</span><span class="tag">调粗细</span><span class="tag">建议用电脑</span>
+<span class="tag ok">On-device</span><span class="tag">WeChat PDF</span><span class="tag">Glyph ID = CID</span><span class="tag">cidg</span><span class="tag">Scale</span><span class="tag">Weight</span><span class="tag">Bold Fix</span><span class="tag">Glyph Port</span><span class="tag">Desktop</span>
 </div>
-
+<div class="layout">
+<div class="col-main">
+<p class="sec">Font</p>
 <section class="card" id="c-file">
-<h2><span class="n">01</span>选择字体</h2>
+<div class="ch"><span class="ic ic-file" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9.5 17l2.5-6 2.5 6M10.4 15h3.2"/></svg></span><div><span class="kick">Source</span><h2>选择字体</h2></div></div>
 <label class="drop" id="drop">
 <input type="file" id="file">
 <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V5m-5 5 5-5 5 5"/><path d="M5 17v3.5A2.5 2.5 0 0 0 7.5 23h13a2.5 2.5 0 0 0 2.5-2.5V17"/></svg>
 <b id="drop-t">选择 PingFang.ttc</b>
-<span id="drop-s">也可以选 SFUI.ttf、Keycaps.ttc 等英文字体，或直接拖进来</span>
+<span id="drop-s">SFUI.ttf、Keycaps.ttc 这类英文字体也行，可以直接拖进来</span>
 </label>
-<div id="env" class="env"><i class="dot"></i><span id="env-t">正在准备运行环境…</span></div>
-<div id="mobile-note" class="note" hidden><p>手机内存有限，建议用电脑上的 Chrome、Edge 或 Safari。在手机上会一次只处理一个字重，调粗细的进度会自动保存，页面被关掉后重新打开、选同一个文件就能接着算。</p></div>
+<div id="mobile-note" class="note" hidden><p>手机内存不够，最好用电脑。手机上一次只处理一个字重；调粗细的进度会存下来，页面被杀后重开、选同一个文件能接着算。</p></div>
 <dl class="kv" id="summary" hidden></dl>
 </section>
-
+<p class="sec">Repair</p>
 <section class="card" id="c-pdf">
-<h2><span class="n">02</span>微信 PDF 乱码</h2>
-<p class="muted">微信打开没嵌字体的中文 PDF 时，直接拿 Adobe-GB1 编号去找字。把字形按这个编号重新排好，就不会乱码。</p>
+<div class="ch"><span class="ic ic-pdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8.5 13.5l2 2 4-4.5"/></svg></span><div><span class="kick">WeChat PDF</span><h2>微信 PDF 乱码</h2></div></div>
+<p class="muted">微信遇到没嵌字体的中文 PDF，会直接拿 Adobe-GB1 编号当字形号取字。字形顺序不对就乱码。</p>
 <div class="rows">
-<label class="row"><span><b>重排字形号</b><small>第 N 号字形 = GB1 编号 N，修微信 PDF</small></span><input type="checkbox" class="sw" id="o-reorder"></label>
-<label class="row"><span><b>补 cidg 表</b><small>系统自带的 PDF 预览用，简体按 GB1、繁体按 CNS1</small></span><input type="checkbox" class="sw" id="o-cidg"></label>
-<label class="row"><span><b>补字重标记</b><small>按字面名写 Regular 400、Medium 500 等，避免粗细错乱</small></span><input type="checkbox" class="sw" id="o-wmark"></label>
+<label class="row"><span><b>重排字形号</b><small>让第 N 号字形正好是 GB1 的 N 号</small></span><input type="checkbox" class="sw" id="o-reorder"></label>
+<label class="row"><span><b>补 cidg 表</b><small>给系统 PDF 预览用，简体 GB1，繁体 CNS1</small></span><input type="checkbox" class="sw" id="o-cidg"></label>
+<label class="row"><span><b>补字重标记</b><small>按字面名写回 400、500、600…，不然粗细会串</small></span><input type="checkbox" class="sw" id="o-wmark"></label>
 </div>
 </section>
-
+<section class="card" id="c-blur">
+<div class="ch"><span class="ic ic-blur" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span><div><span class="kick">Bold Fix</span><h2>加粗糊字</h2></div></div>
+<p class="muted">不少包的 Semibold 是拿 Medium 外扩出来的，「蹭」「鹹」这类密字会糊成一团。只挑出糊掉的字，用 Medium 重新外扩替换，其余不动，小圆角也还在。</p>
+<div class="rows">
+<label class="row"><span><b>修加粗糊字</b><small id="blur-s">先选字体</small></span><input type="checkbox" class="sw" id="o-blur" disabled></label>
+</div>
+<div id="blur-opts" hidden>
+<p class="lbl">修哪几个字重</p>
+<div class="chips multi" id="bgroups"></div>
+<p class="lbl">只挖掉堵块的字</p>
+<input id="o-carve" class="field" type="text" value="疼" maxlength="40" aria-label="只挖掉堵块的字">
+<p class="muted" id="blur-hint">这里的字不整字换，只挖开堵死的那块。想看效果，把字输进预览。</p>
+</div>
+</section>
+<p class="sec">Glyphs</p>
+<section class="card" id="c-port">
+<div class="ch"><span class="ic ic-port" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12M12 4l4 4-4 4"/><path d="M20 16H8M12 12l-4 4 4 4"/></svg></span><div><span class="kick">Glyph Port</span><h2>移植字形</h2></div></div>
+<p class="muted">把另一个苹方的字形按 Unicode 整字搬进来，字宽一起搬，比如同一套字体的 iOS 13 版。同字重才配对；行高和其他表不动，后面照常重排、补 cidg。</p>
+<div class="rows">
+<label class="row"><span><b>移植字形</b><small id="port-s">先选另一个字体</small></span><input type="checkbox" class="sw" id="o-port" disabled></label>
+</div>
+<label class="btn pick" id="port-pick"><input type="file" id="port-file"><span><b id="port-t">选择另一个 PingFang.ttc</b><small>ttf / ttc / otf，两个都大，用电脑</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4m-4 4 4-4 4 4"/><path d="M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13"/></svg></label>
+<div id="port-opts" hidden>
+<p class="lbl">换哪几个字重</p>
+<div class="chips multi" id="pgroups"></div>
+<div class="seg" id="pscope" role="radiogroup" aria-label="移植范围">
+<button type="button" data-v="all" class="on" role="radio" aria-checked="true">全部字</button>
+<button type="button" data-v="cjk" role="radio" aria-checked="false">只换中文和全角符号</button>
+</div>
+</div>
+</section>
 <section class="card" id="c-latin">
-<h2><span class="n">03</span>替换英数</h2>
-<p class="muted">从另一个英文字体（比如字体包里的 SFUI.ttf）取 A–Z、a–z、0–9 和常用拉丁符号，按字高等比换进来，字宽同比例。英文包是多字重 ttc 时按字重自动配对，单个 ttf 就所有字重共用。</p>
+<div class="ch"><span class="ic ic-latin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4-11 4 11M5.5 14h5"/><path d="M15 11.5c.6-.9 1.5-1.4 2.6-1.4 1.6 0 2.4 1 2.4 2.5V18M20 14.2c-3.6 0-5.2.8-5.2 2.2 0 1 .8 1.7 2 1.7 1.6 0 3.2-1.2 3.2-3"/></svg></span><div><span class="kick">Latin &amp; Digits</span><h2>替换英数</h2></div></div>
+<p class="muted">从英文字体（比如包里的 SFUI.ttf）取 A–Z、a–z、0–9 和拉丁符号，按字高缩放后换进苹方。多字重 ttc 按字重配对，单个 ttf 所有字重共用。</p>
 <div class="rows">
 <label class="row"><span><b>替换英数</b><small id="latin-s">先选英文字体</small></span><input type="checkbox" class="sw" id="o-latin" disabled></label>
 </div>
-<label class="btn pick" id="latin-pick"><input type="file" id="latin-file"><span><b id="latin-t">选择英文字体</b><small>ttf、ttc、otf 都可以</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4m-4 4 4-4 4 4"/><path d="M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13"/></svg></label>
+<label class="btn pick" id="latin-pick"><input type="file" id="latin-file"><span><b id="latin-t">选择英文字体</b><small>ttf / ttc / otf</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4m-4 4 4-4 4 4"/><path d="M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13"/></svg></label>
 <div id="latin-opts" hidden>
 <div class="sub"><b>英数大小</b><span id="v-lsize">100%</span></div>
 <input type="range" id="o-lsize" min="80" max="120" step="1" value="100" aria-label="英数大小">
@@ -64,17 +99,16 @@
 <input type="range" id="o-ldy" min="-60" max="60" step="1" value="0" aria-label="英数上下位置">
 </div>
 </section>
-
+<p class="sec">Size &amp; Weight</p>
 <section class="card" id="c-size">
-<h2><span class="n">04</span>字体大小</h2>
+<div class="ch"><span class="ic ic-size" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6M4 20v-5M4 20h5"/><path d="M20 4l-6 6M20 4v5M20 4h-5"/></svg></span><div><span class="kick">Scale</span><h2>字体大小</h2></div></div>
 <div class="big"><b id="v-scale">100%</b><span id="v-scale-s">原大小</span></div>
 <input type="range" id="o-scale" min="70" max="100" step="1" value="100" aria-label="字体大小">
 <div class="chips" id="scale-chips"><button type="button" data-v="100">100%</button><button type="button" data-v="95">95%</button><button type="button" data-v="90">90%</button><button type="button" data-v="85">85%</button><button type="button" data-v="80">80%</button></div>
-<p class="muted">和 FontCreator 的做法一样：字形、字宽、字距一起等比缩小，再整体上移到行框中间，行高不变，所以不会显得字小、间距松。</p>
+<p class="muted">照 FontCreator 的缩法：字形、字宽、字距一起缩，再上移回行框中间，行高不变。只缩字形会显得字小、字距发散。</p>
 </section>
-
 <section class="card" id="c-weight">
-<h2><span class="n">05</span>粗细</h2>
+<div class="ch"><span class="ic ic-weight" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14M17 5v14"/><path d="M3 9v6M21 9v6M7 12h10"/></svg></span><div><span class="kick">Weight</span><h2>粗细</h2></div></div>
 <div class="big"><b id="v-weight">原样</b><span id="v-weight-s">拖动滑块调整</span></div>
 <input type="range" id="o-weight" min="-20" max="20" step="0.5" value="0" aria-label="粗细">
 <div class="scale-ends"><span>更细</span><span>更粗</span></div>
@@ -86,23 +120,23 @@
 <p class="lbl">调哪几个字重</p>
 <div class="chips multi" id="wgroups"></div>
 </div>
-<p class="muted" id="weight-hint">轮廓整体向内收或向外扩。变细会保留细横杠和孔洞，加粗时笔画快碰上会自动少扩一点。每个字重在电脑上约 8–12 分钟。</p>
-<div id="no-clipper" class="note" hidden><p>这个浏览器没加载到轮廓运算组件，只能修乱码和缩放。</p></div>
+<p class="muted" id="weight-hint">轮廓整体内缩或外扩。变细时细横杠和孔洞不会被吃掉，加粗时快粘上的地方少扩一点。电脑上一个字重 8–12 分钟。</p>
+<div id="no-clipper" class="note" hidden><p>这个浏览器没加载上 pyclipper，只能修乱码和缩放。</p></div>
 </section>
-
+</div>
+<aside class="col-side">
 <section class="card" id="c-preview">
-<h2><span class="n">06</span>预览</h2>
+<div class="ch"><span class="ic ic-preview" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><span class="kick">Preview</span><h2>预览</h2></div></div>
 <div class="pv-head">
 <select id="pv-face" aria-label="预览字面"></select>
 <input id="pv-text" type="text" value="微信乱码修好了 国永疼 ¥€£ Hamburg 2026" aria-label="预览文字">
 </div>
-<div class="pv" id="pv"><p class="muted pv-empty">选好字体后在这里对比修改前后。</p></div>
+<div class="pv" id="pv"><p class="muted pv-empty">选了字体后这里显示前后对比。</p></div>
 </section>
-
 <section class="card" id="c-run">
-<h2><span class="n">07</span>开始处理</h2>
+<div class="ch"><span class="ic ic-run" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg></span><div><span class="kick">Export</span><h2>开始处理</h2></div></div>
 <div id="one-wrap" hidden>
-<label class="row"><span><b>一次只处理一个字重</b><small>省内存，手机上默认打开。其他字重原样保留；下载后再选这个新文件，处理下一个字重</small></span><input type="checkbox" class="sw" id="o-one"></label>
+<label class="row"><span><b>一次只处理一个字重</b><small>省内存，手机上默认开。其他字重原样拷贝，下完再接着做下一个</small></span><input type="checkbox" class="sw" id="o-one"></label>
 <div class="chips" id="one-groups" role="radiogroup" aria-label="这次处理的字重"></div>
 </div>
 <div id="resume-note" class="note" hidden><p id="resume-t"></p><button type="button" class="link" id="resume-clear">清除，从头算</button></div>
@@ -115,34 +149,36 @@
 <div id="err" class="note" hidden></div>
 <div id="done" hidden>
 <a class="btn primary" id="dl" download><span id="dl-t">下载 PingFang.ttc<small id="dl-s"></small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12"/></svg></a>
-<button type="button" class="btn go" id="next" hidden><span>接着处理下一个字重<small>用这次的结果继续，不用重新选文件</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10m-4-4 4 4-4 4"/></svg></button>
+<button type="button" class="btn go" id="next" hidden><span>接着处理下一个字重<small>直接用刚才的结果，不用重新选文件</small></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10m-4-4 4 4-4 4"/></svg></button>
 <ul class="features" id="report"></ul>
 <p class="sha" id="sha"></p>
 </div>
 </section>
-
+</aside>
+<div class="col-extra">
+<p class="sec">Guide</p>
 <section class="card">
-<h2><span class="n">08</span>装回手机</h2>
+<div class="ch"><span class="ic ic-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><span class="kick">Install</span><h2>装回手机</h2></div></div>
 <ol class="steps">
-<li>把下载的文件改回原来的名字（例如 <code>PingFang.ttc</code>），放回字体包原来的位置。PingFang.ttc 放进版本目录（如 <code>iOS14-16/</code>）最稳，英文字体保持 <code>Core</code>、<code>CoreAddition</code>、<code>CoreUI</code> 原目录。</li>
-<li>用 MountFont 或你用的字体工具重新应用字体包。</li>
-<li>删除键盘缓存 <code>/var/mobile/Library/Caches/com.apple.keyboards</code>，然后注销。不删的话，键盘可能显示错字，比如数字只剩一个、空格标签空白。</li>
-<li>彻底关掉微信再打开 PDF。</li>
+<li>把下载的文件改回原来的名字（例如 <code>PingFang.ttc</code>），放回字体包。PingFang.ttc 放版本目录（如 <code>iOS14-16/</code>）最稳，英文字体保持 <code>Core</code>、<code>CoreAddition</code>、<code>CoreUI</code> 原目录。</li>
+<li>用 MountFont（或你用的工具）重新应用。</li>
+<li>删除键盘缓存 <code>/var/mobile/Library/Caches/com.apple.keyboards</code>，再注销。不删的话键盘会显示错字，比如 123 只剩一个 2、空格上没字。</li>
+<li>微信要彻底杀掉再开 PDF。</li>
 </ol>
 </section>
-
 <section class="card">
-<h2><span class="n">09</span>使用时请注意</h2>
+<div class="ch"><span class="ic ic-warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19L12 3.5z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span><div><span class="kick">Notes</span><h2>使用时请注意</h2></div></div>
 <div class="note">
-<p>处理前先备份原字体。PingFang.ttc 有 40 MB 以上，请用电脑浏览器；手机上可能因为内存不够被浏览器关掉。</p>
-<p>第一次打开要从本站下载约 16 MB 的运行环境（Python、fontTools、numpy），之后浏览器会缓存；本站下不动时自动换 jsDelivr。字体文件本身不离开你的设备。</p>
-<p>重排后字形会多出一两千个（给没有 Unicode 的编号留空位），文件略变大，属于正常。调粗细会把曲线换成细分的直线段，文件会再大一些。</p>
-<p>加粗做不出原厂粗体的效果，太大的数值会让密集的字糊在一起；只想让英文和中文粗细一致时，选「只调英数和符号」。</p>
+<p>先备份原字体。PingFang.ttc 四十多 MB，手机浏览器可能直接崩，用电脑。</p>
+<p>第一次打开要下约 16 MB 的 Python、fontTools、numpy，之后走缓存；本站下不动会换 jsDelivr。字体文件不出你的设备。</p>
+<p>重排后会多出一两千个空字形（给没有 Unicode 的编号占位），文件变大一点是正常的。调粗细会把曲线拆成短直线，文件还会再大些。</p>
+<p>外扩加粗比不上原厂粗体，数值拉大了密字会糊。只是想让英文跟中文一样粗，选「只调英数和符号」。</p>
 </div>
 </section>
-
-<p class="foot"><a href="../../">Doimty's Repo</a> · https://doimty.github.io/</p>
+</div>
+</div>
+<p class="foot"><a href="../../">Doimty's Repo</a> · doimty.github.io</p>
 </main>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

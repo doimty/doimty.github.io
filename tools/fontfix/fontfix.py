@@ -360,6 +360,132 @@ def adjust_weight(f, per_mille, scope, label='', group=0, resume=None):
         if t in f: del f[t]
     return done, kept, reused
 
+# ───────── 2b. 修加粗糊字（fix3.py / detect2.py）─────────
+# Semibold 是由 Medium 外扩做出来的、笔画挤在一起封口时：只找出糊的字，用 Medium 重新外扩替换。
+# 判定：Semibold 墨迹超出「Medium 外扩 10.5」的部分，腐蚀 3 后面积 > 200（均按 1000 单位 em）且是 CJK。
+# 替换：Medium 外扩 7.5（快封口时逐级少扩，洞不许堵），再 2 单位微圆角；字宽取两者较大。
+# 挖块（默认只有「疼」）：保留 Semibold，只挖掉堵死的那块。
+def _is_cjk(u): return 0x3400 <= u <= 0x9FFF or 0xF900 <= u <= 0xFAFF or u >= 0x20000
+def _rnd_off(p, d, ml=2.5, at=0.35):
+    o = pyclipper.PyclipperOffset(miter_limit=ml, arc_tolerance=at * SC); o.AddPaths(p, pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON); return o.Execute(d)
+def _mit_off(p, d, ml=2.5, at=0.3):
+    o = pyclipper.PyclipperOffset(miter_limit=ml, arc_tolerance=at * SC); o.AddPaths(p, pyclipper.JT_MITER, pyclipper.ET_CLOSEDPOLYGON); return o.Execute(d)
+class Blur:
+    def __init__(s, upem):
+        s.u = u = upem / 1000.0
+        s.big = 150 * SC * SC * u * u
+    def excess(s, sp, mp):
+        """Semibold 超出 Medium 外扩 10.5 的部分（pyclipper 路径）"""
+        return _clip(sp, _rnd_off(mp, 10.5 * s.u * SC), pyclipper.CT_DIFFERENCE)
+    def score(s, d):
+        if not d: return 0
+        o = pyclipper.PyclipperOffset(); o.AddPaths(d, pyclipper.JT_MITER, pyclipper.ET_CLOSEDPOLYGON)
+        return sum(abs(pyclipper.Area(p)) for p in o.Execute(-3 * s.u * SC)) / SC / SC / (s.u * s.u)
+    def holes(s, ps): return sum(1 for p in ps if abs(pyclipper.Area(p)) > s.big and not pyclipper.Orientation(p))
+    def area(s, ps): return sum(pyclipper.Area(p) for p in ps) / SC / SC
+    def rebold(s, mp):
+        base = _nz_union(mp); h0 = s.holes(base); a0 = s.area(base); res = base
+        for k in (1.0, 0.85, 0.7, 0.55, 0.4, 0.25):
+            d = 7.5 * k * s.u; r = _rnd_off(base, d * SC)
+            if s.holes(r) >= h0 and s.area(_mit_off(_rnd_off(base, (d + 2 * s.u) * SC), -(d + 2 * s.u) * SC, at=0.25)) - a0 <= 300 * s.u * s.u:
+                res = r; break
+        e = _mit_off(res, -2 * s.u * SC)
+        o = pyclipper.PyclipperOffset(miter_limit=2.5, arc_tolerance=0.3 * SC); o.AddPaths(e, pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
+        return o.Execute(2 * s.u * SC)
+    def carve(s, sp, d):
+        b = _mit_off(_mit_off(d, -3 * s.u * SC), 4 * s.u * SC)
+        return _clip(sp, b, pyclipper.CT_DIFFERENCE) if b else None
+    def check(s, spolys, mpolys):
+        """→ (分数, Semibold 合并后, 超出部分)"""
+        sp = _nz_union(spolys); mp = _nz_union(mpolys)
+        if not sp or not mp: return 0, sp, None
+        d = s.excess(sp, mp); return s.score(d), sp, d
+
+def fix_blur(f, m, label='', group=0, resume=None, carve='疼', limit=0.05):
+    """f：要修的粗字重（会被修改）；m：同一设计的细一档（通常 Medium）。
+    返回 (比对字数, 判定糊的字, 修好字数, 用了存档的字数, 说明)"""
+    from fontTools.ttLib.tables._g_l_y_f import Glyph
+    gl = f['glyf']; hm = f['hmtx'].metrics; vm = f['vmtx'].metrics if 'vmtx' in f else None
+    B = Blur(f['head'].unitsPerEm)
+    if abs(m['head'].unitsPerEm - f['head'].unitsPerEm) > 0: return 0, '', 0, 0, '两个字重的 unitsPerEm 不同'
+    cs = f.getBestCmap() or {}; cm = m.getBestCmap() or {}; gsm = m.getGlyphSet(); mh = m['hmtx'].metrics
+    cv = {ord(c) for c in (carve or '')}
+    jobs = []; seen = set()
+    for u in sorted(cs):
+        n = cs[u]
+        if n in seen or u not in cm or not _is_cjk(u): continue
+        g = gl[n]
+        if g.isComposite() or getattr(g, 'numberOfContours', 0) <= 0: continue
+        seen.add(n); jobs.append((u, n, cm[u]))
+    resume = resume or {}; tot = len(jobs); batch = []; bidx = len(resume); reused = 0
+    plan = []  # (名字, 新字形, 字宽)
+    flagged = []
+    for k, (u, n, mn) in enumerate(jobs):
+        if k % 50 == 0: report(label + '找糊字', k, tot)
+        if n in resume:
+            reused += 1; data = resume[n]
+            if data:
+                flagged.append(u); adv = struct.unpack('>H', data[:2])[0]
+                ng = Glyph(data[2:]) if len(data) > 2 else None
+                if ng is not None: ng.expand(gl)
+                plan.append((n, ng, adv))
+        else:
+            out = b''
+            try:
+                fp = FP(); gl[n].draw(fp, gl)
+                mp_ = FP(gsm); gsm[mn].draw(mp_)
+                sc, sp, d = B.check(fp.polys, mp_.polys)
+                if sc > 200:
+                    res = B.carve(sp, d) if u in cv else B.rebold(mp_.polys)
+                    ng = to_glyph(res) if res else None
+                    adv = max(hm[n][0], mh[mn][0]) if u not in cv else hm[n][0]
+                    flagged.append(u); plan.append((n, ng, adv))
+                    out = struct.pack('>H', adv) + (ng.compile(gl) if ng is not None else b'')
+            except Exception:
+                out = b''
+            batch.append((n, out))
+        if _ckpt is not None and (len(batch) >= BATCH or (k == tot - 1 and batch)):
+            _ckpt(group, bidx, pack_batch(batch)); bidx += 1; batch = []
+    report(label + '找糊字', tot, tot, True)
+    chars = ''.join(chr(u) for u in sorted(flagged))
+    if tot and len(flagged) > tot * limit:
+        return tot, chars[:60], 0, reused, '判定为糊的字太多（%d 个），可能细一档字重已经缩放过或不是同一设计，没有改动' % len(flagged)
+    fixed = 0
+    for n, ng, adv in plan:
+        if ng is None: continue
+        oy = getattr(gl[n], 'yMax', 0); ng.recalcBounds(gl); gl[n] = ng
+        hm[n] = (adv, getattr(ng, 'xMin', 0))
+        if vm is not None and n in vm: vm[n] = (vm[n][0], vm[n][1] + (oy - ng.yMax))
+        fixed += 1
+    if fixed:
+        for t in ('gvar', 'cvar'):
+            if t in f: del f[t]
+    return tot, chars, fixed, reused, ''
+
+def group_weights(path):
+    """每组字形的字重：[(组号, 字重, 代表字面号)]"""
+    b = open(path, 'rb').read(); offs, ttc = faces_of(b); groups = {}
+    for i, o in enumerate(offs):
+        r = recs(b, o); key = r[b'glyf'][1] if b'glyf' in r else ('x', i)
+        groups.setdefault(key, []).append(i)
+    out = []
+    for gi, idxs in enumerate(groups.values()):
+        best = None
+        for i in idxs:
+            fx = TTFont(path, fontNumber=i if ttc else -1, lazy=True)
+            nm = fx['name'].getDebugName(4) or ''; w = weight_of(nm, i, len(offs)) or (fx['OS/2'].usWeightClass if 'OS/2' in fx else 400)
+            sc = (2 if ordering_of(fx) == 'GB1' else 0) + (0 if nm.startswith('.') else 1)
+            fx.close()
+            if best is None or sc > best[0]: best = (sc, w, i)
+        out.append((gi, best[1], best[2]))
+    return out
+def blur_ref(gw, gi):
+    """给第 gi 组找细一档的参照组（优先 500），没有返回 None"""
+    w = dict((g, x) for g, x, _ in gw)[gi]
+    lower = [(g, x, i) for g, x, i in gw if x < w]
+    if not lower: return None
+    return max(lower, key=lambda t: (t[1] == 500, t[1]))
+
 # ───────── 3. 重排字形号：第 N 号字形 = GB1 CID N（reorder2.py）─────────
 def reorder(f):
     c2u = {cid: us[0] for cid, us in _cmaps['GB1'].items()}
@@ -475,6 +601,67 @@ def swap_latin(f, src, size=1.0, dy_pm=0.0):
         done.add(name); n += 1
     return n
 
+# ───────── 5b. 移植字形：从另一个同系列字体（比如旧版系统的字体包）按 Unicode 整字换进来 ─────────
+_donor = {}
+def donor_faces(path):
+    """[(字面号, 字重, 名字, 字数, 是否简体)]"""
+    if ('faces', path) in _donor: return _donor[('faces', path)]
+    b = open(path, 'rb').read(); offs, ttc = faces_of(b); out = []
+    for i in range(len(offs)):
+        f = TTFont(path, fontNumber=i if ttc else -1, lazy=True)
+        nm = f['name'].getDebugName(4) or f['name'].getDebugName(1) or ('#%d' % i)
+        w = weight_of(nm, i, len(offs)) or (f['OS/2'].usWeightClass if 'OS/2' in f else 400)
+        out.append((i if ttc else -1, w, nm, len(f.getBestCmap() or {}), ordering_of(f) == 'GB1', 'glyf' in f))
+        f.close()
+    _donor[('faces', path)] = out
+    return out
+def inspect_donor(path):
+    return dict(faces=[dict(index=i, weight=w, name=n, chars=c, sc=sc, glyf=g) for i, w, n, c, sc, g in donor_faces(path)])
+def donor_src(path, weight):
+    fs = [x for x in donor_faces(path) if x[3]]
+    if not fs: return None
+    w = weight or 400
+    same = [x for x in fs if x[1] == w]
+    if not same: return None  # 没有同字重的就不换，免得粗细错位
+    vis = sorted(same, key=lambda x: (x[2].startswith('.'), not x[4], x[0]))
+    key = ('font', path, vis[0][0])
+    if key not in _donor: _donor[key] = TTFont(path, fontNumber=vis[0][0], lazy=True)
+    return _donor[key]
+def _is_port(u, scope): return scope != 'cjk' or u >= 0x2E80
+def port_glyphs(f, src, scope='all'):
+    """f 里每个有 Unicode 的字形，换成 src 里同一个字（复合字先展开）；字宽用 src 的，按 upem 缩放。
+    返回 (换了, src 里没有的)"""
+    from fontTools.pens.cu2quPen import Cu2QuPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    gl = f['glyf']; hm = f['hmtx'].metrics; vm = f['vmtx'].metrics if 'vmtx' in f else None
+    cm = f.getBestCmap() or {}; sc = src.getBestCmap() or {}; gs = src.getGlyphSet()
+    upem = f['head'].unitsPerEm; k = upem / src['head'].unitsPerEm; cff = 'glyf' not in src
+    done = set(); n = miss = 0; tot = len(cm); j = 0
+    for u, name in cm.items():
+        j += 1
+        if j % 2000 == 0: report(_lab[0] + '移植字形', j, tot)
+        if name in done or not _is_port(u, scope): continue
+        done.add(name)
+        if u not in sc: miss += 1; continue
+        try:
+            rec = DecomposingRecordingPen(gs); gs[sc[u]].draw(rec)
+            pen = TTGlyphPen(None)
+            dst = Cu2QuPen(pen, max_err=1.0 * upem / 1000, reverse_direction=True) if cff else pen
+            rec.replay(TransformPen(dst, (k, 0, 0, k, 0, 0)) if k != 1 else dst)
+            g = pen.glyph(); g.recalcBounds(gl)
+        except Exception: miss += 1; continue
+        old = gl[name]; oy = getattr(old, 'yMax', None)
+        gl[name] = g; hm[name] = (int(round(gs[sc[u]].width * k)), getattr(g, 'xMin', 0))
+        if vm is not None and name in vm and oy is not None and hasattr(g, 'yMax'):
+            vm[name] = (vm[name][0], vm[name][1] + (oy - g.yMax))
+        n += 1
+    report(_lab[0] + '移植字形', tot, tot, True)
+    if n:
+        for t in ('gvar', 'cvar'):
+            if t in f: del f[t]
+    return n, miss
+
 # ───────── 总流程 ─────────
 def process(src, dst, opts):
     """opts: reorder, cidg, weightmark (bool); scale (0.7–1.0); weight (‰ em，负=变细);
@@ -489,7 +676,7 @@ def process(src, dst, opts):
     for i, o in enumerate(offs):
         r = recs(b, o); key = r[b'glyf'][1] if b'glyf' in r else ('x', i)
         groups.setdefault(key, []).append(i)
-    face_tabs = {}; ng = len(groups)
+    face_tabs = {}; ng = len(groups); gw = None
     only = opts.get('only_groups'); resume = dict(opts.get('resume') or {})
     rd = opts.get('resume_dir')
     if rd:
@@ -525,6 +712,34 @@ def process(src, dst, opts):
         cjk = 0x4E2D in cm
         changed = False; info = {'faces': names}
         wg = opts.get('weight_groups')
+        pg = opts.get('port_groups')
+        def _gw(i):
+            fx = TTFont(src, fontNumber=i if ttc else -1, lazy=True)
+            w = weight_of(fx['name'].getDebugName(4) or '', i, len(offs)) or (fx['OS/2'].usWeightClass if 'OS/2' in fx else 400); fx.close(); return w
+        port_on = bool(opts.get('port_src')) and isglyf and (pg is None or gi in pg)
+        if port_on:
+            report(lab + '移植字形', 0, 0, True)
+            ds = donor_src(opts['port_src'], _gw(rep))
+            if ds is None: info['port_skip'] = '另一个字体里没有同字重'
+            else:
+                info['port'] = list(port_glyphs(f, ds, opts.get('port_scope', 'all'))) + [ds['name'].getDebugName(4) or '']
+                changed = True
+        if opts.get('fixbold') and isglyf and pyclipper is not None:
+            fg = opts.get('fixbold_groups')
+            if gw is None: gw = group_weights(src)
+            ref = blur_ref(gw, gi)
+            if (fg is None and dict((g, x) for g, x, _ in gw)[gi] >= 600 or fg is not None and gi in fg):
+                if ref is None: info['blur_skip'] = '没有更细的字重可以参照'
+                else:
+                    rport = bool(opts.get('port_src')) and (pg is None or ref[0] in pg)
+                    m = TTFont(src, fontNumber=ref[2] if ttc else -1, lazy=not rport)
+                    if rport:  # 参照字重也要先移植，否则两边字形对不上
+                        ds2 = donor_src(opts['port_src'], ref[1])
+                        if ds2 is not None: port_glyphs(m, ds2, opts.get('port_scope', 'all'))
+                    r = fix_blur(f, m, lab, gi + 1000, resume.get(gi + 1000) or resume.get(str(gi + 1000)), opts.get('fixbold_carve', '疼'))
+                    m.close(); del m; gc.collect()
+                    info['blur'] = list(r[:4]) + [r[4], ref[1]]
+                    if r[2]: changed = True
         if opts.get('latin_src') and isglyf:
             report(lab + '替换英数', 0, 0, True)
             w0 = None
@@ -600,7 +815,7 @@ def _svg(polys):
         if len(p) < 3: continue
         out.append('M' + 'L'.join('%.1f %.1f' % (x / SC, y / SC) for x, y in p) + 'Z')
     return ''.join(out)
-def preview(src, idx, text, scale=1.0, weight=0.0, scope='all', latin=None, lsize=1.0, ldy=0.0):
+def preview(src, idx, text, scale=1.0, weight=0.0, scope='all', latin=None, lsize=1.0, ldy=0.0, blur_ref=None, carve='疼', port=None, pscope='all'):
     """只算要显示的字；轮廓从原始字体快照取，缩放交给 SVG 变换，粗细结果按字缓存。"""
     key = (src, idx)
     if key not in _pv:
@@ -624,6 +839,38 @@ def preview(src, idx, text, scale=1.0, weight=0.0, scope='all', latin=None, lsiz
         if ('o', n) not in _pc:
             fp = FP(gs); gs[n].draw(fp); _pc[('o', n)] = _svg(fp.polys); _pc[('p', n)] = fp.polys
         d0 = _pc[('o', n)]; d1 = d0; adv1 = adv; base = ('p', n)
+        if port and _is_port(ord(ch), pscope):
+            dk = ('d', port, idx, ord(ch))
+            if dk not in _pc:
+                _pc[dk] = None
+                try:
+                    w0 = weight_of(f['name'].getDebugName(4) or '', idx, 0) or (f['OS/2'].usWeightClass if 'OS/2' in f else 400)
+                    ds = donor_src(port, w0); dcm = ds.getBestCmap() if ds is not None else {}
+                    if ord(ch) in dcm:
+                        dg = ds.getGlyphSet(); k = upem / ds['head'].unitsPerEm
+                        fp = FP(dg); from fontTools.pens.transformPen import TransformPen
+                        dg[dcm[ord(ch)]].draw(TransformPen(fp, (k, 0, 0, k, 0, 0)))
+                        _pc[dk] = (fp.polys, dg[dcm[ord(ch)]].width * k)
+                except Exception: _pc[dk] = None
+            if _pc[dk] is not None:
+                base = dk; adv1 = _pc[dk][1]; d1 = _svg(_pc[dk][0])
+        if blur_ref is not None and pyclipper is not None and _is_cjk(ord(ch)) and base[0] != 'd':
+            bk = ('b', n, blur_ref, ord(ch) in {ord(c) for c in (carve or '')})
+            if bk not in _pc:
+                _pc[bk] = None
+                try:
+                    mk = ('m', src, blur_ref)
+                    if mk not in _pv: _pv[mk] = TTFont(src, fontNumber=blur_ref, lazy=True)
+                    m = _pv[mk]; mcm = m.getBestCmap() or {}
+                    if ord(ch) in mcm:
+                        B = Blur(upem); mg = m.getGlyphSet(); mp_ = FP(mg); mg[mcm[ord(ch)]].draw(mp_)
+                        sc_, sp, dd = B.check(_pc[('p', n)], mp_.polys)
+                        if sc_ > 200:
+                            res = B.carve(sp, dd) if bk[3] else B.rebold(mp_.polys)
+                            if res: _pc[bk] = (res, adv if bk[3] else max(adv, m['hmtx'][mcm[ord(ch)]][0]))
+                except Exception: _pc[bk] = None
+            if _pc[bk] is not None:
+                base = bk; adv1 = _pc[bk][1]; d1 = _svg(_pc[bk][0])
         if ls is not None and ord(ch) in LATIN:
             lk = ('l', ord(ch)) + lkey
             if lk not in _pc:
@@ -631,7 +878,7 @@ def preview(src, idx, text, scale=1.0, weight=0.0, scope='all', latin=None, lsiz
                 _pc[lk] = (fp.polys, a1)
             if _pc[lk][1] is not None:
                 base = lk; d1 = _svg(_pc[lk][0]); adv1 = _pc[lk][1]
-        polys1 = _pc[base][0] if base[0] == 'l' else _pc[base]
+        polys1 = _pc[base][0] if base[0] in ('l', 'b', 'd') else _pc[base]
         if W is not None and polys1 and not (scope == 'latin' and ord(ch) >= 0x2E80):
             wk = ('w', base, weight)
             if wk not in _pc:
